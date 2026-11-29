@@ -7,6 +7,60 @@ Darpan releases from newest to oldest, with product and operator changes that af
 
 Version key: headings carry the backend version (`drpn-ai/darpan`); the app (`darpan-ui`) has its own tags, named in each entry: `v2.x` alongside backend `v1.x`, `v3.x` from backend `v2.0.0`, and `v4.x` from backend `v3.0.0`. Backend and app tags are cut together for major and minor releases. A patch can be backend-only or carry an app tag too, as `v1.5.1` did with app `v2.6.1`.
 
+## v3.6.0 — November 2026
+
+Cut with app `v4.5.0` and `darpan` CLI `0.7.1`. A minor release that moves the API contract to version `7`, because five methods and some fields are removed and list fields are typed as they are sent. The theme: every number Darpan shows can be trusted, and every run says plainly when it could not finish.
+
+### Run results
+
+- When a key repeats on one side, its partner record now shows as its own row, so totals add up. A new **Duplicated** group on the run page lists the repeated keys, and the Rule differences group matches its count. The Missing and Rule difference tiles show the number of rows you get when you click them.
+- A run that failed, was cancelled or found no data says so on every page that shows it: the saved result, run history and the automation dashboard.
+- A run with nothing to compare, or with only value differences or repeated keys, is no longer reported as clean. Records with a blank key, and a side that read nothing, add a warning instead of passing silently.
+- Rows hidden by a conclusion come off the difference counts and the notification's mismatch count. A count of 0 shows as 0.
+- Keys written as decimals ("7.0"), or ending in a tab or line break, match their plain form. Rows in a result file come in a stable order.
+
+### Dates and time zones
+
+- An automation's custom date window is saved in its own time zone, and editing an automation keeps its window sizes. Manual runs and their retries use the window the data was actually read over, in your tenant's zone. A tenant with no zone set uses UTC for windows; times on screen still follow each person's preferred zone.
+
+### Audits
+
+- A check that could not read, compare or record its results shows as not checked that morning, in the report, the email and the digest ("Not checked this morning."), and no longer closes findings that are still true.
+- Findings close per statement: a record still breaking another statement keeps its finding open. Rows no statement owns appear under **Not covered by any rule**.
+- Picking a cause lists only the orders headed by that cause. Fewer wrong causes when payment or return data is incomplete.
+- An audit retry uses the read time of its own data, and replaying an older day no longer overwrites a finding's current state.
+
+### Notifications
+
+- A run that is stopped before it finishes posts a neutral line and its run page says why. Raw error text never reaches your chat rooms.
+- A sync pulse whose upstream data can't be read no longer says it caught up. A new sync pair starts with the pulse off; peak periods still turn it on.
+- SFTP rule-set runs tell **Notify me** how many rule differences they found, and in which fields.
+
+### Sign-in and access
+
+- Changing or resetting your password, or **Sign out everywhere**, ends every session, including other tabs, CLI keys and pending CLI sign-ins. A temporary lockout no longer signs you out; your password can't be changed until it ends.
+- Passkey sign-in without a username works with passkeys stored on your device. A person required to use two-factor loses web access at the required date until they add one.
+- View-only members can't cancel runs, run database queries or read live NetSuite fields. Chat webhook links and NetSuite header values are shown only to people who may edit them. A User who may save a connection may also test it.
+- Security hardening across sign-in, connections, the API and stored error text.
+
+### Connections
+
+- The NetSuite RESTlet connection type is gone: NetSuite checks use SuiteQL connections.
+- Legacy mapping saved runs are retired; SFTP mapping compares are unchanged.
+- A new Shopify install starts with every endpoint on. When a store asks for erasure, Darpan also deletes what it kept for that store.
+- Shopify, NetSuite and HotWax reads fail or warn when they can't finish, instead of passing a partial read. HotWax windows read as UTC, and editing a HotWax connection with the headers field blank keeps the saved headers.
+- Database connections: a healthy DB2 source no longer reads as failed, and a TLS connect failure says so in plain words.
+
+### Settings
+
+- Long text settings save correctly. A peak period name can't contain a date. A stored rule with no field path is kept and marked until you give it one.
+- The Requests and Roadmap page and the unused AI provider settings are gone. Creating a user needs an email address.
+
+### Operators
+
+- 3.6.0 moves every component with it: `darpan-hotwax` `v1.5.0`, `shopify-darpan` `v0.13.0`, `netsuite-darpan` `v0.9.0`, `database-darpan` `v0.4.2`, `darpan-agent` `v0.5.2`, `moqui-gql` `v1.1.2` and `moqui-rules` `v0.2.1`. Pause the retention job (`run_DataRetention_daily`) before the deploy. Its upgrade data (2,285 records, loaded on boot) is mostly the mascot's regenerated words and routes. Run the new migrations one at a time after the deploy, dry run first: the NetSuite RESTlet table drop, the orphaned-schema drops, the AI-settings cleanup, a nullable agent column, the wider setting value, the rule shape report and the retired seed rows cleanup. Run the two drops only after the first checks on the new version pass: a rollback to 3.5.9 still starts, but without the dropped data. Resume the retention job after the drops, then deploy app `v4.5.0`.
+- The framework's System and Tools apps and the old admin screens under `/apps/darpan` are closed; the app and the admin app cover them. API contract version `7`: see the [API changelog](https://developers.drpn.ai/api-reference/changelog).
+
 ## v3.5.9 — November 2026
 
 Cut with app `v4.4.15` and `darpan` CLI `0.6.0`; `darpan` 3.5.9 is the build to deploy. 3.5.1 lets a sync pulse watch Shopify → HotWax orders and keeps errors and warnings out of your chat rooms. A minor release that moves the API contract to version `6`, because the order lookup's catalog methods are removed. The theme: look up any id from what Darpan already holds, without calling your systems.

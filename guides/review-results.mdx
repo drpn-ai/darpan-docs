@@ -20,7 +20,7 @@ The results page is where a reconciliation earns its keep. It shows which record
 | --- | --- |
 | Source files | The files each side read, with a download for each while it is kept. Extracts read from a source system are deleted 7 days after the run. |
 | **Run steps** | The stages the run went through and how each ended. Collapse it once you have read it. |
-| Difference buckets | **Missing from** *system* for each side, and **Rule differences** when any rule failed. A run that checks one system shows a single **Findings** bucket. Select a bucket to filter the list to it. |
+| Difference buckets | **Missing from** *system* for each side, **Duplicated** when a key repeats, and **Rule differences** when any rule failed. **Rule differences** counts only matched pairs that failed a rule; records under a repeated key are counted under **Duplicated**. A run that checks one system shows a single **Findings** bucket. Select a bucket to filter the list to it. |
 | Conclusion tiles | Shown in place of the difference buckets when the run's scope has conclusion rules. See [Conclusions](#conclusions). |
 | Rule selector | The panel at the side lists **All** plus each rule, by its name, with its count. Pick a rule to see only the pairs that failed it; the buckets give way to one **Total results** count. |
 | **Record search** | Type a record ID to find it in the differences. |
@@ -78,9 +78,11 @@ Nothing is stored until you choose **Save conclusions**, which saves the whole l
 **View previous runs** opens the history for one saved run, grouped into:
 
 - **In Progress**: runs still working. Open one to watch it.
-- **Needs Attention**: runs that failed. Open one to retry it from the step that failed; see [Retrying a failed run](/guides/run-reconciliation#retrying-a-failed-run).
+- **Needs Attention**: runs that failed. Open one to retry it from the step that failed; see [Retrying a failed run](/guides/run-reconciliation#retrying-a-failed-run). A newer successful result clears an older failure from this group.
 - **Most Recent**: the latest result.
 - **Previous Results**: earlier results, newest first.
+
+A run that failed, was cancelled or had no data after writing a result file carries a **Failed**, **Cancelled** or **No data** badge on its result, here and on the run page's latest result. Read such a result as incomplete.
 
 ## Common result categories
 
@@ -89,7 +91,7 @@ Nothing is stored until you choose **Save conclusions**, which saves the whole l
 | Matched | Not listed. A matched pair that passes every rule is not a difference. |
 | Missing from one side | The **Missing from** *system* bucket for the side that lacks it. |
 | Value mismatch | The **Rule differences** bucket, and under each failed rule in the rule selector. |
-| Repeated key | Each record under the key is a finding. See [Repeated keys](/reference/reconciliation-runs#repeated-keys). |
+| Repeated key | The **Duplicated** bucket: each record under the key, and the other system's record for that key. See [Repeated keys](/reference/reconciliation-runs#repeated-keys). |
 | Processing error | The run fails. The run page shows the error, and **Run steps** marks the step that failed. See [Failed run](/troubleshooting/reconciliation-runs#failed-run). |
 
 ## Where the numbers come from

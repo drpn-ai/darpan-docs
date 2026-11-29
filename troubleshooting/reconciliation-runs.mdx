@@ -42,6 +42,8 @@ When the cause is fixed, or was transient, choose **Retry from** *step*. The ret
 - "*Saved run* was edited after run *id* started, so its extracts no longer answer the same question; run it again instead."
 - "Run *id* did not finish reading either side, so there is nothing to retry from; run it again instead."
 
+A run that failed or was cancelled after writing its result file shows a **Failed** or **Cancelled** badge on that result, in run history and on the run page's latest result, so it does not read as a clean result.
+
 A scheduled run whose source read fails ends failed and is retried. It does not report the window as having no data, so an empty result means the source had nothing to read.
 
 ## A side cannot be filtered
@@ -83,7 +85,8 @@ Check:
 - Identifiers use the same formatting.
 - The selected schema reads the intended columns.
 - Both sides cover the same business period. **Month to Date** reads the 1st of yesterday's month through yesterday, so a run started on the 1st reads the whole previous month.
-- Repeated keys. A key that repeats on either side is left out of the compare on both sides, so its records count as duplicates rather than matches. If a source legitimately has several rows per key, use a [composite matching key](/reference/composite-matching-keys). If the repeats are expected, for example one return record per resolution, a conclusion rule with the outcome Hide can explain them: hidden repeated-key rows leave the difference count, and the run's repeated-key warning goes away once every repeat is hidden. A repeat no rule explains still warns.
+- Repeated keys. A key that repeats on either side is left out of the compare on both sides, so its records, and the other side's record for it, count under **Duplicated** rather than as matches.
+- Blank keys. A record with an empty key is left out of the compare; the run's warning says how many. If a source legitimately has several rows per key, use a [composite matching key](/reference/composite-matching-keys). If the repeats are expected, for example one return record per resolution, a conclusion rule with the outcome Hide can explain them: hidden repeated-key rows leave the difference count, and the run's repeated-key warning goes away once every repeat is hidden. A repeat no rule explains still warns.
 
 ## Difference count is higher than expected
 

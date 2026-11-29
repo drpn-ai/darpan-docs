@@ -116,7 +116,7 @@ Past the waiting limit, a new run is refused with: "This tenant already has *N* 
 
 The difference count on a run's result is:
 
-> records missing from one side + rule differences + duplicate records
+> records missing from one side + rule differences + records under repeated keys
 
 Rule differences are value mismatches on matched records, found by the run's rules. A run with value mismatches and no missing records therefore has a non-zero difference count.
 
@@ -126,13 +126,18 @@ A run that checks one system has no second side: every row it reports is a findi
 
 A compare ID should identify exactly one record on each side. When a side of a two-system run produces the same compare ID more than once after normalization:
 
-- Every record under the repeated key becomes a finding (`DUPLICATE_IN_FILE_1` or `DUPLICATE_IN_FILE_2`) for the side it repeats on. It counts toward the difference count.
-- The key is left out of the compare on both sides, so the other side's record is not reported missing.
+- Every record under the repeated key becomes a finding (`DUPLICATE_IN_FILE_1` or `DUPLICATE_IN_FILE_2`) for the side it repeats on.
+- The other side's record for that key, when there is one, is a finding of its own (`DUPLICATE_IN_FILE_1_PAIRED` or `DUPLICATE_IN_FILE_2_PAIRED`, noted "Paired with a key repeated in *system*"). A key twice in one system and absent from the other therefore reads differently from a key twice in one and once in the other.
+- These rows count toward the difference count and show under **Duplicated** on the result page. The key is left out of the compare on both sides, so it is neither matched nor reported missing.
 - The run finishes with the rest of its results and records a processing warning naming how many keys repeated.
 
 This applies to every two-system run: a repeated key never fails the run or collapses into a match, and run setup has no question about it.
 
-If a source legitimately carries several rows per key, use a [composite matching key](/reference/composite-matching-keys) that makes each row unique.
+If a source legitimately carries several rows per key, use a [composite matching key](/reference/composite-matching-keys) that makes each row unique. A conclusion rule with the outcome Hide can explain expected repeats; the other side's record for a key is hidden only once every repeat of that key is hidden.
+
+## Blank keys
+
+A record whose key is empty cannot be compared. It is left out of the compare, and the run's processing warning says how many records each side left out, for example "FILE_1 (HotWax) has 2 record(s) with a blank key; they are left out of the compare."
 
 ## Extract files
 

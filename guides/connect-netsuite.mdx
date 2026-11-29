@@ -1,6 +1,6 @@
 ---
 title: "Connect NetSuite"
-description: "Save the NetSuite auth profiles and endpoints Darpan stores for a tenant."
+description: "Save the NetSuite auth profiles Darpan signs in with, and write the SuiteQL queries runs read."
 ---
 
 NetSuite involves more moving parts than most connections: account IDs, role permissions, integration records, certificates. Confirming these with the NetSuite owner before you start means a failure gives you a useful error instead of a dead end.
@@ -19,7 +19,7 @@ Confirm:
 
 ## Open NetSuite settings
 
-From **Ask Darpan**, open **Open NetSuite Settings**. The **NetSuite** page lists your auth profiles under **Auth**; **Create Auth Profile** adds one. Endpoints are not on this page: they live on each auth profile's details page.
+From **Ask Darpan**, open **Open NetSuite Settings**. The **NetSuite** page lists your auth profiles under **Auth**; **Create Auth Profile** adds one.
 
 ## Create an auth profile
 
@@ -42,16 +42,10 @@ Secrets are write-only on edit: leave the password, token, or private key blank 
 
 ## Open an auth profile
 
-Choose a profile under **Auth** to open its details page: its settings, the **Endpoints** that use it, and **Create Endpoint** to add one.
+Choose a profile under **Auth** to open its details page. It shows the profile's **Config ID**, **Auth Type** and **Active**, plus the **Username** for a Basic profile, or the **Scope** and **Token URL** for an OAuth 2.0 one. Secrets are never shown. The pencil opens the profile to edit it.
 
 - **Run connection diagnostics** checks an OAuth 2.0 profile from outside the run: Darpan asks NetSuite for a token and runs a one-row SuiteQL query, then lists each check with its result. Nothing is written to NetSuite.
-- **Delete NetSuite auth profile** (the trash button) removes the profile after you confirm. Darpan refuses while anything still signs in with it (an endpoint, a NetSuite query, or a saved run) and names what is in the way. Only the owning tenant can delete a profile, and only while it is not shared.
-
-## Create an endpoint
-
-Open the auth profile the endpoint will use, choose **Create Endpoint** under **Endpoints**, and answer the setup questions: the endpoint URL, the HTTP method (**POST**, **PUT**, or **GET**), the auth profile it uses (the one you came from is already selected), optional headers as JSON, connect and read timeouts in seconds, whether it is active, and a label. Darpan gives the endpoint its ID.
-
-An endpoint stays on its auth profile's NetSuite account: the first part of the endpoint URL's host, such as `1234567` in `1234567.restlets.api.netsuite.com`, must name the account the profile signs in to. To call another account, create an auth profile for that account and its endpoints under it.
+- **Delete NetSuite auth profile** (the trash button) removes the profile after you confirm. Darpan refuses while anything still signs in with it (a NetSuite query or a saved run) and names what is in the way. Only the owning tenant can delete a profile, and only while it is not shared.
 
 ## Write a SuiteQL query
 
@@ -77,11 +71,11 @@ If the tenant already has NetSuite checks, Home shows **Import NetSuite Checks**
 
 ## Share with another tenant
 
-When the same NetSuite account serves several tenants, the owning tenant can share an auth profile or endpoint instead of entering the credentials again. Open the saved record and use its **Shared with** panel; see [Share the connection with another tenant](/guides/setup-shopify#share-the-connection-with-another-tenant) for how the panel works.
+When the same NetSuite account serves several tenants, the owning tenant can share an auth profile instead of entering the credentials again. Open the profile, choose the pencil, and use the **Shared with** panel at the end of the form; see [Share the connection with another tenant](/guides/setup-shopify#share-the-connection-with-another-tenant) for how the panel works.
 
 ## Expected result
 
-The auth profile appears under **Auth** on the **NetSuite** page with the label you gave it, and its endpoints appear under **Endpoints** on the profile's details page.
+The auth profile appears under **Auth** on the **NetSuite** page with the label you gave it, and a run's NetSuite side can pick it when you write a query.
 
 ## Troubleshooting
 

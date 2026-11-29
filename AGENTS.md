@@ -21,7 +21,7 @@
 - Use "Darpan" for the product.
 - Use "schema" for a saved JSON schema definition.
 - Use "reconciliation run" for an executed compare workflow.
-- Use "connection" for SFTP, NetSuite, AI provider, and similar external setup records.
+- Use "connection" for SFTP, NetSuite, Shopify, HotWax, and similar external setup records.
 - Use "active company" or "active tenant" only when discussing scoped data access.
 - Use "RuleSet" when referring to the rules-backed reconciliation model.
 
