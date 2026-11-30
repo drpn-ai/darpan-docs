@@ -59,7 +59,7 @@ Open a statement and choose **Add check**:
 | **Matched by** | How the run pairs records, filled from the run's keys. |
 | **Fix owner**, **Fix where** | Who fixes a finding, and in which system. |
 | **Money** | Optional. The **Currency**, and where the expected and actual amounts come from (**Expected from**, **Actual from**), so a finding shows the gap. |
-| **Headline**, **Fix action**, **Passes when** | The words a finding reads with. `{name}` puts in the finding's field of that name; in **Fix action** and **Passes when**, a name the check does not supply is filled from the finding's own records, so `Re-route order {orderName}` names the order. A blank headline reads as the record and what is wrong; for a field mismatch, it names each system's value, such as `ACME-1120: Shipped in HotWax, Pending Billing in NetSuite`. |
+| **Headline**, **Fix action**, **Passes when** | The words a finding reads with. `{name}` puts in the finding's field of that name; in **Fix action** and **Passes when**, a name the check does not supply is filled from the finding's own records, so `Re-route order {orderName}` names the order. A blank headline reads as the record and what is wrong; for a field mismatch, it names each system's value, such as `ACME-1120: Shipped in HotWax, Pending Billing in NetSuite`. When a check compares two systems, name both before any long value (`Shopify and NetSuite engravings differ: {file1Value} / {file2Value}`): the board shows two lines of a headline. |
 
 Choose **Save check**. The check is saved on its own; the settings page's **Save** is not needed for it. A check moved to another statement takes its open findings with it, history kept.
 
