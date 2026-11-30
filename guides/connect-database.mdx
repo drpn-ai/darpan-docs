@@ -23,7 +23,7 @@ Confirm:
 
 ## Create the connection
 
-Save the connection with `facade.DatabaseFacadeServices.save#DatabaseSourceConfig`. It is created in the active tenant; connections are tenant-scoped and are not shared across tenants. `list#DatabaseSourceConfigs` and `delete#DatabaseSourceConfig` read and remove saved connections.
+Save the connection with `facade.DatabaseFacadeServices.save#DatabaseSourceConfig`. It is created in the active tenant; connections are tenant-scoped and are not shared across tenants. `list#DatabaseSourceConfigs` and `delete#DatabaseSourceConfig` read and remove saved connections. A delete is refused while saved queries still use the connection. Otherwise it moves the connection to the bin for your tenant's bin window (14 days by default), where it answers "not found" to every read. `restore#DatabaseSourceConfig` brings it back (owner only), and `list#DatabaseSourceConfigs` with `includeArchived` lists binned connections too. When the window ends, Darpan deletes it.
 
 <Steps>
 <Step title="Describe the server">

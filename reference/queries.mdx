@@ -80,7 +80,7 @@ Each delivery succeeds or fails on its own. Notifications lists a query schedule
 | `WAITING` | Waiting | Due, waiting for a busy server. |
 | `EXPIRED` | Skipped (waited too long) | Waited past an hour and was skipped. |
 | `DISABLED` | Queries are switched off | Queries are switched off on this instance. |
-| `OWNER_LOST` | Owner can no longer send it | The owner left the tenant, is no longer a Tenant admin, or the account is gone or disabled. The schedule switched off. |
+| `OWNER_LOST` | Owner can no longer send it | The owner left the tenant, is no longer a Tenant admin, or the account is gone or disabled. The schedule switched off. A Darpan admin always passes this check, as when the schedule is saved (before 3.6.1, a schedule owned by the framework's `ADMIN` user was switched off at its first run). |
 | `READ_ERROR` | Read failed | The read failed: a field no longer kept, no kept copy yet, no finished result, or the read ran past its time. |
 | `READ_NOT_ALLOWED` | Read not allowed | The read names a dataset, run or audit that is not the tenant's, or the owner is not a member. |
 | `READ_TOO_LARGE` | Read too large | An input had more rows (or groups) than the limit. |

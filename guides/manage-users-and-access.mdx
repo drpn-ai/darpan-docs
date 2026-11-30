@@ -74,7 +74,7 @@ In the admin app, a Darpan admin can:
 
 - On the tenant's page, change a member's role or **Remove** them from the tenant. Removing access from one tenant does not affect their other tenants.
 - On the user's page, **Reset Password**: sets a new temporary password, signs the user out everywhere, and forces a password change at their next sign-in. The next welcome sent to them carries it.
-- **Disable** the account: the user can no longer sign in and is signed out everywhere. **Enable** reverses it. A Darpan admin cannot disable their own account.
+- **Disable** the account: the user can no longer sign in and is signed out everywhere. **Enable** reverses it; **Reset Password** does not, and it leaves a lockout in place too. A Darpan admin cannot disable their own account.
 - On the tenant's page, **Send welcome** sends one member the welcome email again, and **Welcome all** sends it to every member, for example after a new tenant's members were added. A member with no email or a disabled account is named beside the refusal.
 - On the user's page, under **Darpan admin**, **Add** or **Remove** the **Darpan admin** and **Super admin** roles. The users list has a **Darpan admins only** filter. You cannot remove your own Super admin role.
 - On the user's page, under **Two-factor**, **Reset two-factor** removes the person's authenticator app, passkeys and recovery codes and ends their sessions and CLI keys, for someone who lost their phone and has no recovery code. It needs a reason and a code from your own app, and you cannot reset your own.

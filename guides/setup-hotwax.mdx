@@ -84,6 +84,8 @@ Then run one small reconciliation with a narrow date range and confirm HotWax re
 
 On the saved connection's page, choose **Delete HotWax source** and confirm. Only the tenant that owns the connection can delete it, and not while it is shared with other tenants. Stop sharing it first. A tenant the connection is shared with stops sharing instead of deleting.
 
+Deleting moves the connection to the bin for your tenant's bin window (14 days unless your tenant set its own), and the confirmation says how long. Automations that read it are paused, and the delete is refused while the connection feeds an audit, naming the audit: take it out of the audit first. To bring it back, turn on **Show archived** on the connections list and choose **Restore**. Its automations stay paused until you turn each one back on from its automation page. When the window ends, Darpan deletes the connection and the data it kept for it.
+
 ## Troubleshooting
 
 - **Diagnostics fail.** Check the base URL, the auth type, and that the token or key is still valid.

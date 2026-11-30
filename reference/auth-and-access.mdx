@@ -71,6 +71,8 @@ Two-factor adds an authenticator-app code (6 digits, a new one every 30 seconds)
 | From the required date | A person who has not set it up is taken into setup at sign-in, not locked out; the sign-in finishes once a factor is on. |
 | Wrong codes in one sign-in | 5 end the sign-in. Each wrong code also counts as a failed sign-in toward the 3-failure, 5-minute lockout. |
 | Wrong codes in 24 hours | 20 lock codes until a password reset or an admin reset, and the person is emailed. |
+| During a password lockout | Codes and recovery codes are refused, right ones included, and still count toward the 20 in 24 hours. |
+| An attempt Darpan cannot record | Refused, even when right: every password, code and recovery code is counted before it is checked. |
 | A code | Accepted once. |
 | Emails | Setting up the app, adding a passkey, using a recovery code, a code lock, and an admin reset each email the person. |
 

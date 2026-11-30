@@ -11,6 +11,7 @@ Upload problems are usually about the file, not the app. Format mismatch, a sche
 - Upload completes but parsing fails.
 - Fields appear shifted or missing.
 - A CSV cannot be picked when uploading a schema file.
+- A run ends **No data** right after an upload: one uploaded file has no records (a CSV with only its header row, or an empty JSON array). Check the file and upload it again.
 - A run completes with unexpected zero matches. (If the file uploaded cleanly but the run shows zero matches, see [Reconciliation runs](/troubleshooting/reconciliation-runs) for join-key and business-period checks.)
 
 ## Checks

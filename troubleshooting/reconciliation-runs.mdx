@@ -46,6 +46,18 @@ A run that failed or was cancelled after writing its result file shows a **Faile
 
 A scheduled run whose source read fails ends failed and is retried. It does not report the window as having no data, so an empty result means the source had nothing to read.
 
+## A result cannot be shown
+
+The result page, **Download saved result** and the CSV download refuse a result file that was cut off or cannot be read, rather than show part of it as the whole result. The message names the file and the problem:
+
+| Message ends with | Cause |
+| --- | --- |
+| "The result file has no differences section (cut off or unreadable)." | The file stopped before its differences began, or is not a result file. |
+| "The result file ends before its differences section does (cut off after *N* rows)." | Writing the file stopped part way, for example when the server restarted mid-run. |
+| "*N* rows of the result file could not be read." | Some rows are damaged. |
+
+Each starts with "Generated output '*file*' cannot be shown:". Run the saved run again to write a complete result. Before 3.6.1 these files failed with a raw parse error.
+
 ## A side cannot be filtered
 
 A run fails before it reads anything, and the error starts with the side and its system, for example "File 2 (OMS_GQL) cannot be filtered: ...". Darpan stops here on purpose. Comparing the side without its filters would report records you chose to leave out.

@@ -89,6 +89,10 @@ When many findings were fixed after the morning check, choose **Re-check all fin
 
 A new finding is **Open** from the run that finds it. Findings are either **Open** or **Fixed**; there is no waiting period before one is listed. **Acknowledged** is not a third state: an acknowledged finding is still open, set aside with a note.
 
+## Two findings for what looks like one record
+
+From 3.6.1, a finding's record key is compared exactly: case and a trailing space count. `SO1`, `so1` and `SO1 ` are three different records, so they get three findings. Findings merged before 3.6.1 are not split back. If the keys are the same record in your systems, the difference comes from the source data: fix the key where it was typed. Typing an id in the order lookup still ignores case.
+
 ## An acknowledged finding is back on open
 
 - **Its reminder day came.** With **Remind me in 5 days if still open** on, a finding still open after that day is back under **open**, and its card says, for example, **Acknowledged 5 days ago by Sam R., still open**. Acknowledge it again to start a fresh reminder, or fix it.

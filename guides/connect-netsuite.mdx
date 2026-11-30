@@ -45,7 +45,7 @@ Secrets are write-only on edit: leave the password, token, or private key blank 
 Choose a profile under **Auth** to open its details page. It shows the profile's **Config ID**, **Auth Type** and **Active**, plus the **Username** for a Basic profile, or the **Scope** and **Token URL** for an OAuth 2.0 one. Secrets are never shown. The pencil opens the profile to edit it.
 
 - **Run connection diagnostics** checks an OAuth 2.0 profile from outside the run: Darpan asks NetSuite for a token and runs a one-row SuiteQL query, then lists each check with its result. Nothing is written to NetSuite.
-- **Delete NetSuite auth profile** (the trash button) removes the profile after you confirm. Darpan refuses while anything still signs in with it (a NetSuite query or a saved run) and names what is in the way. Only the owning tenant can delete a profile, and only while it is not shared.
+- **Delete NetSuite auth profile** (the trash button) moves the profile to the bin after you confirm. Darpan refuses while anything still signs in with it (a NetSuite query or a saved run) or while it feeds an audit, and names what is in the way. Only the owning tenant can delete a profile, and only while it is not shared. The confirmation says how long the bin keeps it (14 days unless your tenant set its own). To bring it back, turn on **Show archived** on the **Auth** list and choose **Restore**; automations paused by the delete stay paused. When the window ends, Darpan deletes the profile and the data it kept for it.
 
 ## Write a SuiteQL query
 

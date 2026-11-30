@@ -7,9 +7,9 @@ Darpan releases from newest to oldest, with product and operator changes that af
 
 Version key: headings carry the backend version (`drpn-ai/darpan`); the app (`darpan-ui`) has its own tags, named in each entry: `v2.x` alongside backend `v1.x`, `v3.x` from backend `v2.0.0`, and `v4.x` from backend `v3.0.0`. Backend and app tags are cut together for major and minor releases. A patch can be backend-only or carry an app tag too, as `v1.5.1` did with app `v2.6.1`.
 
-## v3.6.0 — November 2026
+## v3.6.1 — November 2026
 
-Cut with app `v4.5.0` and `darpan` CLI `0.7.1`. A minor release that moves the API contract to version `7`, because five methods and some fields are removed and list fields are typed as they are sent. The theme: every number Darpan shows can be trusted, and every run says plainly when it could not finish.
+Cut with app `v4.5.0` and `darpan` CLI `0.7.1`; `darpan` 3.6.1, app `v4.5.1` and CLI `0.7.2` are the builds to deploy. 3.6.1 puts a deleted connection in a bin you can restore it from, runs uploaded files through the same steps as connected runs, and counts every sign-in attempt before checking it. A minor release that moves the API contract to version `7`, because five methods and some fields are removed and list fields are typed as they are sent; 3.6.1 adds six methods and keeps it at `7`. The theme: every number Darpan shows can be trusted, and every run says plainly when it could not finish.
 
 ### Run results
 
@@ -18,6 +18,11 @@ Cut with app `v4.5.0` and `darpan` CLI `0.7.1`. A minor release that moves the A
 - A run with nothing to compare, or with only value differences or repeated keys, is no longer reported as clean. Records with a blank key, and a side that read nothing, add a warning instead of passing silently.
 - Rows hidden by a conclusion come off the difference counts and the notification's mismatch count. A count of 0 shows as 0.
 - Keys written as decimals ("7.0"), or ending in a tab or line break, match their plain form. Rows in a result file come in a stable order.
+- A run of uploaded files takes the same steps as a connected run (3.6.1): **Run steps** shows each file staged, then the compare, conclusions and the write. Conclusion rules and hidden findings apply to uploads, CSV files included, so their counts are the counts after hiding. An uploaded file with no records ends the run as **No data**, and a cancel takes effect between steps. Uploaded files are still not checked against a live system.
+- Each run stores its counts once, and the result tiles, run history, the diff page, search and the run-completed message all show those stored counts, so they agree (3.6.1). A single-system run's message calls its findings value differences, not repeated keys. Older results change only where their stored counts disagreed.
+- A scheduled run's result is named after its saved run (3.6.1): Ask Darpan lists it as **Open Result:** *run name* and finds it by that name. Results from before keep their file name.
+- Large results open and download without loading everything first (3.6.1). A result file that was cut off says so on the page and in its downloads, instead of showing part of the result as the whole.
+- Records set aside on an earlier read no longer apply when the same file name is read again (3.6.1): conclusions, sync pulses and return checks read every record of the new read.
 
 ### Dates and time zones
 
@@ -29,6 +34,7 @@ Cut with app `v4.5.0` and `darpan` CLI `0.7.1`. A minor release that moves the A
 - Findings close per statement: a record still breaking another statement keeps its finding open. Rows no statement owns appear under **Not covered by any rule**.
 - Picking a cause lists only the orders headed by that cause. Fewer wrong causes when payment or return data is incomplete.
 - An audit retry uses the read time of its own data, and replaying an older day no longer overwrites a finding's current state.
+- A finding's record key is compared exactly (3.6.1): "SO1", "so1" and "SO1 " are three findings from now on. Findings merged before stay merged. A sync pulse no longer misses a batch of keys when one differs from another only by case or a trailing space. Typing an id in the order lookup still ignores case.
 
 ### Notifications
 
@@ -42,6 +48,7 @@ Cut with app `v4.5.0` and `darpan` CLI `0.7.1`. A minor release that moves the A
 - Passkey sign-in without a username works with passkeys stored on your device. A person required to use two-factor loses web access at the required date until they add one.
 - View-only members can't cancel runs, run database queries or read live NetSuite fields. Chat webhook links and NetSuite header values are shown only to people who may edit them. A User who may save a connection may also test it.
 - Security hardening across sign-in, connections, the API and stored error text.
+- Every password, authenticator code and recovery code now counts toward the lockout before it is checked (3.6.1). If Darpan cannot record an attempt, it refuses it, even with the right password, with the usual invalid credentials message: try again. While an account is locked out, codes are refused too. Setting a password, an admin's reset included, no longer re-enables a disabled account or ends a lockout; an admin uses **Enable**.
 
 ### Connections
 
@@ -50,16 +57,19 @@ Cut with app `v4.5.0` and `darpan` CLI `0.7.1`. A minor release that moves the A
 - A new Shopify install starts with every endpoint on. When a store asks for erasure, Darpan also deletes what it kept for that store.
 - Shopify, NetSuite and HotWax reads fail or warn when they can't finish, instead of passing a partial read. HotWax windows read as UTC, and editing a HotWax connection with the headers field blank keeps the saved headers.
 - Database connections: a healthy DB2 source no longer reads as failed, and a TLS connect failure says so in plain words.
+- Deleting a connection moves it to a bin (3.6.1) for 14 days by default; a tenant can set its own window, and the confirmation says how long. **Show archived** on the Shopify, HotWax, NetSuite and SFTP lists shows it, and **Restore** brings it back with its settings; the CLI restores too, from `0.7.2`. Database connections go to the bin as well. The automations that read it are paused by the delete and stay paused after a restore until you turn them back on. When the window ends, Darpan deletes the connection and the data it kept for it. SFTP servers can now be deleted, and a delete is refused while an audit reads the connection. See [Connections](/troubleshooting/connections).
 
 ### Settings
 
 - Long text settings save correctly. A peak period name can't contain a date. A stored rule with no field path is kept and marked until you give it one.
 - The Requests and Roadmap page and the unused AI provider settings are gone. Creating a user needs an email address.
+- A query schedule owned by a Darpan admin is no longer switched off at its first run (3.6.1).
 
 ### Operators
 
 - 3.6.0 moves every component with it: `darpan-hotwax` `v1.5.0`, `shopify-darpan` `v0.13.0`, `netsuite-darpan` `v0.9.0`, `database-darpan` `v0.4.2`, `darpan-agent` `v0.5.2`, `moqui-gql` `v1.1.2` and `moqui-rules` `v0.2.1`. Pause the retention job (`run_DataRetention_daily`) before the deploy. Its upgrade data (2,285 records, loaded on boot) is mostly the mascot's regenerated words and routes. Run the new migrations one at a time after the deploy, dry run first: the NetSuite RESTlet table drop, the orphaned-schema drops, the AI-settings cleanup, a nullable agent column, the wider setting value, the rule shape report and the retired seed rows cleanup. Run the two drops only after the first checks on the new version pass: a rollback to 3.5.9 still starts, but without the dropped data. Resume the retention job after the drops, then deploy app `v4.5.0`.
 - The framework's System and Tools apps and the old admin screens under `/apps/darpan` are closed; the app and the admin app cover them. API contract version `7`: see the [API changelog](https://developers.drpn.ai/api-reference/changelog).
+- 3.6.1 moves every component with it: `darpan-hotwax` `v1.5.1`, `shopify-darpan` `v0.13.1`, `netsuite-darpan` `v0.9.1`, `database-darpan` `v0.4.3`, `darpan-agent` `v0.5.3`, `moqui-gql` `v1.1.3` and `moqui-rules` `v0.2.2`; `moqui-jexl` stays at `v0.2.2`. Its upgrade data (loaded on boot) brings the mascot's words for the connection bin and three migrations, all off. Run them one at a time after the deploy, each as enable, dry run, read, run: `REKEY_MASCOT_ACTIONS`, `EXACT_RECORD_KEYS` (MySQL 8; audit and sync pulse writes wait while it copies, so run it with nothing live) and `ORPHAN_KEPT_DATA` (drops data kept for connections deleted before the bin; it cannot be undone). The retention job's new pass empties the bin after its window. Then deploy app `v4.5.1`. The API contract stays at `7` with six new methods for the bin. See [Production](https://developers.drpn.ai/self-host/production), "Upgrading to 3.6.1".
 
 ## v3.5.9 — November 2026
 

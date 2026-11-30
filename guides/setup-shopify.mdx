@@ -93,7 +93,9 @@ The same panel appears on HotWax connections and on NetSuite auth profiles and e
 
 ## Remove a connection
 
-On the saved connection's page, choose **Delete Shopify config** and confirm. Only the tenant that owns the connection can delete it, and not while it is shared with other tenants. Stop sharing it first. Darpan does not check whether runs still read through the connection, so check which runs depend on it before you delete it.
+On the saved connection's page, choose **Delete Shopify config** and confirm. Only the tenant that owns the connection can delete it, and not while it is shared with other tenants. Stop sharing it first. Darpan pauses the automations that read the connection but does not check saved runs, so check which runs depend on it before you delete it.
+
+Deleting moves the connection to the bin for your tenant's bin window (14 days unless your tenant set its own), and the confirmation says how long. Automations that read it are paused, and the delete is refused while the connection feeds an audit, naming the audit: take it out of the audit first. To bring it back, turn on **Show archived** on the connections list and choose **Restore**. Its automations stay paused until you turn each one back on from its automation page. When the window ends, Darpan deletes the connection and the data it kept for it. Installing the Darpan app on the same store again while its connection is in the bin restores that connection with fresh tokens.
 
 
 ## Troubleshooting

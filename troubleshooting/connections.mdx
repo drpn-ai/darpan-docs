@@ -41,6 +41,8 @@ If an address worked before and is now refused, check whether its host now resol
 
 **Who can change connections.** A Tenant user, Company editor or Tenant admin can add, edit and delete connections. A Company view only member can read them; a save is refused with a message that the tenant has only view access.
 
+**A deleted connection is in the bin.** Deleting a Shopify, HotWax, NetSuite, SFTP or database connection moves it to the bin for your tenant's bin window (14 days unless your tenant set its own). A binned connection is not offered as a source, and runs that read it fail as if it were missing. To bring it back, turn on **Show archived** on its connections list and choose **Restore**; the automations the delete paused stay paused until you turn each one back on from its automation page. A delete is refused with "This connection feeds audit *name*; take it out of the audit first." while an audit reads it. After the window, the connection and the data Darpan kept for it are deleted and can't be restored.
+
 ## Shopify
 
 Setup guide: [Set up Shopify](/guides/setup-shopify).

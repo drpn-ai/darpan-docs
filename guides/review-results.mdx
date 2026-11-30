@@ -20,7 +20,7 @@ The results page is where a reconciliation earns its keep. It shows which record
 | --- | --- |
 | Source files | The files each side read, with a download for each while it is kept. Extracts read from a source system are deleted 7 days after the run. |
 | **Run steps** | The stages the run went through and how each ended. Collapse it once you have read it. |
-| Difference buckets | **Missing from** *system* for each side, **Duplicated** when a key repeats, and **Rule differences** when any rule failed. **Rule differences** counts only matched pairs that failed a rule; records under a repeated key are counted under **Duplicated**. A run that checks one system shows a single **Findings** bucket. Select a bucket to filter the list to it. |
+| Difference buckets | **Missing from** *system* for each side, **Duplicated** when a key repeats, and **Rule differences** when any rule failed. **Rule differences** counts only matched pairs that failed a rule; records under a repeated key are counted under **Duplicated**. A run that checks one system shows a single **Findings** bucket. Select a bucket to filter the list to it. The tiles show the counts the run stored, so they match run history and the run's notification. |
 | Conclusion tiles | Shown in place of the difference buckets when the run's scope has conclusion rules. See [Conclusions](#conclusions). |
 | Rule selector | The panel at the side lists **All** plus each rule, by its name, with its count. Pick a rule to see only the pairs that failed it; the buckets give way to one **Total results** count. |
 | **Record search** | Type a record ID to find it in the differences. |
@@ -83,6 +83,10 @@ Nothing is stored until you choose **Save conclusions**, which saves the whole l
 - **Previous Results**: earlier results, newest first.
 
 A run that failed, was cancelled or had no data after writing a result file carries a **Failed**, **Cancelled** or **No data** badge on its result, here and on the run page's latest result. Read such a result as incomplete.
+
+A scheduled run's result is named after its saved run: **Open Result:** *run name* in **Ask Darpan**, and on the result page. Results from before 3.6.1 keep their file name.
+
+If a result file was cut off or cannot be read, the result page and its downloads say so instead of showing part of it as the whole result. See [A result cannot be shown](/troubleshooting/reconciliation-runs#a-result-cannot-be-shown).
 
 ## Common result categories
 

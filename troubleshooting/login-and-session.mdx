@@ -62,7 +62,11 @@ If a fresh tab shows the login page while another tab is still working, you are 
 | Longest web sign-in | 24 hours, then sign in again |
 | CLI sign-in | 7 days |
 
-After three wrong passwords, the account refuses sign-in for five minutes even with the right password. Wait it out rather than retrying, because each retry during the lockout gets the same refusal.
+After three wrong passwords, the account refuses sign-in for five minutes even with the right password. Wait it out rather than retrying, because each retry during the lockout gets the same refusal. While the lockout lasts, authenticator codes and recovery codes are refused too, right ones included, and each still counts toward the 20-in-24-hours code lock.
+
+Every attempt is counted before it is checked. If Darpan cannot record an attempt, for example while the database is busy, it refuses that attempt even with the right password and shows the usual invalid username or password message. Try again in a moment.
+
+Setting a new password does not end a lockout or re-enable a disabled account, and an admin's **Reset Password** doesn't either. A Darpan admin re-enables a disabled account with **Enable** in the admin app.
 
 ## Two-factor
 
