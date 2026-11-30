@@ -130,6 +130,8 @@ A peak period or sync pair refuses a save that would not work, and says why. Fix
 
 When a pair's facts say **last pulse failed** *time*, the pulse could not read one of the systems. The next pulse tries again on its own. If it keeps failing, check the connection in [Connections](/troubleshooting/connections).
 
+When a new peak date's first pulse runs, orders still late from an earlier date leave the pulse without a caught-up card. That is by design: the pulse reports on its own day, and the daily check reports those orders. Consecutive dates, such as Dec 24 and 25, count as one stretch.
+
 ## Slack alerts specifically
 
 | Symptom | What to check |

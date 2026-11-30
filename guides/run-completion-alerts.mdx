@@ -65,6 +65,8 @@ Under the verdict, a **Details** block lists the counts:
 - **&lt;rule name&gt; Mismatch: N**, one line per named rule, busiest first. Past eight rules, the rest share one **+N more rules** line.
 - **Field mismatches: N** pools mismatches from rules with no name.
 
+From 3.6.2 these lines count only the rows the run reports: rows a conclusion hides come off their rule's line, and a rule whose every row is hidden has no line.
+
 Mismatch lines appear only when there are mismatches. No alert prints a rule's formula.
 
 The verdict names the situation:

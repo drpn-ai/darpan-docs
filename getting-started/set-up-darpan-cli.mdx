@@ -99,8 +99,9 @@ The choice is saved on this machine. To use a different tenant for one command, 
 | `darpan result <id>` | A run's result, or only its differences. |
 | `darpan audits` and `darpan report` | Your tenant's audits, and one morning's audit report as the audit page shows it. |
 | `darpan findings list` and `darpan findings show <id>` | Audit findings, filtered and paged; one finding in full. |
+| `darpan findings by-order` | Every open finding, past the report's 50: one row per order, with its lines folded in, and one per return or credit memo. From `darpan` 0.7.3, add `--state acknowledged` or `--state all` for the others. |
 | `darpan guide` | The usual path, limits, and what each role can do. |
-| `darpan help` | Every command. |
+| `darpan help` | Every command. From `darpan` 0.7.3, `darpan <command> --help` or `darpan help <command>` shows that command's flags. |
 
 Commands print JSON. The CLI can do anything your role lets you do in the app, and the server checks your role on every call. It reads data, starts and cancels runs, plays audits and re-checks findings, and asks a connected system a fresh read-only question. With `darpan` 0.3.0 or later, it also makes the changes your role allows. Connection passwords, tokens and keys, sign-in, two-factor, passkeys, CLI access, and Shopify or Slack installs stay in the app. A secret given to an AI assistant is kept in its transcript.
 

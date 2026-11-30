@@ -92,6 +92,8 @@ When an orders run compares **Shopify orders** with **HotWax orders**, Darpan al
 
 Each run looks up every exchange left over, 100 order IDs per HotWax request.
 
+An exchange made online adds its new line to the original Shopify order, and Shopify holds that line until the return arrives; HotWax makes the exchange order only then. From 3.6.2 a Shopify order carries **Return Status** (Shopify's return state for the whole order), so a cause can treat an order held for a return still on its way as expected instead of as not fulfilled.
+
 ## Reading the result
 
 Each check records its counts on the run, in a note that starts **Return presence check:**, **Rebuilt return pairing:**, or **Exchange presence check:**. The notes say what each rule removed and how many exchanges were matched, pending, or in transit, so a count that moved between runs can be traced rather than guessed at.
