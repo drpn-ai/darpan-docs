@@ -10,3 +10,7 @@ drafts/
 images/checks-passed.png
 images/hero-dark.png
 images/hero-light.png
+
+# Internal authoring guides: not for readers
+AGENTS.md
+VOICE.md
