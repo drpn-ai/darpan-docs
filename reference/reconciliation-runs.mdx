@@ -136,6 +136,8 @@ A compare ID should identify exactly one record on each side. When a side of a t
 
 This applies to every two-system run: a repeated key never fails the run or collapses into a match, and run setup has no question about it.
 
+A side whose system splits one record across several on purpose can add them up instead: set by the Darpan team, the side's records under one key become one record before the compare, with the named amount fields totalled and any other field kept when the records agree, or listed when they differ (two credit memos for one return read as one credit, their numbers listed together). Its keys no longer repeat, so they are compared like any other.
+
 If a source legitimately carries several rows per key, use a [composite matching key](/reference/composite-matching-keys) that makes each row unique. A conclusion rule with the outcome Hide can explain expected repeats; the other side's record for a key is hidden only once every repeat of that key is hidden.
 
 ## Blank keys

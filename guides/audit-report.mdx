@@ -16,7 +16,7 @@ Confirm:
 
 ## Read the audit page
 
-Home lists each audit under **Audit**, first. The page opens on the last morning that was due: yesterday's until the audit's scheduled time, then today's. A check that already ran today, or an audit with **Daily schedule** off, opens on today. Beside the audit's name, the circular-arrow icon (**Re-check all findings**) re-checks every open finding of the report's period now; see [Re-check all findings](#re-check-all-findings). Under the audit's name, one line gives the run type, the dates the report covers and read, and today's movement: new, fixed today, and the oldest open finding. On a monthly audit, a period picker beside the name offers the report's month and the two before it.
+Home lists each audit under **Audit**, first. Each morning's run reads whole days and reports the day before it runs: the run on the 15th reports the 14th, and the run on the 1st reports the last day of the month just ended. The page opens on the last day reported: yesterday's once today's run has run, and the day before until then. An audit with **Daily schedule** off opens on today. Beside the audit's name, the circular-arrow icon (**Re-check all findings**) re-checks every open finding of the report's period now; see [Re-check all findings](#re-check-all-findings). Under the audit's name, one line gives the run type, the dates the report covers and read, and today's movement: new, fixed today, and the oldest open finding. On a monthly audit, a period picker beside the name offers the report's month and the two before it.
 
 | Toolbar | Does |
 | --- | --- |
@@ -140,7 +140,7 @@ Your note joins the list, and the Darpan team gets it with the finding attached.
 
 ## How findings close
 
-A fix counts when a check sees it, not when someone says so. Each morning run re-checks open findings by key and reads the month so far, so a finding fixed in its own system closes on the next run. To close fixed findings before then, see [Re-check all findings](#re-check-all-findings). There is no control that marks a finding fixed by hand, and acknowledging one does not close it.
+A fix counts when a check sees it, not when someone says so. Each morning run re-checks open findings by key and reads the month so far, through the end of yesterday, so a finding fixed in its own system closes on the next run. To close fixed findings before then, see [Re-check all findings](#re-check-all-findings). There is no control that marks a finding fixed by hand, and acknowledging one does not close it.
 
 A check that reads HotWax orders by order date also reads, each morning, the orders whose items were approved, completed or cancelled since its last read, when they were placed in the period. So an order completed days after it was placed is seen completed, and its other systems are read for it by key. An order placed before the period stays out.
 

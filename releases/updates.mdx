@@ -8,16 +8,17 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
-<Update label="v3.6.2" description="November 30, 2026" tags={["Runs", "Audits", "Alerts", "Connections", "Sign-in", "CLI"]}>
+<Update label="v3.6.3" description="December 1, 2026" tags={["Runs", "Audits", "Alerts", "Connections", "Sign-in", "CLI"]}>
 
 - Every count agrees: run totals add up, repeated keys get their own **Duplicated** group, and a failed, cancelled or empty run says so on every page.
 - A deleted connection waits in a bin, 14 days by default, and **Restore** brings it back with its settings.
-- A sync pulse names each order that goes late, and an open finding shows **Fixed when**: what closes it.
+- Each morning's audit reports yesterday, read whole, so the run on the 1st closes the month just ended. An open finding shows **Fixed when**: what closes it.
 
-Covers 3.6.0 to 3.6.2. With app `v4.5.4` and CLI `0.7.3`.
+Covers 3.6.0 to 3.6.3. With app `v4.5.4` and CLI `0.7.3`.
 
 ### Run results
 
+- A run side can add up its records under one key, set by the Darpan team (3.6.3): two credit memos for one return compare as one credit against the amount it should be, instead of being left out as a repeated key.
 - When a key repeats on one side, its partner record now shows as its own row, so totals add up. A new **Duplicated** group on the run page lists the repeated keys, and the Rule differences group matches its count. The Missing and Rule difference tiles show the number of rows you get when you click them.
 - A run that failed, was cancelled or found no data says so on every page that shows it: the saved result, run history and the automation dashboard.
 - A run with nothing to compare, or with only value differences or repeated keys, is no longer reported as clean. Records with a blank key, and a side that read nothing, add a warning instead of passing silently.
@@ -35,6 +36,9 @@ Covers 3.6.0 to 3.6.2. With app `v4.5.4` and CLI `0.7.3`.
 
 ### Audits
 
+- Each morning's run reads whole days, through the end of yesterday, and reports that day (3.6.3). The run on the 1st closes the month just ended, so the month's last day is no longer left unread, and a system read by date is no longer compared with only the first hours of another. The audit page opens on yesterday once the morning's run has run.
+- Older open findings are re-checked in Shopify however many there are (3.6.3): a re-check of more than about 190 orders no longer stops with "Older findings were not re-checked".
+- Checks that read the same NetSuite query share one read only when they read it with the same filters (3.6.3), so a check that looks at part of the query (only closed lines, say) no longer judges lines outside it.
 - A check that could not read, compare or record its results shows as not checked that morning, in the report, the email and the digest ("Not checked this morning."), and no longer closes findings that are still true.
 - Findings close per statement: a record still breaking another statement keeps its finding open. Rows no statement owns appear under **Not covered by any rule**.
 - Picking a cause lists only the orders headed by that cause. Fewer wrong causes when payment or return data is incomplete.
