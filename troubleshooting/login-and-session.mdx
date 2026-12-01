@@ -8,14 +8,12 @@ Getting locked out of your own tool is the worst kind of broken — you can't ev
 ## Symptoms
 
 - The app redirects back to login.
-- A backend call is refused as not logged in.
-- A JSON-RPC call fails with a CSRF or session error.
+- An action is refused because you are not signed in.
 - The user appears signed in but cannot access expected records.
 - Records from a different tenant appear after working in another tab.
 - Sign-in hangs for a long time before completing.
 - An expired password blocks sign-in.
 - Sign-in is refused even with the right password.
-- A JSON-RPC call or `/rest/login` answers HTTP 403.
 - You forgot your password.
 - A two-factor code or passkey is refused.
 - You were signed out after a break, or the next morning.
@@ -25,7 +23,7 @@ Getting locked out of your own tool is the worst kind of broken — you can't ev
 | Message | What it means |
 | --- | --- |
 | Your session has ended. Sign in again to continue. | The session expired or was refused. A web sign-in ends after 60 minutes with no activity, and 24 hours after sign-in at the latest. Sign in again. |
-| Darpan stepped out for chai. Try again in a moment. | The app could not reach the backend. Check 1 below. |
+| Darpan stepped out for chai. Try again in a moment. | The app could not reach Darpan's server. Check 1 below. |
 | Invalid username or password | A wrong password, a locked account, and a disabled account all get this one message, so it does not say which. See [Lockouts and session length](#lockouts-and-session-length). |
 | Your password must be changed before you can sign in. | The account needs a new password. The sign-in page asks for one; then sign in again. |
 | Your password has expired and must be changed before you can sign in. | Same, for an expired password. |
@@ -35,11 +33,10 @@ The Darpan CLI has its own sign-in messages. See [Set up the Darpan CLI](/gettin
 
 ## Checks
 
-1. Confirm the backend is reachable.
-2. Confirm the frontend is pointed at the intended backend.
-3. Confirm the user is using the correct environment credentials.
-4. Refresh the CSRF token by loading the login page again.
-5. Confirm the user has access to the active tenant.
+1. Reload the page. If it still says Darpan stepped out for chai, Darpan cannot be reached right now: try again in a few minutes, and tell a Darpan admin if it lasts.
+2. Confirm you are on your usual Darpan address. A test instance and the live one keep separate accounts and passwords.
+3. Open the sign-in page again and sign in fresh.
+4. Confirm you are a member of the active tenant. If you are not, ask your Tenant admin or a Darpan admin.
 
 ## How the app keeps you signed in
 
@@ -47,8 +44,8 @@ Darpan environments use one of two session modes. Which one applies depends on h
 
 | Mode | Where | What it means for you |
 | --- | --- | --- |
-| Secure cookie | The hosted app | The session is an HttpOnly cookie that page scripts cannot read, sent with every call alongside an `X-CSRF-Token` header. New tabs share the session. |
-| Per-tab session | Some environments | The session lives in the tab that signed in and is sent as a `login_key` header. A new tab starts signed out and needs its own sign-in, and closing the tab ends the session. |
+| Secure cookie | The hosted app | The session is kept in a secure browser cookie. New tabs share the session. |
+| Per-tab session | Some environments | The session lives in the tab that signed in. A new tab starts signed out and needs its own sign-in, and closing the tab ends the session. |
 
 If a fresh tab shows the login page while another tab is still working, you are on a per-tab environment. Sign in again in the new tab.
 
@@ -112,28 +109,11 @@ The active tenant is stored on your user account on the server, not in the brows
 
 - Reload any other open tabs after switching tenant, and confirm the tenant shown before saving.
 - To work in two tenants side by side, use two different user accounts.
-- Never share a login between a browser user and an API integration. An integration that switches tenant moves the person's session too, and the reverse.
-
-## A session is restored, but a call was still refused
-
-Darpan checks the session by asking the backend, and that check restores the session from the login cookie before answering. So a session probe can report a healthy, authenticated session about a call the backend has just refused.
-
-Read the failing call's own response body rather than the probe or the HTTP status alone. A refused call returns a JSON-RPC `error` object. A call made without a session is refused with an error message saying the user must be logged in, not with HTTP 401, and depending on the failure the HTTP status may be 500 or 200. A check that only looks for 401 will report success on a refusal.
-
-## A call is refused with HTTP 403
-
-`/rpc/json` dispatches only `facade.*`, `admin.*` and `gql.*` methods. Any other method, such as a stock Moqui service like `org.moqui.impl.UserServices.update#Password`, gets HTTP 403 before dispatch, signed in or not, and so does every batch that contains one. The framework's `/rest/login` endpoint also answers 403.
-
-- Call a `facade.*`, `admin.*` or `gql.*` method instead.
-- Sign in with `facade.AuthFacadeServices.login#Session`, not `/rest/login`.
-
-HTTP Basic credentials, or a username and password sent as request parameters or in a request body, answer HTTP 401 on any route, even when the password is right. Use a session from `login#Session` or an API key instead.
-
-A 403 here is not a session problem: signing in again does not change it.
+- Never share a login between a person and an integration. An integration that switches tenant moves the person's session too, and the reverse.
 
 ## Sign-in is slow rather than failing
 
-A sign-in that eventually succeeds after a long pause is a different failure from one that is rejected quickly. A slow sign-in points at contention on the account record rather than at the credentials, and it affects everyone signing in against that record, not one person.
+A sign-in that eventually succeeds after a long pause is a different failure from one that is rejected quickly. A slow sign-in points at many sign-ins on the same account at once rather than at the credentials, and it affects everyone signing in with that account, not one person.
 
 A fast rejection points at the account state instead: an expired password, a required password change, a lockout, or a disabled account. Wrong two-factor codes count toward the same lockout as wrong passwords. An expired or must-change password is changed on the sign-in page, and a forgotten one through [Forgot password](#forgot-password), so neither needs an administrator.
 
@@ -141,10 +121,6 @@ A fast rejection points at the account state instead: an expired password, a req
 Sharing one account across several people makes the slow-sign-in case much more likely, and makes it look intermittent. It also means one person's tenant switch moves everyone else's tabs. Give each person their own account.
 </Note>
 
-## API testing shape
-
-For API testing, authenticate against the assigned backend and send the session cookie plus `X-CSRF-Token` with `/rpc/json`. On a per-tab environment, send the `login_key` header returned at sign-in instead. Use placeholder values only.
-
 <Warning>
-Share only redacted examples in documentation, support threads, or external comments. Real cookies, CSRF tokens, login keys, and passwords stay out of public material.
+When you report a sign-in problem, leave out passwords, codes and recovery codes. Nobody at Darpan needs them.
 </Warning>

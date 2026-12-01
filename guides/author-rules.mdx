@@ -136,7 +136,7 @@ The **Ruleset Manager** lists the run's exclusions in their own panel next to th
 
 The rule editor offers field names rather than asking you to type them, and where they come from depends on the source.
 
-**API sources** draw their fields from the connector registry — the same registry that defines which endpoints a source exposes. A field appears on the rules board because the connector declares it, so adding an endpoint or a field is a matter of registry data rather than an application change. Fields withdrawn from a connector stop being offered, and rules that referenced them surface as needing attention rather than failing silently at run time.
+**API sources** offer the fields Darpan knows each endpoint returns. Fields withdrawn from a connector stop being offered, and rules that referenced them surface as needing attention rather than failing silently at run time.
 
 **CSV sources** offer the file's own column list. Pick the column instead of typing its name — a typo in a field path produces a rule that compares nothing and reports every pair as passing, which is the hardest kind of mistake to notice.
 

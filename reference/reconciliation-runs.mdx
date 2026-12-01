@@ -17,17 +17,17 @@ Every run has one of three types, chosen when you create it.
 
 ## Status interpretation
 
-| Status | Enum ID | Meaning |
-| --- | --- | --- |
-| Pending | `AUT_STAT_PENDING` | The run record exists but processing has not started or completed. |
-| Running | `AUT_STAT_RUNNING` | Darpan is processing inputs. |
-| Succeeded | `AUT_STAT_SUCCESS` | Processing finished and output is ready to review. |
-| No data | `AUT_STAT_NO_DATA` | Processing finished but no input data was available. From 3.4.6, when one side kept records and the other read none, or kept none after its filters, an automation run did not really run: Darpan is alerted, and its audit checks are **Not run**. A quiet day is when both sides read none, when one read none and the other kept none, or when a side kept none the morning after it kept some (the second morning in a row is an error). On a quiet day the run's chat spaces get one line saying there was nothing to compare, and its audit checks close nothing. |
-| Failed | `AUT_STAT_FAILED` | Processing stopped before producing expected output. |
-| Skipped duplicate | `AUT_STAT_SKIP_DUP` | This window was already processed, so the run was skipped. |
-| Cancelled | `AUT_STAT_CANCELLED` | You stopped the run with **Cancel run** before it finished. Work completed before the stop is discarded. |
-| Dead-lettered | `AUT_STAT_DEAD_LETTER` | Automation executions only. A scheduled execution failed transiently, used up its retries, and was given up on. Darpan is alerted, and the automation's chat space is told it did not run. |
-| Not run | `AUT_STAT_NOT_RUN` | Lifecycle runs only. A question above this one failed or was switched off, so this one was not asked. |
+| Status | Meaning |
+| --- | --- |
+| Pending | The run record exists but processing has not started or completed. |
+| Running | Darpan is processing inputs. |
+| Succeeded | Processing finished and output is ready to review. |
+| No data | Processing finished but no input data was available. From 3.4.6, when one side kept records and the other read none, or kept none after its filters, an automation run did not really run: Darpan is alerted, and its audit checks are **Not run**. A quiet day is when both sides read none, when one read none and the other kept none, or when a side kept none the morning after it kept some (the second morning in a row is an error). On a quiet day the run's chat spaces get one line saying there was nothing to compare, and its audit checks close nothing. |
+| Failed | Processing stopped before producing expected output. |
+| Skipped duplicate | This window was already processed, so the run was skipped. |
+| Cancelled | You stopped the run with **Cancel run** before it finished. Work completed before the stop is discarded. |
+| Dead-lettered | Automation executions only. A scheduled execution failed transiently, used up its retries, and was given up on. Darpan is alerted, and the automation's chat space is told it did not run. |
+| Not run | Lifecycle runs only. A question above this one failed or was switched off, so this one was not asked. |
 
 Pending and Running are the active statuses. Succeeded, No data, Failed, Skipped duplicate and Cancelled are the terminal statuses for a run: a run in any of them is finished, will not change status again, and triggers run-completion alerts. An automation run that fails, or reads nothing on one side, sends one plain line instead of its error; see [When an automation run does not run](/guides/run-completion-alerts#when-an-automation-run-does-not-run). Dead-lettered is also final, but it is recorded on the automation execution rather than on a run result. Not run is final for the lifecycle question that carries it.
 
@@ -35,40 +35,40 @@ A failed run of a saved run offers **Retry from** *step*, named after the step t
 
 ## Stage sequence
 
-A run advances through stages in a fixed order. The current stage is shown on the live run and identifies where a run is spending time or where it stopped. The app shows each stage by its label.
+A run advances through stages in a fixed order. The current stage is shown on the live run and identifies where a run is spending time or where it stopped.
 
-| Order | Stage | App label | Purpose |
-| --- | --- | --- | --- |
-| 1 | `RESOLVE` | Preparing run | Resolve the saved run, its sources, and the date window. |
-| 2 | `EXTRACT_FILE1` | Extracting *system* | Extract records from the first source. |
-| 3 | `EXTRACT_FILE2` | Extracting *system* | Extract records from the second source. |
-| 4 | `RECHECK` | Re-checking older findings | Read an audit's older open findings again by key on each side, before the compare judges them. |
-| 5 | `COMPARE` | Comparing records | Match records and apply rules. |
-| 6 | `VERIFY_RETURNS` | Verifying returns | Return-presence grading of both missing directions, before any lookup. |
-| 7 | `VERIFY_MISSING` | Verifying differences | Point-lookup recheck of missing-record differences against lookup-capable sources. |
-| 8 | `VERIFY_EXCHANGE` | Verifying exchange pairs | Recheck of exchange pairs: one system's exchanges are looked up in the other. |
-| 9 | `CONCLUDE` | Drawing conclusions | Name each verified finding with the run's conclusion rules. |
-| 10 | `WRITE_OUTPUT` | Writing results | Write the reviewable result, after verification has corrected it. |
-| 11 | `NOTIFY` | Sending notifications | Deliver run-completion alerts. |
+| Order | Stage | Purpose |
+| --- | --- | --- |
+| 1 | Preparing run | Resolve the saved run, its sources, and the date window. |
+| 2 | Extracting *system* | Extract records from the first source. |
+| 3 | Extracting *system* | Extract records from the second source. |
+| 4 | Re-checking older findings | Read an audit's older open findings again by key on each side, before the compare judges them. |
+| 5 | Comparing records | Match records and apply rules. |
+| 6 | Verifying returns | Return-presence grading of both missing directions, before any lookup. |
+| 7 | Verifying differences | Point-lookup recheck of missing-record differences against lookup-capable sources. |
+| 8 | Verifying exchange pairs | Recheck of exchange pairs: one system's exchanges are looked up in the other. |
+| 9 | Drawing conclusions | Name each verified finding with the run's conclusion rules. |
+| 10 | Writing results | Write the reviewable result, after verification has corrected it. |
+| 11 | Sending notifications | Deliver run-completion alerts. |
 
 When a stage names the systems it worked on, the label carries them: **Re-checking older findings on** *systems*, **Verifying** *system*'s diffs, **Verifying** *system*'s exchange pairs, **Verifying** *system*'s returns.
 
 Some stages are conditional:
 
-- A file-upload side records its extract step as the file is staged, from 3.6.1; before, a run whose sides were all uploads recorded a single `COMPARE` step. An upload side has no connection, so it is never verified. An uploaded side with no records closes the run as **No data** before the compare. A run that checks one system never opens `EXTRACT_FILE2`.
-- `RECHECK` opens only on an audit window that has older open findings.
-- A run with nothing to recheck, or no source that supports a point lookup, records no verification step. When verification is switched off or cannot run, the run records a `VERIFY_MISSING` step that states the reason.
-- `VERIFY_MISSING` looks up every missing record, by the ID kind the side's lookup answers. When they are more than 5% of the records checked against a side (a connector can set its own share), the run adds a note saying the read or the pairing needs fixing. On an audit's check, above that share the step says so and looks nothing up.
-- Only a run whose scope has conclusion rules records `CONCLUDE`. From 3.6.1 that includes upload runs, CSV sides too, so their counts are the counts after hidden findings come off.
+- A file-upload side records its extract step as the file is staged, from 3.6.1; before, a run whose sides were all uploads recorded a single **Comparing records** step. An upload side has no connection, so it is never verified. An uploaded side with no records closes the run as **No data** before the compare. A run that checks one system has no second extract.
+- **Re-checking older findings** opens only on an audit window that has older open findings.
+- A run with nothing to recheck, or no source that supports a point lookup, records no verification step. When verification is switched off or cannot run, the run records a **Verifying differences** step that states the reason.
+- **Verifying differences** looks up every missing record, by the ID kind the side's lookup answers. When they are more than 5% of the records checked against a side (a connector can set its own share), the run adds a note saying the read or the pairing needs fixing. On an audit's check, above that share the step says so and looks nothing up.
+- Only a run whose scope has conclusion rules records **Drawing conclusions**. From 3.6.1 that includes upload runs, CSV sides too, so their counts are the counts after hidden findings come off.
 - A cancel takes effect between steps, on uploads as on connected runs.
 
 A HotWax order read asks for every field the run's rules and conclusion rules read, on a manual run and a scheduled one, whatever the run's filters.
 
-A step's `stageSequence` is stored when the step is written, so older runs keep the numbers they were recorded with. Runs recorded before 2.0.0 use a single `VERIFY` stage at 5, with `WRITE_OUTPUT` at 6 and `NOTIFY` at 7. Runs recorded before `RECHECK` existed number `COMPARE` through `NOTIFY` one lower than the table above (4 through 10). Runs recorded before 3.4.4 number `VERIFY_MISSING` 6, `VERIFY_EXCHANGE` 7 and `VERIFY_RETURNS` 8. Anything that reads `stageCode` or `stageSequence` must expect all four sets.
+Older runs keep the stage numbers they were recorded with, so a run from an earlier release can show fewer stages or a different order.
 
 ## Filters and set-aside records
 
-Every run applies each side's filters after the read and before `COMPARE`, on manual, scheduled, retried and audit runs alike. A record a filter leaves out is set aside: it is not compared, it is counted, and a conclusion condition can test that it **was set aside**.
+Every run applies each side's filters after the read and before the compare, on manual, scheduled, retried and audit runs alike. A record a filter leaves out is set aside: it is not compared, it is counted, and a conclusion condition can test that it **was set aside**.
 
 A scheduled or audit run reads its automation's own copy of the filters, taken when the automation was created or last synced. A filter edit on the saved run reaches it only after **Sync**.
 
@@ -97,7 +97,7 @@ When you start a run, you choose the days it reads.
 
 Previous Day, Previous Week and Month to Date show their dates on the choice.
 
-A run's date window is recorded with the time zone it was anchored in, and the app shows the window in that zone. Over the API, `dateRange.start` and `dateRange.end` are ISO-8601 instants (for example `2026-09-01T11:30:00Z`), with a nullable `dateRange.timeZone`. A missing `timeZone` means none was recorded.
+A run's date window is recorded with the time zone it was anchored in, and the app shows the window in that zone.
 
 ## Run queue
 
@@ -129,8 +129,8 @@ From 3.6.1, each run stores its counts once (the total, each bucket, and what co
 
 A compare ID should identify exactly one record on each side. When a side of a two-system run produces the same compare ID more than once after normalization:
 
-- Every record under the repeated key becomes a finding (`DUPLICATE_IN_FILE_1` or `DUPLICATE_IN_FILE_2`) for the side it repeats on.
-- The other side's record for that key, when there is one, is a finding of its own (`DUPLICATE_IN_FILE_1_PAIRED` or `DUPLICATE_IN_FILE_2_PAIRED`, noted "Paired with a key repeated in *system*"). A key twice in one system and absent from the other therefore reads differently from a key twice in one and once in the other.
+- Every record under the repeated key becomes a **Duplicate in** *system* finding for the side it repeats on.
+- The other side's record for that key, when there is one, is a finding of its own (**Partner of a key repeated in** *system*, noted "Paired with a key repeated in *system*"). A key twice in one system and absent from the other therefore reads differently from a key twice in one and once in the other.
 - These rows count toward the difference count and show under **Duplicated** on the result page. The key is left out of the compare on both sides, so it is neither matched nor reported missing.
 - The run finishes with the rest of its results and records a processing warning naming how many keys repeated.
 

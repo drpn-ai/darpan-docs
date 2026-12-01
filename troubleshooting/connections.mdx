@@ -114,17 +114,15 @@ Setup guide: [Connect a database source](/guides/connect-database).
 
 | Symptom | What to check |
 | --- | --- |
-| A connection that worked before now fails on TLS | With `requireTls` on, Darpan verifies the server's certificate and hostname against the public certificate authorities (AWS RDS included). A server whose certificate is signed by a private authority needs that authority's certificate stored as `caCertPem`. |
+| A connection that worked before now fails on TLS | With TLS required, Darpan checks the server's certificate and hostname against the public certificate authorities (AWS RDS included). A server whose certificate is signed by a private authority needs that authority's certificate saved on the connection. Ask the Darpan admin who set it up. |
 | "The CA certificate for this database could not be read; paste the PEM text (-----BEGIN CERTIFICATE----- ...) or clear it to use the public certificate authorities." | The stored CA is not a valid PEM certificate. Paste it again, or clear it. |
-| "Host '…' resolves to a non-routable or internal …" | Database hosts on private, loopback or metadata addresses are refused by default. A self-hosted deployment that needs a private database host can allow it with the JVM system property `database_source_allow_private_hosts=true`. |
-| "Extraction exceeded maxRows cap (N). Narrow the query window or raise maxRows on the connection config." | The query returned more rows than the cap. The extraction fails rather than truncating. |
+| "Host '…' resolves to a non-routable or internal …" | Database hosts on private, loopback or metadata addresses are refused by default. Ask a Darpan admin whether your instance can reach a private host. |
+| "Extraction exceeded maxRows cap (N). Narrow the query window or raise maxRows on the connection config." | The query returned more rows than the connection's row cap. The extraction fails rather than truncating. Narrow the window, or ask a Darpan admin to raise the cap. |
 | The query is rejected on save | Only a single read statement is accepted. The error names the rule: "Only a single statement is allowed (no semicolons).", "Statement must start with SELECT or WITH (got '…').", or "Unknown placeholder :x (only :windowStart and :windowEnd are supported)." |
 
-## AI providers
+## AI features
 
-Setup guide: [Configure AI](/guides/configure-ai).
-
-Tenant Settings no longer stores an AI provider. No run, schema or result read it, so none can fail on it.
+Tenant Settings has no AI provider to set, so no run, schema or result can fail on one. The audit agent is turned on per tenant, and per user, by a Darpan admin. See [The audit agent](/guides/audits#the-audit-agent) and [AI access](/guides/manage-users-and-access#ai-access).
 
 ## Slack and Google Chat
 

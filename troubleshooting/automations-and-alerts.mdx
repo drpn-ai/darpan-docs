@@ -13,7 +13,7 @@ An automation has a saved run, an input mode, and a schedule. If a scheduled run
 
 Open **Ask Darpan**, search for **Open Automations**, and open the result. Confirm the row shows the expected input mode, schedule, state, and next run.
 
-If the automation is not on the list, it was deleted with the trash icon. That archives it: an archived automation never fires, scheduled or otherwise. Its history is kept, and `facade.ReconciliationFacadeServices.restore#Automation` brings it back; the app has no restore control.
+If the automation is not on the list, it was deleted with the trash icon. That archives it: an archived automation never fires, scheduled or otherwise. Its history is kept. The app has no restore control, so ask a Darpan admin to bring it back.
 
 **Check whether an audit owns it**
 
@@ -34,7 +34,7 @@ When the automation asks **Which saved run should this automation use?**, it poi
 
 **Check whether the automation gave up**
 
-A scheduled execution that fails for a transient reason, such as a source timing out, is retried automatically. When the retries run out, the execution is marked dead-lettered (`AUT_STAT_DEAD_LETTER`), the Darpan team is alerted with the last error, and no further retries happen for that execution. The automation's chat space gets one line saying it did not run. See [When an automation run does not run](/guides/run-completion-alerts#when-an-automation-run-does-not-run). Fix the cause, then wait for the next scheduled run, or re-drive the execution through the API with `reprocess#AutomationExecution`.
+A scheduled execution that fails for a transient reason, such as a source timing out, is retried automatically. When the retries run out, the execution is marked dead-lettered, the Darpan team is alerted with the last error, and no further retries happen for that execution. The automation's chat space gets one line saying it did not run. See [When an automation run does not run](/guides/run-completion-alerts#when-an-automation-run-does-not-run). Fix the cause, then wait for the next scheduled run, or ask a Darpan admin to run that execution again.
 
 **Check whether it started late on purpose**
 
@@ -82,7 +82,7 @@ Notification delivery is best-effort. A run never fails because an alert could n
 
 **Run-result link points to the wrong URL**
 
-The link in the alert derives its base URL from the `DARPAN_APP_BASE_URL` environment variable or the `darpan.app.baseUrl` property, falling back to the first allowed origin. If the link opens the wrong environment, verify these settings on the server side.
+The link's address is set for the whole Darpan instance, not per tenant. If it opens the wrong environment, ask a Darpan admin to correct the instance's app address.
 
 **Set up or update a chat space**
 

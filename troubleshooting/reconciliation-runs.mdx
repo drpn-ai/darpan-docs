@@ -22,7 +22,7 @@ An archived or switched-off run refuses to start, from the app and from a schedu
 - "Run '*name*' is disabled. Ask a Darpan admin to enable it."
 - For a lifecycle run: "Run '*id*' is archived." or "Run '*id*' is switched off."
 
-The app has no control to restore or re-enable a saved run, so ask a Darpan admin. Over the API, `facade.ReconciliationFacadeServices.restore#SavedRun` brings back an archived run and `enable#SavedRun` a disabled one.
+The app has no control to restore or re-enable a saved run, so ask a Darpan admin.
 
 In a lifecycle run, a question shows **Not run** when a question above it failed or was switched off. Fix the question above, then run again. See [Lifecycle runs](/guides/lifecycle-runs#questions-and-flowcharts).
 
@@ -64,11 +64,11 @@ A run fails before it reads anything, and the error starts with the side and its
 
 Every run applies a side's filters, yours and the ones its source sets aside by itself, after the read and before the compare. That works only when the side has a key and its records are the extract's top-level records.
 
-| The error ends with | Cause | Fix |
+| The error says | Cause | Fix |
 | --- | --- | --- |
-| "... and it has no key, so Keep cannot run in Spark. Give the side a key field in its compare scope." | The side has filters but no primary ID. | Give the side a primary ID in the run's setup, then run again. |
-| "... and its records are not top-level, so Keep cannot run in Spark." | The side's record root is not the top-level `records`, or a key field runs through a nested list. | Point the side at top-level records and key it on fields of the record itself. Or remove the side's filters. |
-| "the *system* connector's Keep lines (keepLinesJson) are not loaded. Load the upgrade data, then run again." | The instance was upgraded without loading the release's upgrade data. | Ask a Darpan admin to load the upgrade data, then run again. |
+| The side "has no key" | The side has filters but no primary ID. | Give the side a primary ID in the run's setup, then run again. |
+| The side's "records are not top-level" | The side's record root is not the top-level `records`, or a key field runs through a nested list. | Point the side at top-level records and key it on fields of the record itself. Or remove the side's filters. |
+| The connector's "Keep lines ... are not loaded" | The instance was upgraded without loading the release's upgrade data. | Ask a Darpan admin to load the upgrade data, then run again. |
 
 A scheduled run that fails this way is not retried, because a retry would fail the same way. Fix the setup, then let the next scheduled run go or start it from the automation.
 

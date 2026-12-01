@@ -71,7 +71,7 @@ For **API extraction**, choose the API source for each side when there is more t
 
 When Darpan asks **When should Darpan run this automation?**, choose **Daily**, **Hourly**, **Weekly**, or **Monthly**. **Weekly** adds a **Day**, **Monthly** adds a **Date**, and **Daily**, **Weekly**, and **Monthly** take a **Time**, which defaults to 06:00. **Hourly** takes a **Minute**.
 
-An automation whose schedule matches none of the presets, for example one saved through the API, shows **Custom schedule** and keeps that schedule until you pick a preset.
+An automation whose schedule matches none of the presets, for example one saved from the CLI, shows **Custom schedule** and keeps that schedule until you pick a preset.
 
 The schedule shows the **Timezone** it runs in, and you can pick another. See [Timezone](#timezone) below before relying on a specific hour.
 
@@ -80,7 +80,7 @@ To run an automation on demand, use **Run automation now** on its dashboard. To 
 </Step>
 <Step title="Choose where notifications go">
 
-When Darpan asks **Where should Darpan send notifications for this automation?**, choose **My default space (&lt;name&gt;)**, **Choose another space**, **Set up a new space**, or **No notifications**. **My default space** appears only when you have set one in **User Settings**, and **Choose another space** only when the tenant has other active spaces. A new space asks for a name, the chat product (**Google Chat** or **Slack**), and a webhook URL or Slack channel. Only the active tenant's own chat spaces are offered, and the backend refuses an automation pointed at another tenant's space. Alerts name each failed rule that has a name; see [Run-completion alerts](/guides/run-completion-alerts#what-the-alert-says).
+When Darpan asks **Where should Darpan send notifications for this automation?**, choose **My default space (&lt;name&gt;)**, **Choose another space**, **Set up a new space**, or **No notifications**. **My default space** appears only when you have set one in **User Settings**, and **Choose another space** only when the tenant has other active spaces. A new space asks for a name, the chat product (**Google Chat** or **Slack**), and a webhook URL or Slack channel. Only the active tenant's own chat spaces are offered, and Darpan refuses an automation pointed at another tenant's space. Alerts name each failed rule that has a name; see [Run-completion alerts](/guides/run-completion-alerts#what-the-alert-says).
 
 </Step>
 <Step title="Name and create the automation">
@@ -121,7 +121,7 @@ An automation's run opens on its result page while it is still going. Each stage
 
 ## Delete an automation
 
-The trash icon on an automation's dashboard, **Delete automation**, archives the automation. It asks for confirmation, leaves the automation list, and never fires again, scheduled or otherwise. Nothing is deleted: its source setup and execution history stay. The app has no control to bring it back; `facade.ReconciliationFacadeServices.restore#Automation` restores it with its history intact.
+The trash icon on an automation's dashboard, **Delete automation**, archives the automation. It asks for confirmation, leaves the automation list, and never fires again, scheduled or otherwise. Nothing is deleted: its source setup and execution history stay. The app has no control to bring it back. A Darpan admin can restore it for you, with its history intact.
 
 To stop it running for a while and keep it on the list, set it **Inactive** instead.
 

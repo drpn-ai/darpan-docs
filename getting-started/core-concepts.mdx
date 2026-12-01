@@ -1,21 +1,44 @@
 ---
 title: "Core concepts"
-description: "Common terms used across Darpan."
+description: "How a Darpan run fits together, and the terms on almost every screen."
 ---
 
-A handful of terms appear on almost every Darpan screen. Learn them here — the rest of the docs assume you know them. The [Glossary](/reference/glossary) has the full list.
+Most of Darpan's work is front-loaded: you set up connections, schemas and rules once, then tie them to a saved run. After that, running and reviewing is the repeatable part, and an audit can run its checks for you on a schedule. Learn the terms below once and the rest of the docs stop being a vocabulary test. The [Glossary](/reference/glossary) has the full list.
+
+## How a run fits together
+
+1. You sign in, and work inside one active tenant.
+2. Darpan opens **Let's Investigate**, where your saved runs wait as work items.
+3. You pick a saved run or create a new one.
+4. The run names its sources, schemas, primary ID fields and rule set.
+5. Darpan reads the source data from uploaded files or saved connections.
+6. Darpan compares the records, applies the rules, and writes a result.
+7. You review the counts, the differences and the files.
+8. You decide the next step: fix the source data, change the schema or the rules, or accept the difference.
+
+## Home
+
+**Let's Investigate** is your work queue: pinned runs first, then audits, then runs grouped by the systems they compare, then lifecycles.
+
+## Ask Darpan and Tara
+
+Ask Darpan is how you get around: search for a page, a workflow, a record, a run or a result. Open it with `Cmd/Ctrl+K`, or click Tara, the red panda in the corner. Tara also explains whatever you rest on, and raises warnings. See [Ask Darpan navigation](/getting-started/ask-darpan-navigation).
+
+## Connection
+
+A connection is saved setup for an external system. Reconciliation runs use connection records for SFTP file access and for reading records from NetSuite, Shopify, HotWax, and databases. Credentials live here, not in the run.
 
 ## Schema
 
 A schema describes the structure Darpan expects from source data. It gives a reconciliation run stable field names and types to use during parsing, mapping, and comparison.
 
-## Connection
+## Rule set
 
-A connection is saved setup for an external system. Reconciliation runs use connection records for SFTP file access and for reading records from NetSuite, Shopify, HotWax, and databases.
+A rule set is the rules a saved run carries: which fields are matched, how records are keyed, and what is excluded. A run and its rule set are managed together. You draw it on the rules board when you set up the run, and edit it later in the **Ruleset Manager**. See [Author rules](/guides/author-rules).
 
-## Reconciliation run
+## Saved run
 
-A reconciliation run is one execution of a reconciliation. It records the selected setup, source inputs, processing outcome, and generated output.
+A saved run ties sources, schemas, primary IDs and a rule set together, so the same check can run again on any window.
 
 ## Run type
 
@@ -24,6 +47,10 @@ Every run has a type, chosen at **Create Run** under **What kind of run?**:
 - **Sync**: do two systems hold the same records? Healthy is zero differences.
 - **Lifecycle**: where do records stall on their way through? Every record lands in one named place.
 - **Audit**: is what must be true still true? An audit holds statements and the checks that test them, and runs every check on one schedule. See [Audits](/guides/audits).
+
+## Reconciliation run
+
+A reconciliation run is one execution of a saved run. It records the setup it used, the source inputs, how processing went, and the result.
 
 ## Result
 
@@ -35,14 +62,34 @@ A finding is a record a run reports for attention. In an audit, a finding is one
 
 ## Automation
 
-An automation runs a saved run on a schedule, unattended. See [Set up automation](/guides/setup-automation).
+An automation runs a saved run on a schedule, unattended. Search **Open Automations**. See [Set up automation](/guides/setup-automation).
 
-## RuleSet
+## Query
 
-A RuleSet is the rules-backed model for configurable reconciliation behavior, including rule compilation, decisioning, and rules-driven classification.
+A query is a question about a tenant's own data, on the **Queries** page (Dashboard > **Queries**): a read over what its audits keep, and a script that summarizes it. A saved query can run on a schedule that emails the answer. See [Queries](/guides/queries).
+
+## Config version
+
+A config version is a saved copy of a tenant's setup, listed under **Config history** (an audit's settings, the clock beside the back arrow). You can preview one and restore it.
 
 ## Active company or tenant
 
 Darpan scopes user activity through an active company or tenant context. When multi-company access is enabled, reads and writes use the active context.
 
 The active tenant is stored on your user account, not on the browser tab, so switching it re-points every tab you have open. Switch it with `/switch-tenant` in [Ask Darpan](/getting-started/ask-darpan-navigation), or in **User Settings** with **Switch** beside your name.
+
+## What Darpan is not
+
+Darpan is not the system of record for your business data. It reads, compares, and explains differences so the owning systems can be corrected or reviewed.
+
+<Tip>
+Specific names for schemas, runs, and connections make run history easier to read later.
+</Tip>
+
+## Next steps
+
+- [Quickstart](/quickstart): the shortest complete path through the product.
+- [Run reconciliation](/guides/run-reconciliation): run a saved setup.
+- [Review results](/guides/review-results): read a result and decide what to do.
+- [Lifecycle runs](/guides/lifecycle-runs): where NetSuite records stop on their way through.
+- [Audits](/guides/audits): statements, checks, and the findings they keep open until fixed.

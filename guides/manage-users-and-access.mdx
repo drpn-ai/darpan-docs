@@ -107,9 +107,9 @@ A connected system usually exposes several endpoints — orders, returns, and so
 
 Each source configuration therefore carries an explicit list of enabled endpoints:
 
-- The **catalog** of available endpoints comes from the connector registry, so it reflects what the system actually offers rather than a hand-maintained list.
+- The **catalog** of available endpoints is what Darpan can read from that system.
 - The **enablement** is per configuration. Two configurations for the same system can enable different endpoints.
-- Endpoints left out of the list are **disabled**, including endpoints added to the registry later. A new endpoint is never silently readable by an existing configuration — someone has to enable it.
+- Endpoints left out of the list are **disabled**, including endpoints Darpan adds later. A new endpoint is never silently readable by an existing configuration — someone has to enable it.
 
 Only the endpoints enabled here are offered when you build a run, which is why an endpoint you expect may not appear in the source picker.
 

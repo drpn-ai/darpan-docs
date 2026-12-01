@@ -23,26 +23,23 @@
             "pages": [
               "index",
               "quickstart",
-              "getting-started/overview",
               "getting-started/core-concepts",
               "getting-started/ask-darpan-navigation",
-              "getting-started/tenant-admin-quickstart",
-              "guides/two-factor",
-              "getting-started/set-up-darpan-cli"
+              "getting-started/tenant-admin-quickstart"
             ]
           },
           {
-            "group": "Set up sources",
+            "group": "Connect your systems",
             "pages": [
               "guides/connect-sftp",
-              "guides/connect-database",
               "guides/connect-netsuite",
               "guides/setup-shopify",
-              "guides/setup-hotwax"
+              "guides/setup-hotwax",
+              "guides/connect-database"
             ]
           },
           {
-            "group": "Build a run",
+            "group": "Build and run",
             "pages": [
               "guides/create-schema",
               "guides/setup-reconciliation-run",
@@ -50,37 +47,54 @@
               "guides/run-reconciliation",
               "guides/review-results",
               "guides/returns-and-exchanges",
-              "guides/lifecycle-runs",
-              "guides/audits"
+              "guides/lifecycle-runs"
             ]
           },
           {
-            "group": "Admin & alerts",
+            "group": "Audits",
+            "pages": [
+              "guides/audits",
+              "guides/queries"
+            ]
+          },
+          {
+            "group": "Schedules & alerts",
+            "pages": [
+              "guides/setup-automation",
+              "guides/peak-periods-and-sync-pulse",
+              "guides/run-completion-alerts"
+            ]
+          },
+          {
+            "group": "Tenant admin",
             "pages": [
               "guides/manage-tenant-settings",
-              "guides/manage-users-and-access",
-              "guides/setup-automation",
-            "guides/peak-periods-and-sync-pulse",
-            "guides/queries",
-              "guides/run-completion-alerts",
-              "guides/configure-ai"
+              "guides/manage-users-and-access"
+            ]
+          },
+          {
+            "group": "Account & tools",
+            "pages": [
+              "guides/two-factor",
+              "getting-started/set-up-darpan-cli"
             ]
           },
           {
             "group": "Reference",
             "pages": [
+              "reference/glossary",
+              "reference/reconciliation-runs",
               "reference/file-formats",
               "reference/schema-model",
               "reference/composite-matching-keys",
-              "reference/reconciliation-runs",
               "reference/queries",
-              "reference/glossary",
               "reference/auth-and-access"
             ]
           },
           {
             "group": "Troubleshooting",
             "pages": [
+              "troubleshooting/overview",
               "troubleshooting/login-and-session",
               "troubleshooting/file-upload",
               "troubleshooting/connections",
@@ -111,26 +125,13 @@
           {
             "group": "Release notes",
             "pages": [
-              "releases/updates"
+              "releases/updates",
+              "releases/archive"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Darpan UI",
-          "href": "https://github.com/drpn-ai/darpan-ui",
-          "icon": "github"
-        },
-        {
-          "anchor": "Darpan backend",
-          "href": "https://github.com/drpn-ai/darpan",
-          "icon": "github"
-        }
-      ]
-    }
+    ]
   },
   "logo": {
     "light": "/logo/light-app-wordmark-v2.svg",
@@ -197,6 +198,14 @@
     {
       "source": "/api-reference/:slug*",
       "destination": "https://developers.drpn.ai/graphql/overview"
+    },
+    {
+      "source": "/getting-started/overview",
+      "destination": "/getting-started/core-concepts"
+    },
+    {
+      "source": "/guides/configure-ai",
+      "destination": "/guides/audits#the-audit-agent"
     }
   ]
 }

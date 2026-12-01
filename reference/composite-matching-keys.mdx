@@ -32,7 +32,7 @@ The rules below apply at run time, only to keys of two or more fields.
 
 Both are deliberate hard failures rather than warnings.
 
-Spark's `concat_ws` skips null columns instead of returning null for the whole expression. Without the first rule, a row missing one field of a three-field key would silently produce a shorter compare ID that could collide with an unrelated record — a wrong match reported as a confident one. Failing the run is the safer outcome.
+When Darpan joins key fields, a missing field is skipped rather than failing the join. Without the first rule, a row missing one field of a three-field key would silently produce a shorter compare ID that could collide with an unrelated record — a wrong match reported as a confident one. Failing the run is the safer outcome.
 
 The second rule prevents a different silent error: key fields resolved under different array paths would expand into a cross product of every combination rather than one composite key per record.
 
