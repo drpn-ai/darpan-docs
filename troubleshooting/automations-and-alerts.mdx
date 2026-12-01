@@ -94,9 +94,9 @@ Choosing your own default space in **User Settings** and using **Notify me** on 
 
 An automation is a snapshot of a saved run taken when the automation was created, not a live pointer at it. Editing the run afterwards leaves the automation as it was.
 
-Darpan reports the drift, naming the fields that differ. Use **Sync** to re-derive the snapshot from the run — it overwrites the compare scope, input mode and source definitions, and preserves the name, schedule, window, chat space, active status and SFTP details.
+Darpan reports the drift, naming the fields that differ. Use **Sync** to re-derive the snapshot from the run — it overwrites the compare scope, input mode, source definitions and filters, and preserves the name, schedule, window, chat space, active status and SFTP details.
 
-Filters never drift. An automation reads its run's filters each time it runs, so a filter edit on the run needs no sync and is not reported.
+Filters are part of the snapshot. A filter added to or removed from the run reaches the automation's scheduled runs only after **Sync**, and the drift report names the side whose filters differ.
 
 If **Sync** is refused, the saved run no longer exists and the automation has to be recreated. An automation can never be pointed at a different run; that is fixed for its lifetime.
 
