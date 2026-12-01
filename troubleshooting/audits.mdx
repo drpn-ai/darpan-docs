@@ -45,7 +45,7 @@ When **Partial** says "Records changed since the last read were not re-read:" an
 
 ## A check stopped running after an import
 
-A check that an import or a restored config version took off its last statement no longer runs. Before this release it kept running every morning, recorded nothing, and logged "Audit check *id* tests no statement". Now it is skipped, its automation runs any other checks it carries, and nothing is lost: it had no statement to report a finding to.
+A check that an import or a restored config version took off its last statement is skipped. Its automation runs any other checks it carries, and nothing is lost: the check had no statement to report a finding to.
 
 If the unlink was on purpose, nothing needs doing. If it was not, link the check to a statement again with a config import, or restore the config version from before it. See [A check on no statement](/guides/audits#a-check-on-no-statement).
 
@@ -91,7 +91,7 @@ A new finding is **Open** from the run that finds it. Findings are either **Open
 
 ## Two findings for what looks like one record
 
-From 3.6.1, a finding's record key is compared exactly: case and a trailing space count. `SO1`, `so1` and `SO1 ` are three different records, so they get three findings. Findings merged before 3.6.1 are not split back. If the keys are the same record in your systems, the difference comes from the source data: fix the key where it was typed. Typing an id in the order lookup still ignores case.
+A finding's record key is compared exactly: case and a trailing space count. `SO1`, `so1` and `SO1 ` are three different records, so they get three findings. If the keys are the same record in your systems, the difference comes from the source data: fix the key where it was typed. Typing an id in the order lookup still ignores case.
 
 ## An acknowledged finding is back on open
 

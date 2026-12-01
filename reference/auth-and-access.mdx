@@ -54,7 +54,7 @@ CLI access is set per user, per tenant, and is off by default. A user asks for i
 - When a role requires two-factor and the user has not set it up, CLI calls are refused with "Two-factor is required for this account. Set it up in the Darpan app, then run darpan login again."
 - **Revoke** in **CLI sessions** ends one sign-in; a password change ends all of them.
 - Admin CLI: `darpan-admin` signs in by browser approval. It prints a link and an 8-character code; the person opens the link in the Darpan app, types the code from the terminal, and approves with a fresh passkey or authenticator code. Only a super admin can approve an admin sign-in. It lasts 12 hours, is kept between commands until it ends or `darpan-admin logout` is run, and is the only CLI sign-in that can run admin-app actions. A tenant CLI sign-in is refused there with "... is not available to the Darpan CLI; use the app."
-- Reach: a CLI sign-in can do what the person's role allows in the app (3.4.11 and later), and each action checks that role itself. A view-only member is refused a change, as in the app. Out of reach: connection credentials (their saves and deletes, sharing, and any read that returns a password, token, key, webhook URL, username or certificate id), sign-in, two-factor, passkeys and CLI access, Shopify and Slack installs, admin-app actions, and the audit agent's chat. Changing which endpoints a connection reads needs edit access (3.4.11 and later).
+- Reach: a CLI sign-in can do what the person's role allows in the app, and each action checks that role itself. A view-only member is refused a change, as in the app. Out of reach: connection credentials (their saves and deletes, sharing, and any read that returns a password, token, key, webhook URL, username or certificate id), sign-in, two-factor, passkeys and CLI access, Shopify and Slack installs, admin-app actions, and the audit agent's chat. Changing which endpoints a connection reads needs edit access.
 
 ## Two-factor
 
@@ -83,7 +83,7 @@ Two-factor adds an authenticator-app code (6 digits, a new one every 30 seconds)
 
 ## AI access
 
-The audit agent answers only when it is on for the instance and the tenant, the user is a Tenant admin or Company editor there, and the user has AI access there. A super admin grants AI access per user, per tenant, in the admin app, for a period and with a spend limit, and can pause, unpause, or revoke it. Access pauses on its own when spend reaches the limit. Super admins have AI access in every tenant where the agent is on, with no per-user limit. A Tenant user or Company view only member is refused with "Only editors and tenant admins can talk to the agent." See [Audits](/guides/audits#the-audit-agent).
+The audit agent answers only when it is on for the instance and the tenant, the user is a Tenant admin or Company editor there, and the user has AI access there. A super admin grants AI access per user, per tenant, in the admin app, for a period and with a spend limit, and can pause, unpause, or revoke it. Access pauses on its own when spend reaches the limit. Darpan admins, super admins included, have AI access in every tenant where the agent is on, with no grant and no per-user limit. A Tenant user or Company view only member is refused with "Only editors and tenant admins can talk to the agent." See [Audits](/guides/audits#the-audit-agent).
 
 ## GraphQL agent keys
 

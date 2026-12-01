@@ -17,16 +17,16 @@ Alerts are built around a **registry of named chat spaces** for the tenant. A sp
 A run never fails because an alert could not be sent. If a webhook is unreachable or a Slack channel rejects the post, the result is still saved and viewable in the app. Each run notifies at most once, even if several stages report completion.
 
 <Note>
-Alerts fire on final states, not only success, since silence used to be indistinguishable from success. A run that fails is the exception: it sends one plain line, and its error goes to the Darpan team. See [When an automation run does not run](#when-an-automation-run-does-not-run) and [When a saved run you started fails](#when-a-saved-run-you-started-fails).
+Alerts fire on final states, not only success, because silence would look the same as success. A run that fails is the exception: it sends one plain line, and its error goes to the Darpan team. See [When an automation run does not run](#when-an-automation-run-does-not-run) and [When a saved run you started fails](#when-a-saved-run-you-started-fails).
 </Note>
 
 ## When an automation run does not run
 
-From 3.4.6, an automation run that does not run never posts its error to your chat spaces, and from 3.5.1 no error or warning reaches a client chat room at all. That covers a run that fails, one that gives up after its retries, one whose rules could not run, and one where a side read no records, or kept none after its filters, while the other side read some. The error goes to the Darpan team, which is alerted and works on the fix. A **Notify me** space gets one plain line instead:
+An automation run that does not run never posts its error to your chat spaces, and no error or warning reaches a client chat room. That covers a run that fails, one that gives up after its retries, one whose rules could not run, and one where a side read no records, or kept none after its filters, while the other side read some. The error goes to the Darpan team, which is alerted and works on the fix. A **Notify me** space gets one plain line instead:
 
 "*name* did not run this morning. Darpan has been alerted and is working on a fix."
 
-- From 3.5.1 the automation's own chat space is never posted a run error; only **Notify me** gets the line, on any run, scheduled or started by hand.
+- The automation's own chat space is never posted a run error; only **Notify me** gets the line, on any run, scheduled or started by hand.
 - An automation behind an audit's checks posts nothing here. The audit update's email says which checks did not run; its chat card does not. See [Audit settings](/guides/audits#audit-settings).
 
 A failed run's page still shows its full error.
@@ -39,7 +39,7 @@ The day is the run's window in the automation's time zone, and each count is wha
 
 ## When a saved run you started fails
 
-From 3.4.7, a saved run you start by hand never sends its error to chat. That covers a run that stops with an error and one whose rules could not run. The error goes to the Darpan team. Everyone who chose **Notify me** on the run gets one plain line instead, with the saved run's name:
+A saved run you start by hand never sends its error to chat. That covers a run that stops with an error and one whose rules could not run. The error goes to the Darpan team. Everyone who chose **Notify me** on the run gets one plain line instead, with the saved run's name:
 
 "*name* did not finish. Darpan has been alerted and is working on a fix."
 
@@ -65,7 +65,7 @@ Under the verdict, a **Details** block lists the counts:
 - **&lt;rule name&gt; Mismatch: N**, one line per named rule, busiest first. Past eight rules, the rest share one **+N more rules** line.
 - **Field mismatches: N** pools mismatches from rules with no name.
 
-From 3.6.2 these lines count only the rows the run reports: rows a conclusion hides come off their rule's line, and a rule whose every row is hidden has no line.
+These lines count only the rows the run reports: rows a conclusion hides come off their rule's line, and a rule whose every row is hidden has no line.
 
 Mismatch lines appear only when there are mismatches. No alert prints a rule's formula.
 
@@ -210,30 +210,8 @@ A space that nothing references can be deleted outright. A space still reference
 
 Choosing **Disconnect** on a Slack workspace follows the same rule. Darpan refuses while chat spaces still post through it and names them, because a silent disconnect would leave those destinations resolving to nothing and the tenant would learn about it from missing notifications. Repoint or delete those spaces first.
 
-## Upgrading from the single tenant webhook
-
-Before v1.2.0 a tenant had exactly one Google Chat webhook. On upgrade, that webhook is copied into a space named **Default space**, and every automation without its own space is linked to it. Existing alerts keep arriving in the same place with no action from you.
-
-The one change worth making afterwards is renaming **Default space** to something that describes the destination, since it now sits in a list beside the others.
-
 ## Troubleshooting
 
-| Symptom | What to check |
-| --- | --- |
-| No message arrives after a run | Confirm the space is active and still deliverable, the automation is linked to it, and the run reached a final state. |
-| The message says only that the run did not run, or did not finish | The run failed, or one side read or kept nothing. Its error went to the Darpan team. Open the run to read the error. |
-| An automation's alerts stopped, but others still arrive | The linked space was deactivated or lost its destination. Darpan logs a warning naming the dropped space; relink the automation or reactivate the space. |
-| **Notify me** does not subscribe | You have no default chat space set. Set one in **User Settings**. |
-| A Google Chat save is rejected | The webhook URL must be `https` on `chat.googleapis.com`, target a space messages endpoint, and include `key` and `token` query parameters. |
-| Slack rejects the bot token | The token must start with `xoxb-`. A `xoxp-` user token is refused by shape. Darpan also reports Slack's own reason when Slack rejects a well-shaped token. |
-| **Connect Slack** is not offered | The deployment has no Slack app credentials. Use **Paste a bot token**. |
-| Slack messages fail for one channel only | The app is not in that channel. Invite it, and check the scope warning shown when the token was saved. |
-| The Slack channel list looks short | Darpan reports when a workspace has more channels than it lists at once. Search by name in the picker rather than scrolling. |
-| A Slack workspace cannot be disconnected | Chat spaces still post through it. Darpan names them; repoint or delete them first. |
-| A space cannot be deleted | An automation or an active subscription still references it. Deactivate it instead. |
-| Message arrives but the link does not open the result | Confirm the run produced a saved result and that the app base URL for the environment is reachable. |
-| Saving is refused with a view-access message | Your active tenant grants you view access only. Connecting chat products and editing spaces need tenant write access. |
-| Alerts stopped after a tenant switch | Chat spaces are per tenant. Confirm the active tenant matches the runs you expect alerts for. |
-| The alert's counts do not add up to the run's difference count | For a run with rules, the difference count adds rule differences and duplicate ids to the missing records. The alert lists missing records and mismatches on separate lines. |
+Alerts that never arrive, spaces that will not save or delete, and Slack refusals: [Alert never arrived](/troubleshooting/automations-and-alerts#alert-never-arrived).
 
 See [Manage tenant settings](/guides/manage-tenant-settings) for the full tenant settings surface and [Author reconciliation rules](/guides/author-rules) for the rules that produce the mismatches these alerts report.

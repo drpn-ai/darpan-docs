@@ -67,18 +67,25 @@ Notification delivery is best-effort. A run never fails because an alert could n
 | Symptom | What to check |
 | --- | --- |
 | No message arrives after a run | Confirm something routes the run to a space: the automation is linked to one, or you subscribed with **Notify me**. Then confirm the space is active, still has its delivery target (a webhook, or a Slack channel), and belongs to the run's tenant. |
-| The message says only "*name* did not run this morning. Darpan has been alerted and is working on a fix." | The run failed, or one side read or kept no records while the other read some. From 3.4.6 the error goes to the Darpan team, not to chat, and from 3.5.1 the line reaches only a **Notify me** space, never the automation's chat space. Open the run from the automation to read a failed run's error. |
-| The message says only "*name* did not finish. Darpan has been alerted and is working on a fix." | A saved run you started by hand failed, or its rules could not run. From 3.4.7 the error goes to the Darpan team, not to chat. Open the run to read its error. |
+| The message says only "*name* did not run this morning. Darpan has been alerted and is working on a fix." | The run failed, or one side read or kept no records while the other read some. The error goes to the Darpan team, not to chat, and the line reaches only a **Notify me** space, never the automation's chat space. Open the run from the automation to read a failed run's error. |
+| The message says only "*name* did not finish. Darpan has been alerted and is working on a fix." | A saved run you started by hand failed, or its rules could not run. The error goes to the Darpan team, not to chat. Open the run to read its error. |
 | One automation's alerts stopped, others still arrive | Its linked space was deactivated or lost its delivery target. Darpan logs a warning naming the dropped space. Relink the automation or reactivate the space. |
 | **Notify me** does not subscribe | You have no default chat space set. Set one in **User Settings**, then subscribe again. |
 | Alerts arrived for older runs but not this one | Subscriptions cover a single run and are cleared once it finishes. Subscribe again on the new run. |
 | A Google Chat space save is rejected | The webhook URL must be `https` on `chat.googleapis.com`, target a space messages endpoint, and include `key` and `token` query parameters. |
 | A space cannot be deleted | An automation or an active subscription still references it. Deactivate it instead. |
+| Saving a space is refused with a view-access message | Your active tenant grants you view access only. Connecting chat products and editing spaces need tenant write access. |
+| Slack rejects the bot token | The token must start with `xoxb-`. A `xoxp-` user token is refused by shape. Darpan also reports Slack's own reason when Slack rejects a well-shaped token. |
+| **Connect Slack** is not offered | The Darpan instance has no Slack app credentials. Use **Paste a bot token**. |
+| Slack messages fail for one channel only | The app is not in that channel. Invite it, and check the scope warning shown when the token was saved. |
+| The Slack channel list looks short | Darpan says when a workspace has more channels than it lists at once. Search by name in the picker rather than scrolling. |
+| A Slack workspace cannot be disconnected | Chat spaces still post through it. Darpan names them; repoint or delete them first. |
 | An automation save is refused with **Chat space '…' was not found or is inactive.** | The space is inactive, or belongs to another tenant. An automation can link only a space of its own tenant. |
 | A space's chat product cannot be changed | A space's product is fixed once created. Add a new chat space instead. |
 | A space shows **Slack · webhook** rather than **Slack · bot** | It is an older Slack space that posts through an incoming webhook. It still delivers, and editing it keeps the webhook. New Slack spaces post through a connected workspace. |
 | Message arrives but the link does not open the result | Confirm the run produced a saved result and that the app base URL for the environment is reachable. |
 | Alerts stopped after a tenant switch | Chat spaces are per tenant. Confirm the active tenant matches the runs you expect alerts for. |
+| The alert's counts do not add up to the run's difference count | For a run with rules, the difference count adds rule differences and duplicate ids to the missing records. The alert lists missing records and mismatches on separate lines. |
 
 **Run-result link points to the wrong URL**
 

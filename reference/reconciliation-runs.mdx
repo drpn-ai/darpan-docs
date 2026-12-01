@@ -22,7 +22,7 @@ Every run has one of three types, chosen when you create it.
 | Pending | The run record exists but processing has not started or completed. |
 | Running | Darpan is processing inputs. |
 | Succeeded | Processing finished and output is ready to review. |
-| No data | Processing finished but no input data was available. From 3.4.6, when one side kept records and the other read none, or kept none after its filters, an automation run did not really run: Darpan is alerted, and its audit checks are **Not run**. A quiet day is when both sides read none, when one read none and the other kept none, or when a side kept none the morning after it kept some (the second morning in a row is an error). On a quiet day the run's chat spaces get one line saying there was nothing to compare, and its audit checks close nothing. |
+| No data | Processing finished but no input data was available. When one side kept records and the other read none, or kept none after its filters, an automation run did not really run: Darpan is alerted, and its audit checks are **Not run**. A quiet day is when both sides read none, when one read none and the other kept none, or when a side kept none the morning after it kept some (the second morning in a row is an error). On a quiet day the run's chat spaces get one line saying there was nothing to compare, and its audit checks close nothing. |
 | Failed | Processing stopped before producing expected output. |
 | Skipped duplicate | This window was already processed, so the run was skipped. |
 | Cancelled | You stopped the run with **Cancel run** before it finished. Work completed before the stop is discarded. |
@@ -55,11 +55,11 @@ When a stage names the systems it worked on, the label carries them: **Re-checki
 
 Some stages are conditional:
 
-- A file-upload side records its extract step as the file is staged, from 3.6.1; before, a run whose sides were all uploads recorded a single **Comparing records** step. An upload side has no connection, so it is never verified. An uploaded side with no records closes the run as **No data** before the compare. A run that checks one system has no second extract.
+- A file-upload side records its extract step as the file is staged. An upload side has no connection, so it is never verified. An uploaded side with no records closes the run as **No data** before the compare. A run that checks one system has no second extract.
 - **Re-checking older findings** opens only on an audit window that has older open findings.
 - A run with nothing to recheck, or no source that supports a point lookup, records no verification step. When verification is switched off or cannot run, the run records a **Verifying differences** step that states the reason.
 - **Verifying differences** looks up every missing record, by the ID kind the side's lookup answers. When they are more than 5% of the records checked against a side (a connector can set its own share), the run adds a note saying the read or the pairing needs fixing. On an audit's check, above that share the step says so and looks nothing up.
-- Only a run whose scope has conclusion rules records **Drawing conclusions**. From 3.6.1 that includes upload runs, CSV sides too, so their counts are the counts after hidden findings come off.
+- Only a run whose scope has conclusion rules records **Drawing conclusions**. That includes upload runs, CSV sides too, so their counts are the counts after hidden findings come off.
 - A cancel takes effect between steps, on uploads as on connected runs.
 
 A HotWax order read asks for every field the run's rules and conclusion rules read, on a manual run and a scheduled one, whatever the run's filters.
@@ -123,7 +123,7 @@ Rule differences are value mismatches on matched records, found by the run's rul
 
 A run that checks one system has no second side: every row it reports is a finding.
 
-From 3.6.1, each run stores its counts once (the total, each bucket, and what conclusions hid from each bucket), and every page reads that stored record as it is: the result page's tiles, run history, the diff page, search and the run-completed message. Their numbers agree. Results from before 3.6.1 change only where their stored result and run row disagreed.
+Each run stores its counts once (the total, each bucket, and what conclusions hid from each bucket), and every page reads that stored record as it is: the result page's tiles, run history, the diff page, search and the run-completed message. Their numbers agree.
 
 ## Repeated keys
 

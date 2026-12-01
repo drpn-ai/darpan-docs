@@ -51,7 +51,7 @@ The page reads top to bottom: **1 Data**, **2 Script**, **3 Result**.
 
 Choose **Save** to put it in the read. The code icon beside **Data** (**Read as JSON**) shows the read as JSON; an input with or-conditions, groups, measures or an order opens only there. The trash icon on an input removes it.
 
-**Script** holds the JEXL. The functions a script can call are listed under **fn: functions**, which opens [Query functions](https://developers.drpn.ai/tenant-queries/functions).
+**Script** holds the JEXL. The functions a script can call are listed under **fn: functions**, which opens [Query functions](/reference/query-functions).
 
 Choose the run button in **Result** (or press `Cmd/Ctrl+Enter`) to run the draft. Each run shows its summary, each file with its row count and its first 20 rows, any log lines, and how much work it took.
 
@@ -110,10 +110,6 @@ Links to the old **Tenant Settings** queries pages still open the same query.
 ## Delete a query
 
 Choose the trash icon beside **Save query**. The popup asks **Delete** *name*?; choose the trash icon in it to confirm. Its schedule stops with it.
-
-## Queries from before 3.4.0
-
-Tenant scripts became queries in 3.4.0. Each script arrives as a query with the same name and code. Each schedule it had arrives switched off, posting to the same chat space, until a Tenant admin opens it and switches it on. A script that read a run result arrives switched off with a note in its description: its rows now arrive flat in `input.differences`, so check the read and the script, then run it before switching it on.
 
 ## Expected result
 

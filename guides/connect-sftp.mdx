@@ -3,6 +3,8 @@ title: "Connect SFTP"
 description: "Create or maintain an SFTP connection record."
 ---
 
+import ConnectionBin from '/snippets/connection-bin.mdx';
+
 An SFTP connection is a one-time record. Set it up once, and every automation that picks up files from that server can use it without re-entering credentials.
 
 ## Before you start
@@ -41,7 +43,9 @@ Passwords and keys are write-only. On edit, **Password (optional)** and **Privat
 
 ## Delete a server
 
-On the server's edit page, choose **Delete SFTP server** (the trash button) and confirm. Only the tenant that owns the server can delete it, and not while another tenant still has access to it or while it feeds an audit; the page says which. The server moves to the bin for your tenant's bin window (14 days unless your tenant set its own), and automations that read it are paused. To bring it back, turn on **Show archived** on the SFTP servers list and choose **Restore**. Its automations stay paused until you turn each one back on from its automation page. When the window ends, Darpan deletes the server for good.
+On the server's edit page, choose **Delete SFTP server** (the trash button) and confirm. Only the tenant that owns the server can delete it, and not while another tenant still has access to it; the page says which.
+
+<ConnectionBin />
 
 ## Server key
 

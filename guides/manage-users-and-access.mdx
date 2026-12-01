@@ -59,7 +59,7 @@ Repeat for each tenant the user needs.
 
 The welcome carries the temporary password. At first sign-in, Darpan asks the user to choose a new password before it signs them in.
 
-A welcome sent more than 7 days after the password was set, or after the user set their own, has no password in it. To send one, choose **Reset Password** on the user's page, then **Send welcome** on the tenant's page. Users created before Darpan 3.4.0 have no kept password, so they need the same two steps.
+A welcome sent more than 7 days after the password was set, or after the user set their own, has no password in it. A user with no kept password is in the same place. To send one, choose **Reset Password** on the user's page, then **Send welcome** on the tenant's page.
 
 </Step>
 </Steps>
@@ -91,13 +91,11 @@ What each person sees: [Two-factor sign-in](/guides/two-factor).
 
 ## CLI access
 
-The Darpan CLI is off by default and set per user, per tenant. A user asks for it in **User settings** under **CLI sessions**: the **CLI in &lt;tenant&gt;** card has **Request access in &lt;tenant&gt;**, then reads **Requested &lt;date&gt;. A Darpan admin will turn it on.** until a Darpan admin approves or declines the request in the admin app. A grant can carry an end date and can be paused or revoked. Darpan admins use the CLI without a grant.
-
-Setup steps for the user: [Set up the Darpan CLI](/getting-started/set-up-darpan-cli). Sign-in lengths and limits: [Auth and access](/reference/auth-and-access#cli-access).
+A user requests the CLI per tenant from **User settings**, and a super admin approves or declines the request in the admin app. Who needs a grant, how long a sign-in lasts and what the CLI can reach: [CLI access](/reference/auth-and-access#cli-access). Setup steps for the user: [Set up the Darpan CLI](/getting-started/set-up-darpan-cli).
 
 ## AI access
 
-The audit agent answers a user only when it is on for the tenant, the user is a Tenant admin or Company editor there, and that user has AI access there. A Darpan admin grants AI access per user, per tenant, for a period and with a spend limit; access pauses on its own when spend reaches the limit. Darpan admins have AI access in every tenant where the agent is on. See [The audit agent](/guides/audits#the-audit-agent) and [Auth and access](/reference/auth-and-access#ai-access).
+A super admin grants AI access per user, per tenant, in the admin app, for a period and with a spend limit. Who the audit agent answers and when access pauses: [AI access](/reference/auth-and-access#ai-access). What the agent does: [The audit agent](/guides/audits#the-audit-agent).
 
 ## Endpoint access per source configuration
 

@@ -1,0 +1,5 @@
+Deleting moves the connection to the bin for your tenant's bin window (14 days unless your tenant set its own); the confirmation says how long. While it is in the bin it is not offered as a source, and runs that read it fail as if it were missing. The automations that read it are paused.
+
+The delete is refused while the connection feeds an audit: "This connection feeds audit *name*; take it out of the audit first."
+
+To bring it back, turn on **Show archived** on its list and choose **Restore**. Its automations stay paused until you turn each one back on from its automation page. When the window ends, Darpan deletes the connection and the data it kept for it, and it can't be restored.

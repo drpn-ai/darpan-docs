@@ -22,7 +22,7 @@ To ask for it:
 <Steps>
 <Step title="Open User settings">
 
-Open **Ask Darpan** with `Cmd/Ctrl+K` and search for **Open User Settings**, or go to `/settings/user`. Check that the active tenant is the one you want the CLI in.
+Open [**Ask Darpan**](/getting-started/ask-darpan-navigation) and search for **Open User Settings**, or go to `/settings/user`. Check that the active tenant is the one you want the CLI in.
 
 </Step>
 <Step title="Request access">
@@ -47,6 +47,8 @@ brew install darpan
 
 Homebrew 7 and later refuse formulas from a tap you have not trusted, so `brew install` alone stops with **Refusing to load formula drpn-ai/tap/darpan from untrusted tap**. The `brew trust` line trusts only the darpan formula. Check the install with `darpan version`.
 
+The commands on this page assume a current `darpan`. Run `brew upgrade darpan` to update it.
+
 ## Sign in
 
 Signing in links the CLI on this machine to your Darpan user. You approve it in the browser, so your password never goes through the terminal.
@@ -70,7 +72,7 @@ Type the code into **Code from your terminal?** and choose **Continue**. The cod
 
 The page asks **Approve Darpan CLI on** *computer name*?, with **Started** and **Expires** below. The computer name is the one the CLI sent. Approve only a code you just started in your own terminal, then choose **Approve**. **Deny** turns the request down.
 
-With [two-factor](/guides/two-factor) on, **Approve** opens your passkey prompt when you have a passkey. **Use the app code** asks for **Current code from your app** instead.
+With [two-factor](/guides/two-factor) on, **Approve** opens your passkey prompt when you have a passkey. **Use the app code** asks for **Current code from your app** instead. A code you have just used to sign in is refused for a few seconds; wait for the next one.
 
 The page shows **Approved.** and **Return to your terminal.** The terminal prints your username and when the sign-in ends.
 
@@ -99,15 +101,15 @@ The choice is saved on this machine. To use a different tenant for one command, 
 | `darpan result <id>` | A run's result, or only its differences. |
 | `darpan audits` and `darpan report` | Your tenant's audits, and one morning's audit report as the audit page shows it. |
 | `darpan findings list` and `darpan findings show <id>` | Audit findings, filtered and paged; one finding in full. |
-| `darpan findings by-order` | Every open finding, past the report's 50: one row per order, with its lines folded in, and one per return or credit memo. From `darpan` 0.7.3, add `--state acknowledged` or `--state all` for the others. |
+| `darpan findings by-order` | Every open finding, past the report's 50: one row per order, with its lines folded in, and one per return or credit memo. Add `--state acknowledged` or `--state all` for the others. |
 | `darpan guide` | The usual path, limits, and what each role can do. |
-| `darpan help` | Every command. From `darpan` 0.7.3, `darpan <command> --help` or `darpan help <command>` shows that command's flags. |
+| `darpan help` | Every command. `darpan <command> --help` or `darpan help <command>` shows that command's flags. |
 
-Commands print JSON. The CLI can do anything your role lets you do in the app, and the server checks your role on every call. It reads data, starts and cancels runs, plays audits and re-checks findings, and asks a connected system a fresh read-only question. With `darpan` 0.3.0 or later, it also makes the changes your role allows. Connection passwords, tokens and keys, sign-in, two-factor, passkeys, CLI access, and Shopify or Slack installs stay in the app. A secret given to an AI assistant is kept in its transcript.
+Commands print JSON. The CLI can do anything your role lets you do in the app, and the server checks your role on every call. It reads data, starts and cancels runs, plays audits and re-checks findings, asks a connected system a fresh read-only question, and makes the changes your role allows. What stays in the app: [CLI access](/reference/auth-and-access#cli-access). A secret given to an AI assistant is kept in its transcript.
 
 ### Change a run's conclusions and sync an automation
 
-A Tenant admin or Company editor can also change a run's conclusions and keep an automation in step with its run. These need `darpan` 0.2.4 or later.
+A Tenant admin or Company editor can also change a run's conclusions and keep an automation in step with its run.
 
 | Command | What it does |
 | --- | --- |
@@ -120,7 +122,7 @@ Start a save from `conclusions show`, edit the file, then save it: a save replac
 
 ### Look up any order
 
-With `darpan` 0.6.0 or later and Darpan 3.5.0 or later, `darpan lookup <id>` finds an id in what Darpan already holds: a Shopify order id or name, a refund or return id, a HotWax order or return id (with or without `#`), or a NetSuite number, in any spelling. It answers from Darpan's ID index, built from every run and kept copy Darpan reads, and calls none of your connected systems. It shows:
+`darpan lookup <id>` finds an id in what Darpan already holds: a Shopify order id or name, a refund or return id, a HotWax order or return id (with or without `#`), or a NetSuite number, in any spelling. It answers from Darpan's ID index, built from every run and kept copy Darpan reads, and calls none of your connected systems. It shows:
 
 - The records that carry the id in each system, and the records they connect to, such as a HotWax order's Shopify order or a NetSuite sales order's fulfillments.
 - The open findings on any of them, including findings on an order's lines.
@@ -132,11 +134,11 @@ An id no Darpan run has read yet comes back as not seen: **No Darpan run has rea
 | `darpan lookup <id>` | The records that carry the id, how they connect, and their open findings. |
 | `darpan lookup --status` | Whether the ID index is current for each kept copy, and says which ones it is behind. |
 
-A lookup needs view access in the tenant. `darpan lookup --all` is gone in 0.6.0: a lookup never reads your systems, so there is no fuller read to ask for.
+A lookup needs view access in the tenant.
 
 ### Explain a finding, or mark a cause expected
 
-With `darpan` 0.4.0 or later, a Tenant admin or Company editor can tell Claude why a finding happened ("the order isn't paid yet, the payment preference is missing") and have it filed, together with the findings like it. Claude proposes the change; nothing changes until you say yes.
+A Tenant admin or Company editor can tell Claude why a finding happened ("the order isn't paid yet, the payment preference is missing") and have it filed, together with the findings like it. Claude proposes the change; nothing changes until you say yes.
 
 | Command | What it does |
 | --- | --- |
@@ -160,7 +162,7 @@ Any other change goes through `darpan call`. `darpan api` lists every method, an
 | `darpan config restore <versionId>` | Shows what restoring an earlier version from **Config history** would change, and its plan hash. |
 | `darpan config restore <versionId> --yes --plan <hash>` | Restores exactly that plan. If the config changed since the preview, nothing is written; preview it again. |
 
-Read the current record first and check what will change before you pass `--yes`. Each change is credited to you in **Config history**, as an edit in the app would be. `darpan` 0.3.0 drops `darpan scripts`, `script` and `deploy`. Use `darpan call` for queries and their schedules.
+Read the current record first and check what will change before you pass `--yes`. Each change is credited to you in **Config history**, as an edit in the app would be. Use `darpan call` for queries and their schedules.
 
 ## Use it from Claude Code
 
@@ -174,7 +176,7 @@ Claude Code then works with the same access you have: your tenants, your role, a
 
 ## How long a sign-in lasts
 
-A sign-in lasts 7 days, whatever your role, Darpan admins included. It also stops working when your CLI access for the tenant ends, is paused, or is revoked. When it does, commands say **Your CLI session has expired.** Run `darpan login` again.
+A sign-in lasts 7 days, and ends sooner when your CLI access for the tenant ends, is paused, or is revoked. Commands then say **Your CLI session has expired.** Run `darpan login` again. The full set of limits: [CLI access](/reference/auth-and-access#cli-access).
 
 ## See and end your sign-ins
 

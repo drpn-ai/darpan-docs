@@ -3,6 +3,8 @@ title: "Set up HotWax"
 description: "Create the HotWax connection that reconciliation runs, audits, and automations read orders, order lines, returns, and products through."
 ---
 
+import ConnectionBin from '/snippets/connection-bin.mdx';
+
 HotWax setup is a one-time task. Save the connection once, and every reconciliation run or automation that reads HotWax can use it from then on. Darpan reads HotWax over GraphQL, so the only things you need are your HotWax URL and a way to sign in.
 
 <Note>
@@ -24,7 +26,7 @@ Confirm:
 <Steps>
 <Step title="Open HotWax settings">
 
-Open **Ask Darpan** with `Cmd/Ctrl+K` or by clicking Tara, the red panda in the corner. Search for **Open HotWax Settings** and open the result. The **HotWax** page lists your saved connections under **Auth**.
+Open [**Ask Darpan**](/getting-started/ask-darpan-navigation). Search for **Open HotWax Settings** and open the result. The **HotWax** page lists your saved connections under **Auth**.
 
 </Step>
 <Step title="Create the HotWax connection">
@@ -84,7 +86,7 @@ Then run one small reconciliation with a narrow date range and confirm HotWax re
 
 On the saved connection's page, choose **Delete HotWax source** and confirm. Only the tenant that owns the connection can delete it, and not while it is shared with other tenants. Stop sharing it first. A tenant the connection is shared with stops sharing instead of deleting.
 
-Deleting moves the connection to the bin for your tenant's bin window (14 days unless your tenant set its own), and the confirmation says how long. Automations that read it are paused, and the delete is refused while the connection feeds an audit, naming the audit: take it out of the audit first. To bring it back, turn on **Show archived** on the connections list and choose **Restore**. Its automations stay paused until you turn each one back on from its automation page. When the window ends, Darpan deletes the connection and the data it kept for it.
+<ConnectionBin />
 
 ## Troubleshooting
 

@@ -22,7 +22,7 @@ Getting locked out of your own tool is the worst kind of broken — you can't ev
 
 | Message | What it means |
 | --- | --- |
-| Your session has ended. Sign in again to continue. | The session expired or was refused. A web sign-in ends after 60 minutes with no activity, and 24 hours after sign-in at the latest. Sign in again. |
+| Your session has ended. Sign in again to continue. | The session expired or was refused; see [Lockouts and session length](#lockouts-and-session-length). Sign in again. |
 | Darpan stepped out for chai. Try again in a moment. | The app could not reach Darpan's server. Check 1 below. |
 | Invalid username or password | A wrong password, a locked account, and a disabled account all get this one message, so it does not say which. See [Lockouts and session length](#lockouts-and-session-length). |
 | Your password must be changed before you can sign in. | The account needs a new password. The sign-in page asks for one; then sign in again. |
@@ -57,7 +57,6 @@ If a fresh tab shows the login page while another tab is still working, you are 
 | Lockout duration | 5 minutes |
 | Idle sign-out | 60 minutes with no activity |
 | Longest web sign-in | 24 hours, then sign in again |
-| CLI sign-in | 7 days |
 
 After three wrong passwords, the account refuses sign-in for five minutes even with the right password. Wait it out rather than retrying, because each retry during the lockout gets the same refusal. While the lockout lasts, authenticator codes and recovery codes are refused too, right ones included, and each still counts toward the 20-in-24-hours code lock.
 
