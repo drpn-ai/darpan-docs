@@ -1,0 +1,276 @@
+---
+title: "Release archive"
+description: "Darpan releases before 3.4, from v1.0.3 (July 2026) to v3.3.2."
+---
+
+Darpan releases before 3.4, newest first. Newer releases are in [Release updates](/releases/updates); upgrade steps for every release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
+
+<Update label="v3.3.2" description="November 19, 2026" tags={["Sign-in", "Settings", "Alerts"]}>
+
+Covers 3.3.0 to 3.3.2. With app `v4.3.2`. The theme: what used to wait for a release is now edited while Darpan runs, by a super admin, with a preview where it matters and a record of every change.
+
+### Sign-in and settings
+
+- Sign-in asks for your username first, and the username field's autofill offers your saved passkeys. A browser where a passkey last confirmed you opens on **Welcome back.**: one click and one passkey prompt sign you in. A new browser asks for your password. Approving a CLI sign-in opens your passkey prompt by default. See [Two-factor sign-in](/guides/two-factor#sign-in-with-a-passkey-alone).
+- User Settings starts with your profile. Tenant Settings is a short list of rows: Chat, Time, Audit and AI.
+- Notifications shows, in one grid, which chat space each audit update, automation, script and streak message posts to. Move one with a click, add a space in one flow, and send a space a test message.
+- Scripts is a list, and each script has a page of its own. Config history shows the current version, then earlier versions by day.
+- Audit settings and the Ruleset manager read as rows, with each change in a popup. Edit buttons are icons everywhere.
+- Tara can be dragged anywhere for the tab; a reload sends her home.
+
+### Emails
+
+- The text version of every Darpan email carries every sentence and link.
+- The words of every Darpan email can be corrected without a release. Until someone edits them, every email reads as it did.
+
+</Update>
+
+<Update label="v3.2.1" description="November 18, 2026" tags={["Sign-in", "Audits", "Alerts"]}>
+
+With app `v4.2.0`.
+
+### Sign-in
+
+- **Sign in with a passkey alone.** The sign-in page has **Sign in with a passkey**: your browser offers the passkey you saved, Touch ID or Face ID confirms it, and you are in, with no password and no code. A security key works after you type your username. The password and a code stay as the fallback. See [Two-factor sign-in](/guides/two-factor#sign-in-with-a-passkey-alone).
+- **Two-factor for everyone.** A super admin can require two-factor from one date for every person with a tenant membership or a Darpan role. Until then, sign-in asks; from then, anyone without an app or a passkey is walked through setup at sign-in, not locked out.
+- **Reminder emails** go to anyone a dated requirement covers who has not set up two-factor: when the date is set, again as it nears, and weekly after, at most one a day.
+- **Approving a CLI sign-in** names an admin request, warns that it carries admin powers for 12 hours, and offers **Approve** only to a super admin.
+
+### Roles
+
+- **A Darpan admin works in every tenant** as a tenant admin, with the CLI and AI, without being added to each tenant. See [Auth and access](/reference/auth-and-access#roles).
+
+### Screens and email
+
+- **Every Darpan email wears the app's look,** ends with one or two user guide links for its subject, and carries one short light line.
+- **A run result's rule picker shows the rule's name,** not its formula.
+- **Tara wears the active tenant** as a bowtie.
+
+### Audits
+
+- **HotWax item quantity counts exchange orders** with their original order, as Shopify does.
+
+</Update>
+
+<Update label="v3.1.0" description="November 18, 2026" tags={["Sign-in", "Audits", "Connections"]}>
+
+With app `v4.1.0`.
+
+### Sign-in
+
+- **Two-factor sign-in.** Turn on an authenticator app in **User Settings** under **Two-factor**, and keep ten one-time recovery codes as the fallback. Once it is on, sign-in asks for a code after the password, and approving a CLI sign-in asks for one too. Darpan emails you when an app is set up. See [Two-factor sign-in](/guides/two-factor).
+- **Passkeys and security keys.** Touch ID, Windows Hello, a phone passkey or a security key such as a YubiKey can be the second factor, beside the app or on its own. Add, rename and remove them in **User Settings**; a recovery code still signs you in when the device is not at hand.
+- **Two-factor by role.** A Darpan admin can require two-factor for Super admins, Darpan admins and Tenant admins from a date. Until then, sign-in reminds them to set it up; from then, sign-in walks them through it.
+- **Shorter sessions.** A web sign-in ends after 60 minutes without activity, and 24 hours after sign-in at the latest. Every CLI sign-in lasts 7 days, whatever the role.
+- **Passwords need 12 characters,** with a number and a symbol, when they are set or changed.
+
+### Tenants and roles
+
+- **Tenant users run and connect.** A Tenant user can play an audit, retry a check, resolve a finding, run a saved run or a one-off comparison, and add, edit and delete NetSuite, Shopify, HotWax, SFTP and database connections. Talking to the audit agent is for Company editors and Tenant admins. See [Manage users and access](/guides/manage-users-and-access#roles).
+- **A welcome email.** When someone is added to a tenant, Darpan emails them from `support@drpn.ai` with the tenant, their role, their username and where to sign in. A Darpan admin can send it again, to one member or to all.
+- **Darpan admins in the admin app.** A user's page shows and changes the Darpan admin and Super admin roles, and the users list filters to Darpan admins.
+
+### Audits
+
+- **Previous Week is seven days,** ending yesterday.
+- **Run setup no longer asks what happens when a key repeats.** Every record under a repeated key is a finding.
+- **Audit settings warns** when the chosen chat space no longer exists, is turned off, or has nowhere to post.
+- **Report links name their tenant.** A link in the update after a run opens the report in the tenant it belongs to.
+- **An order opens on its open line,** so an order listed as Open opens as Open.
+- **Fix text names the record.** A finding's fix and passes-when text fill names such as the order name from the finding's own records.
+- **NetSuite open order lines carry their own HotWax ship group,** facility and ship method, so a check can judge each line by its own ship group.
+- **Agent drafts read cleanly.** The agent drafts new statements, which take their codes in the order they are approved; a check it adds gets an ID no other audit uses, and its findings name each system's value and the record's key.
+- **Each run applies its own rules,** also when several runs start at once.
+- **Fixed findings close on audits that read very large record counts.**
+
+### Connections and data
+
+- **Shopify customer data at Level 1.** Darpan never reads a Shopify customer's email, phone, name or address: order email and shipping address fields are gone from the orders extract and the field catalog, and any query asking for them is refused before it is sent. See [Customer data](/guides/setup-shopify#customer-data).
+- **Extracts are kept 7 days.** The raw files a run reads from its sources are deleted 7 days after the run. Result files and findings stay.
+- **Secrets stay with their address.** A Shopify connection asks for its access token again when its shop URL changes, and a NetSuite auth profile asks for its secret again when its token URL changes, as HotWax, SFTP and database connections already do.
+- **A NetSuite endpoint stays on its auth profile's NetSuite account.** See [Connections](/troubleshooting/connections#netsuite).
+- **Clearer errors.** An archived or disabled saved run says to ask a Darpan admin.
+
+</Update>
+
+<Update label="v3.0.3" description="November 12, 2026" tags={["Audits", "Runs", "Alerts", "Connections", "CLI"]}>
+
+Covers 3.0.0 to 3.0.3. With app `v4.0.3`.
+
+- **An update after every audit run.** A short chat message, in the chat space the audit's settings pick, says what the run found, and an email in the app's look carries a CSV per rule. With the agent on for the tenant, Claude writes the headline and the fix lines; every count and id is Darpan's.
+- **The earliest broken step counts.** An order with findings under several statements counts once, under its earliest statement; the later findings on that order are listed with it under **Also on this order**, each named by its item.
+- **A check that moves to another statement takes its open findings with it,** history kept, so an order is never reported under both.
+- **Findings are open or closed.** A finding inside its grace period is not reported yet; there is no pending state.
+- **One schedule per audit.** An audit runs all its checks on its own schedule.
+- **A running audit shows its reads.** Run health shows each system's read with its live record count, steps in order.
+- **Verify a finding.** Darpan re-checks that one record now, and closes the finding or says why it stays open.
+- **The finding panel leads with the record.** A held chain reads in lifecycle order, and an order finding lists every line of the order, a NetSuite store-credit line included. Records excused past a stage that later complete get their own place on the lifecycle board, dimmed, not counted as findings.
+- **Morning runs read the month so far,** so a fixed finding older than the recent read closes.
+- **Month to Date.** The third window when starting a run reads from the 1st of the month through yesterday; on the 1st, the whole month just ended.
+- **Execute starts a run once.** Pressing Execute again, or Enter, while the uploaded files are still being read no longer starts the run a second time; the button is disabled from the first press.
+- **The audit agent.** On the audit page, an agent tab beside the deepest column of the board answers questions about the open finding and drafts changes: a schedule, a statement, its wording, turning it on or off, or a new check. A person approves, rejects or reverts each draft, and drafts waiting for approval are marked on the board. Off until a Darpan administrator enables it for a tenant and grants a user AI access with a spend limit; Darpan administrators have access in every enabled tenant.
+- **The `darpan` CLI and MCP.** A tenant's own AI agents read everything the app shows and act within the user's permissions, an audit as fully as the audit page. CLI access is per user: off by default, requested from the app, approved by a Darpan administrator.
+- **Tenant scripts.** A tenant writes and runs a script in Darpan with no code change, and a saved script can run on a schedule and post to a chat space.
+- **New systems as data.** A REST JSON system can be read from a data definition, checked, saved and retired, with no code change. A read that stops records why.
+- **Config versions.** Each tenant's audits, scripts and deployments keep versions that can be previewed and restored, and config transfer carries scripts and deployments.
+- **Products and fulfillment.** NetSuite and HotWax products reconcile two-way across the whole catalogue, and a check confirms every order NetSuite fulfills is fulfilled in HotWax. NetSuite fulfillments are counted against HotWax ship groups location by location, and Shopify and HotWax orders carry their item count, so a run can check that the two line up.
+- **Notifications name each rule,** with one mismatch row per named rule; mismatches on unnamed rules share one **Field mismatches** line, and no notification prints a rule's formula. A field mismatch carries both records.
+- **Shopify connection check covers bulk reads.** **Test connection** confirms the token can run the bulk reads every run uses, and a run whose token lacks a scope stops at once and names the access it needs.
+- **Chat spaces.** Slack sits beside Google Chat when adding a chat space, and the list shows whether each delivers by bot or by webhook.
+- **Plain labels.** Fields, endpoints and systems carry one-to-three-word labels, and every button has a hint.
+
+</Update>
+
+<Update label="v2.1.12" description="November 2, 2026" tags={["Audits", "Runs", "Alerts", "Sign-in"]}>
+
+Covers 2.1.0 to 2.1.12. With app `v3.1.4`.
+
+- **Audits.** A new kind of run checks a tenant's systems every morning against a catalogue of plain-English statements, such as "every fulfilled order is invoiced in NetSuite". Each check keeps a ledger of findings: when one was first found, whether it is still open, when it was fixed. Every finding names its cause and the fix.
+- **Findings read verdict first.** What is stuck and what to do come first, then the records a person searches by in each system: order name and status, customer, dates, sales channel, ship method, totals, items by SKU with their fulfillment and location, and NetSuite records by their own numbers.
+- **Older findings close on their own.** Each morning re-checks open findings by key, so a finding fixed in its own system closes without a full re-read. **Resolve** re-checks one finding now.
+- **Audits from the app.** Create an audit and its statements, add checks (a SuiteQL query with a preview, the run's sides and its conclusions), play it over chosen days, and change its schedule and settings. While a play runs, the audit page shows it in progress and reloads when the checks finish. A check that did not run this morning offers **Retry from last read**.
+- **The audit page.** Run health is grouped by category. Each finding card names what its ids are, such as `NetSuite · RMA` or `HotWax · Order ID`, and causes fold, with every finding counted.
+- **Go-live date.** An audit never reads days before a tenant's go-live.
+- **Digests.** Daily and weekly audit digests to a chat space or by email, set up by a Darpan administrator.
+- **Forgot password.** **Forgot password?** under **Sign In** sends a six-digit code by email, and the page says what happened: sent (to a masked address), or why it could not be sent. Settings keep a recovery email. The link appears once the instance's email server is set up.
+- **Clean-run streaks.** An automation's streak of clean days keeps counting past 20, with badges at new milestones and side quests in its chat messages. The streak line counts days from the first message.
+- **Rules.** "requires" and "required by" for one-way presence rules; "all in" and "contains all" for lists, such as every HotWax payment reference among the order's Shopify transactions; "is more than" and "within hours" in conclusions; starts-with source filters.
+- **Payment checks.** Shopify orders carry their transaction ids: every successful authorization, capture, sale, void and refund. Compare them with HotWax's payment references (`paymentRefNums all in transactionIds`), so a store that captures at shipping or voids on cancel lines up.
+- **Sales channel exclusions.** A HotWax order read over GraphQL offers the **Sales channel** pill, so a run can leave out POS orders on the HotWax side.
+- **Chat names the field.** A run whose only differences are value mismatches says which field differs and what each system holds, such as "On isCompleted = isFulfilled, HotWax has Y and Shopify has N."
+- **HotWax products.** A HotWax products endpoint for checks that every active NetSuite item is a sellable HotWax product carrying its NetSuite id.
+- **NetSuite settings.** An auth profile opens a details page with its endpoints, connection diagnostics and delete.
+- **Shopify returns.** A returns read for completed returns, one row per order: refunded, exchanged, or refunded on the order.
+- **Faster HotWax reads.** Every HotWax read uses GraphQL, reads of the same days are shared between checks, and calls are paced to HotWax's cost limit. A full month's audit runs about a fifth faster.
+- **Retry from the failed step.** A failed run offers **Retry from** the step it stopped at. The retry is a new run over the same days that reuses what the failed run already read, so a long HotWax read is not repeated. It declines, and says why, if the run's setup changed since it started.
+- **Repeated keys are findings.** When one system holds more than one record under a key, each record shows on the run page under **Duplicates**, the key is left out of the compare on both sides, and the run finishes with the rest of its results.
+- **Month-long Shopify reads.** Shopify order reads stream to disk as they arrive, so a month of orders reads in steady memory.
+- **Month-long compares.** A run over a month of orders, about 125,000 on each side, reaches its results instead of stopping at "Comparing records". The compare reads each extract one record per line and puts a bounded number of pairs through the rules at a time.
+- **A rule difference shows both records.** A row on the run page names the rule's field with each system's value, then the record from each system, as a missing record's row does.
+- **Reasons read an order's items.** A reason can ask whether all or any of an order's items are in a status or at a facility. A run's lookups are set from the app with its reasons, and a reason saves on a run set up before compare modes existed.
+- **Play the month that just ended.** An audit's run page offers **Previous Month**, and its findings are recorded in that month's report. Days that cross two months run once per month. A month ended before that still cannot be played. An audit's first play runs its checks the first time.
+- **Edit run** offers every endpoint of a side's system family. After **Run**, the live view opens at once. **Home** lists audits first, after the pins.
+
+</Update>
+
+<Update label="v2.0.0" description="October 19, 2026" tags={["Runs", "Connections"]}>
+
+With app `v3.0.0`.
+
+- **A run can be a chart of questions.** Each question is one reconciliation, and the questions under it run on its yes or no, for the records that reached it. Run it, watch each question finish, open a finding's records, and browse past executions. A scheduled reconciliation walks the whole chart per window.
+- **Import NetSuite Checks.** Existing NetSuite checks become runs from Home in one step, one per population. Safe to repeat; a check that cannot be placed says why.
+- **Lifecycles.** Follow NetSuite records from a start record type through their stages and see where each one stopped: every record lands in one named place. Build one from four dropdowns whose options are read from the account, with counts and typical timings. Leave records out, mark a stage as not expected for some records, and name the places worth acting on. See [Lifecycle runs](/guides/lifecycle-runs).
+- **Check one system.** The engine can run a check against a single system, such as which NetSuite orders were never billed, and report the records that answer it. These runs are set up through the API; the app shows their results.
+- **Every finding comes with a conclusion.** A run result names what each finding most likely means and expands to the evidence the deciding rule tested. A finding no rule explains says so.
+- **Create Run asks Sync or Lifecycle first** on Home.
+- **Filters can include as well as exclude.** "Only these values" sits beside "exclude these values"; a record with no value for the field is left out by an include rule.
+- **Archive instead of delete.** Deleting an automation or a lifecycle archives it: it leaves the list and stops running, and its results and history stay.
+- **More sources.** HotWax orders and returns over GraphQL (the returns endpoint sees pending returns the REST endpoint does not), NetSuite checks over SuiteQL, order-line units for Shopify and HotWax, and HotWax order items for NetSuite line checks.
+- **Plain names.** Field and source names are short ("Shopify order ID", "Order total", "HotWax returns"), and the returns key card offers Shopify return ID or Refund or return ID.
+- **Meet Tara.** A red panda named Tara replaces the Ask Darpan button. She is still the launcher, and she explains whatever you rest on: labels, headings, timestamps, buttons. Warnings, such as an automation drifting from its saved run, arrive through her with their actions inside.
+- **Sign out and theme are commands:** `/logout`, `/light`, `/dark`. The user menu and the floating Home and Account buttons are gone.
+- **Timestamps.** A time no longer ends in a zone code; rest on it to see the zone. A run's window is shown in the zone the run was anchored in.
+- **Faster pages.** Pages open from your last visit and refresh behind it. Wizards and edit forms always load fresh.
+- **Home groups runs by system**, with a count per group and a Lifecycle section.
+- **Shopify return status.** The **Return status** field now carries Shopify's own order return status. Excluding `IN_PROGRESS` drops an in-progress order's return and its refund rows.
+
+</Update>
+
+<Update label="v1.5.1" description="August 31, 2026" tags={["Alerts", "Runs", "Connections"]}>
+
+Covers 1.5.0 and 1.5.1. With app `v2.6.1`.
+
+- **Slack alerts.** Run-completion alerts reach Slack as well as Google Chat. A workspace is connected once per tenant — through a one-click install where the deployment allows it, or by pasting a bot token where Slack administrators do not permit installing apps — and each chat space then picks the channel it posts to.
+- **Alerts lead with a verdict.** Messages open with the verdict rather than a table of counts, name value mismatches on their own line, and vary their wording with the time of day in the tenant's own timezone.
+- **Databases are a first-class source.** MySQL, PostgreSQL and IBM Db2 join files, SFTP and APIs, with a saved connection and a `SELECT` that may take the run's window.
+- **Same-system comparison.** A run can compare two instances of the same system, so staging against production, or one database against another, is now a normal reconciliation.
+- **Schemas from a CSV header row.** A schema can be inferred instead of typed field by field, and CSV sides pick columns from a list rather than typing field paths, with likely primary-key columns ranked first.
+- **Automation drift is visible.** An automation reports when it has drifted from its saved run, and can be re-synced from it.
+- **Automation schedules and state.** A schedule runs in the automation's own timezone rather than UTC. It defaults to the tenant's timezone when the automation is created and stays pinned to it; changing the tenant timezone later does not move existing automations. An automation can be activated or deactivated from the dashboard.
+- **Ask Darpan gains a command mode.** Type `/` to run something rather than navigate to it, starting with `/switch-tenant`.
+- **Returns reconciliation drops impossible differences.** Three classes that cannot exist by definition are suppressed: whole-order cancellations, superseded return drafts, and refunds for items that were never shipped. Records reported missing are re-checked by point lookup before they are reported.
+- **Scheduled runs do that re-check too, from `v1.5.1`.** An automation and a hand-started run over the same window report the same numbers, and a scheduled run records the same steps a hand-started one does — including the notification step, so whether an alert fired is answerable from the timeline. **On `v1.5.0` this takes effect for database sources only; upgrade to `v1.5.1` for OMS and Shopify automations** — and see Before you deploy in the [upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes), because the counts move.
+- **A run says when it did not verify.** If verification is switched off, a configuration cannot be resolved, or a difference document cannot be read, the run records a verification step with the reason instead of publishing counts that look verified. Deliberately silent when nothing was missing, when rules failed, or when neither side has a lookup to re-check against — two uploaded CSVs have no source of record.
+- **Exclude in-progress Shopify returns.** Shopify return references gain a **Return workflow status** field on the rules board. Excluding `REQUESTED,OPEN` drops returns that have no OMS counterpart yet. Requires `shopify-darpan v0.6.1` alongside the backend.
+- **Alerts stop repeating themselves.** The trailing audit paragraph is gone; the numbers an operator acts on are in the details block above it. A fully clean run is now just the verdict. The run-result page's audit trail is unchanged.
+- **Suppression counts add up.** A returns run's per-reason suppression tallies now sum to the number of rows actually removed, where a row qualifying under two rules was previously counted under both.
+- **Runs are named and timed correctly.** Alerts name the system a count belongs to rather than the endpoint the extract came through, and the run-result page reads the run's time from the stored instant instead of a zone-less string. The rules board titles its columns with the system too, including for newly created runs.
+- **Every displayed time names its zone.** `Aug 31, 2026, 11:37 AM IST` rather than `11:37 AM`, across run results, run history, the automation dashboard, the diff page and settings. Correct across daylight-saving changes. Date-only labels are left alone, where a zone misleads across midnight.
+- **Tenant timezone wins.** A tenant's timezone takes precedence over a viewer's personal one, and takes effect immediately when changed.
+- **Returns extraction is more resilient.** A transient gateway failure no longer discards a whole returns extraction.
+
+</Update>
+
+<Update label="v1.4.0" description="August 7, 2026" tags={["Runs", "Alerts", "Connections"]}>
+
+With app `v2.5.0`.
+
+- **Run now, followed end to end.** Running an automation by hand is now something you can follow start to finish. "Run now" opens the live progress view of the run it just started, on both API and SFTP automations, and the timeline advances through resolve, extract, compare, and write as the run works.
+- **Cancel.** Stops the run and records it as cancelled.
+- **No start-up timeout.** Long-starting automations no longer time out before their run begins.
+- **Errors in full.** A failed run shows its full error text rather than a message cut short, and error messages stay on screen until you dismiss them.
+- **Notifications hold up across retries.** If you ask to be told how a run ends, you are told once, including when an automation gives up after its last attempt. Failing SFTP automations now alert the same way API automations do.
+- **Clean runs read clean.** A run that finishes clean is no longer headlined as having issues.
+- **Transfer orders as their own source system.** HotWax transfer orders can be reconciled directly, matched on order date so a transfer that moved inside your window is not missed.
+- **Rule-aware trimming.** A rule set with rules keeps the fields those rules reference in the extract instead of switching trimming off entirely, and "Product store" is available as an exclusion field for OMS sources.
+- **Typed text is kept.** Text typed into the exclusion and primary-id boxes is kept when you click Save.
+- **Schedules in your timezone.** Automation schedules display in your preferred timezone.
+
+</Update>
+
+<Update label="v1.3.0" description="August 5, 2026" tags={["Runs"]}>
+
+With app `v2.4.0`.
+
+- **Exclusion filters per source system.** A rule set can carry them, so records you expect to differ stop being reported as differences run after run.
+- **Automations inherit them.** Scheduled automations carry their own copy of those filters, seeded once from the rule set when the automation is created, so a scheduled run starts out lined up with what an interactive run would produce.
+- **Excluded during extraction.** Excluded records are dropped before they are written to the extract file and compared, so the stored extract and the comparison both shrink — the source is still queried in full.
+- **The rules board is the last step of creating a run.** The exclusion editor is reachable from it, with an exclusions summary on the rule set manager. The board also shows a ghost rule before you have written one, and reveals what a term means on hover.
+- **Live elapsed clock.** Runs in progress tick one.
+- **Consistent source naming.** Source systems are named the same way everywhere — the readable name rather than the internal code, with the connection shown beneath it.
+- **One shared design system.** The app draws its type, spacing, and surfaces from it, so headers, chips, selects, and empty states line up across pages, and only one font weight is downloaded.
+
+</Update>
+
+<Update label="v1.2.0" description="August 1, 2026" tags={["Alerts", "Runs", "Connections", "Settings"]}>
+
+With app `v2.3.0`.
+
+- **Named chat spaces.** Google Chat destinations are now a registry of named chat spaces per tenant, replacing the single tenant-wide webhook — automations pick a space, and each person can set their own default.
+- **Notifications on every terminal state.** They arrive for every run that reaches one, including failures.
+- **Watch and stop a run.** Runs can be watched while they are still going, with steps and files appearing as they land, and stopped mid-run from the app. You can also subscribe to a single run and be told when it finishes.
+- **Failed runs stay visible.** Runs that failed early now appear in run history instead of disappearing, and failed runs read as needing attention rather than looking like they are still going.
+- **Connections can be tested from their dashboard.** Saved Shopify and OMS connections report each check as it completes, with a plain verdict at the top.
+- **Preferred timezone.** One setting drives timestamps, day windows, and reconciliation date ranges across the app.
+- **Shopify exchange checking moved to a presence rule.** Every exchange created in Shopify within the return window is expected in OMS, and confirmed absences are reported as differences — returns still in transit are no longer reported as missing.
+
+</Update>
+
+<Update label="v1.1.0" description="July 27, 2026" tags={["Runs", "Sign-in"]}>
+
+With app `v2.2.0`.
+
+- **Composite matching keys.** Rule sets can match records on a combination of key fields, entered as chips in the rule builder and saved-run settings, with run summaries showing every key field. Single-field rule sets behave exactly as before.
+- **Live run progress.** Current stage in the runs list, and a step-by-step timeline on the run page that refreshes when the run completes.
+- **Verified missing-in-Shopify rows.** Rows that would be reported as missing are verified with direct lookups before they reach the result, so bulk-export lag no longer produces false differences.
+- **Long-running saved runs.** They complete reliably, independent of the API request window.
+- **Session and clarity fixes.** Signing out ends only the current session, automation schedule times are labeled UTC, app pages load noticeably faster, and the app gets clearer not-found, access-denied, offline, and session-expiry states.
+- **Database source type.** Automated runs can pull one side from a database query where the database connector component is deployed.
+
+</Update>
+
+<Update label="v1.0.3" description="July 3, 2026">
+
+First release on Darpan's new independent repository baseline. Backend only; the app is unaffected.
+
+- No behavior changes — the baseline is identical to the last pre-move state.
+
+</Update>
+
+## Versioning restarted — July 2026
+
+Darpan moved to a new, independent repository baseline on July 3, 2026. Backend releases tagged before the move (`v1.0.0` through `v2.1.3`) were retired along with the old repository history, so their tags, release pages, and compare links no longer resolve.
+
+Versioning restarted with the release above; entries appear here from that release onward.
+
+Nothing changed in the product itself: the new baseline is identical to the last pre-move state, and deployed environments are unaffected.
