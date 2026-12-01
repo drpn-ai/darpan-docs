@@ -8,13 +8,13 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
-<Update label="v3.6.3" description="December 1, 2026" tags={["Runs", "Audits", "Alerts", "Connections", "Sign-in", "CLI"]}>
+<Update label="v3.6.3" description="December 1, 2026" tags={["Runs", "Audits", "Alerts", "Connections", "Sign-in", "Settings", "CLI"]}>
 
 - Every count agrees: run totals add up, repeated keys get their own **Duplicated** group, and a failed, cancelled or empty run says so on every page.
 - A deleted connection waits in a bin, 14 days by default, and **Restore** brings it back with its settings.
 - Each morning's audit reports yesterday, read whole, so the run on the 1st closes the month just ended. An open finding shows **Fixed when**: what closes it.
 
-Covers 3.6.0 to 3.6.3. With app `v4.5.4` and CLI `0.7.3`.
+Covers 3.6.0 to 3.6.3. With app `v4.5.5` and CLI `0.7.3`.
 
 ### Run results
 
@@ -26,6 +26,7 @@ Covers 3.6.0 to 3.6.3. With app `v4.5.4` and CLI `0.7.3`.
 - Keys written as decimals ("7.0"), or ending in a tab or line break, match their plain form. Rows in a result file come in a stable order.
 - A run of uploaded files takes the same steps as a connected run (3.6.1): **Run steps** shows each file staged, then the compare, conclusions and the write. Conclusion rules and hidden findings apply to uploads, CSV files included, so their counts are the counts after hiding. An uploaded file with no records ends the run as **No data**, and a cancel takes effect between steps. Uploaded files are still not checked against a live system.
 - Each run stores its counts once, and the result tiles, run history, the diff page, search and the run-completed message all show those stored counts, so they agree (3.6.1). A single-system run's message calls its findings value differences, not repeated keys. Older results change only where their stored counts disagreed.
+- Run history opened from a link names its run, not its id (app 4.5.5). **Create Run** in Ask Darpan offers Sync, Lifecycle or Audit, like the tile on Home.
 - A scheduled run's result is named after its saved run (3.6.1): Ask Darpan lists it as **Open Result:** *run name* and finds it by that name. Results from before keep their file name.
 - Large results open and download without loading everything first (3.6.1). A result file that was cut off says so on the page and in its downloads, instead of showing part of the result as the whole.
 - Records set aside on an earlier read no longer apply when the same file name is read again (3.6.1): conclusions, sync pulses and return checks read every record of the new read.
@@ -79,6 +80,8 @@ Covers 3.6.0 to 3.6.3. With app `v4.5.4` and CLI `0.7.3`.
 
 ### Settings
 
+- Tenant admins create, rotate and disable GraphQL API keys in **Tenant Settings** > **API keys** (app 4.5.5). A new key shows once; a rotated key keeps working for an hour. See [API keys](/guides/manage-tenant-settings#api-keys).
+- List and record pages open at once with what you saw last, then refresh (app 4.5.5). An edit you have not saved is never overwritten, and switching tenant shows that tenant's data.
 - Long text settings save correctly. A peak period name can't contain a date. A stored rule with no field path is kept and marked until you give it one.
 - The Requests and Roadmap page and the unused AI provider settings are gone. Creating a user needs an email address.
 - A query schedule owned by a Darpan admin is no longer switched off at its first run (3.6.1).

@@ -1,9 +1,9 @@
 ---
 title: "Manage tenant settings"
-description: "Set the shared tenant timezone, register the Google Chat or Slack spaces runs report to, and find peak periods and the sync pulse."
+description: "Set the shared tenant timezone, register the Google Chat or Slack spaces runs report to, find peak periods and the sync pulse, and manage API keys."
 ---
 
-Two settings define how your tenant behaves for everyone on it: the shared timezone and the chat spaces runs report to. Neither takes long to configure — but getting both right before your first automated run saves your team from reading timestamps in the wrong zone and having to open the app to find out whether a sync failed. Tenant Settings also opens peak periods and the sync pulse, and the Notifications page holds the streaks space.
+Two settings define how your tenant behaves for everyone on it: the shared timezone and the chat spaces runs report to. Neither takes long to configure — but getting both right before your first automated run saves your team from reading timestamps in the wrong zone and having to open the app to find out whether a sync failed. Tenant Settings also opens peak periods and the sync pulse, the Notifications page holds the streaks space, and Tenant Admins manage the tenant's API keys there.
 
 <Note>
 Confirm the active tenant before saving. Tenant settings apply to the selected tenant, not every tenant you can access.
@@ -28,6 +28,7 @@ The page opens with the tenant's name and two facts; choose a fact to change it.
 | Header | **Notifications** | The named Google Chat or Slack spaces runs report to, and what posts to each, including streaks. | View and edit |
 | **Schedule** | **Peak periods** | Busy days that move runs, hold them out of peak hours, and limit Darpan's HotWax and NetSuite reads. The row names the period on now, or the next one and when it starts. See [Peak periods and sync pulse](/guides/peak-periods-and-sync-pulse). | View and edit |
 | **Schedule** | **Sync pulse** | Daily checks whose HotWax orders are watched every few hours, with a time an order may wait. The row counts the pairs that pulse. See [Peak periods and sync pulse](/guides/peak-periods-and-sync-pulse#watch-orders-with-a-sync-pulse). | View and edit |
+| **API keys** | Each key | Keys that let a script or integration read the tenant's audits, findings and run results. Only Tenant Admins see this section. See [API keys](#api-keys). | Add, rotate and disable |
 
 ## Steps
 
@@ -93,6 +94,66 @@ Scheduled automations are the exception: each one runs in its own saved zone. Se
 
 Times in the app carry no zone code. Rest on one and Tara names its zone and offset. A run's date window is shown in the zone the run was anchored in, which can differ from the resolved zone above, and Tara gives the exact instants the run covered.
 
+## API keys
+
+Sooner or later someone wants Darpan's findings somewhere else: a script that posts this morning's open findings, a dashboard, a warehouse job. An API key lets that script or integration read the tenant's audits, findings and run results through Darpan's GraphQL API, with nobody signed in. A key reads this tenant only and cannot change anything. Give each integration its own key, so you can turn one off without touching the others.
+
+The **API keys** section sits at the bottom of Tenant Settings. Only Tenant Admins of the active tenant, and Darpan super admins, see it. Company editors and the other roles do not.
+
+### Add a key
+
+<Steps>
+<Step title="Start a key">
+
+Choose the plus icon beside **API keys** (**Add API key**).
+
+</Step>
+<Step title="Name it and set when it expires">
+
+The popup asks **Which integration is it for?** Enter a **Name** that says who holds the key, so you can tell later which one to rotate or turn off.
+
+In **Expires in days**, enter a number from 1 to 90, or leave it blank for 90. Every key expires; none lasts longer than 90 days. Choose **Create**.
+
+</Step>
+<Step title="Copy the key">
+
+Darpan shows the key, which starts with `dgql_`, and the date it stops working. Choose **Copy**, paste it into the integration or your password manager, then choose **Done**.
+
+<Warning>
+The key is shown once. Darpan keeps only a hash of it and cannot show it again. If you lose it, add a new key and disable the old one.
+</Warning>
+
+</Step>
+</Steps>
+
+### Read the list
+
+Each row shows the key's name, its state, when it expires, and when it was last used (**Never used** until the first request).
+
+| State | Meaning |
+| --- | --- |
+| **Active** | Requests with the key work. |
+| **Expired** | The expiry date has passed. Requests are refused. |
+| **Disabled** | The key was turned off. Requests are refused. |
+
+When a key stops within two days, its row shows the time as well as the date.
+
+### Rotate a key
+
+Rotate a key to replace it without an outage, for example when someone who saw it leaves. Choose **Rotate** on its row, then **Rotate** again to confirm. Darpan shows the new key once, the same way as a new key.
+
+The old key keeps working for an hour, then stops; put the new key into the integration within that hour. Until then both keys are listed under the same name.
+
+The new key keeps the old key's expiry date, so rotating does not extend it. Before a key expires, add a new key, swap it in, and disable the old one. An expired key cannot be rotated; add a new one.
+
+### Disable a key
+
+If a key may have leaked, disable it rather than rotate it: rotating leaves the old key working for an hour. Choose **Disable** on its row, then **Disable** to confirm. Requests with the key stop at once.
+
+Disabling cannot be undone. To let the integration back in, add a new key.
+
+For how an integration sends the key, see [Authentication](https://developers.drpn.ai/graphql/authentication) on the developer site.
+
 ## Config history
 
 Config history lists versions of the tenant's audit config, every audit together. Open it from an audit's settings: the clock beside the back arrow. It is not on Tenant Settings, since a tenant with no audits has nothing to version. A version is kept a minute after an audit, check, run or connection changes. **Keep a version now** saves one at once.
@@ -115,4 +176,5 @@ Sharing is set on the connection itself, not in Tenant Settings. Open the Shopif
 | The wrong tenant changed | Switch to the intended tenant from **User Settings**, then review **Open Tenant Settings** again. |
 | A space is registered but no message arrives | Confirm the space is active and still has a webhook, and that an automation is linked to it or someone subscribed with **Notify me**. Registering a space does not by itself route any run to it. |
 | A space cannot be deleted | An automation, a query schedule or an active run subscription still references it. Deactivate it instead. |
+| You do not see **API keys** | Only Tenant Admins of the active tenant see the section. Check the active tenant in **User Settings**, or ask a Tenant Admin. |
 | Timestamps differ between two people on the same tenant | The tenant has no timezone set, so each person's **User Settings** timezone applies. Set the tenant timezone. |
