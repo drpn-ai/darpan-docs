@@ -88,6 +88,7 @@
               "reference/schema-model",
               "reference/composite-matching-keys",
               "reference/queries",
+              "reference/query-functions",
               "reference/auth-and-access"
             ]
           },
@@ -169,7 +170,7 @@
   "redirects": [
     {
       "source": "/getting-started/set-up-darpan-independently",
-      "destination": "https://developers.drpn.ai/self-host/set-up-darpan-independently"
+      "destination": "https://developers.drpn.ai/engineering/local-development"
     },
     {
       "source": "/getting-started/environments",
@@ -181,7 +182,7 @@
     },
     {
       "source": "/troubleshooting/local-dev-setup",
-      "destination": "https://developers.drpn.ai/self-host/troubleshooting"
+      "destination": "https://developers.drpn.ai/engineering/local-development-troubleshooting"
     },
     {
       "source": "/graphql/:slug*",
