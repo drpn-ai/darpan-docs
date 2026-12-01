@@ -1,100 +1,131 @@
 ---
 title: "Quickstart"
-description: "The shortest complete path through Darpan."
+description: "Build one Shopify to HotWax orders run and review its first result."
 ---
 
-This quickstart follows one complete path through Darpan — environment selection, setup confirmation, execution, and result review. It's the fastest way to understand how the pieces connect: you'll touch every major surface once. Most steps are navigation and confirmation; the part that matters is the run setup, which this path walks through in full.
+By the end of this page you will have one saved run that compares yesterday's Shopify orders with HotWax, and you will have read its first result.
 
-If you need to run Darpan on a local computer for development, start with [Set up Darpan independently](https://developers.drpn.ai/self-host/set-up-darpan-independently) before this product quickstart.
+This path uses Shopify orders against HotWax orders because it is the run most teams build first: every order should reach HotWax from Shopify, and both sides read through a saved connection, so there are no files to export. If your systems are different, the steps are the same; pick your own systems at steps 4 and 5.
+
+## Before you start
+
+- You can sign in to Darpan. If sign-in fails, see [Login and session](/troubleshooting/login-and-session); for codes and passkeys, see [Two-factor sign-in](/guides/two-factor).
+- You are a Tenant user, Company editor or Tenant admin in the tenant you will work in. Creating a run needs edit rights on the tenant.
+- A Shopify connection and a HotWax connection are saved, with the **Orders** endpoint turned on. If not, set them up first: [Set up Shopify](/guides/setup-shopify) and [Set up HotWax](/guides/setup-hotwax).
+
+## Build and run it
 
 <Steps>
-<Step title="Open the right environment">
+<Step title="Sign in and open Ask Darpan">
 
-Start in the environment assigned for your team, customer, or test scenario.
+Sign in. Darpan opens the home page, **Let's Investigate**.
 
-Hosted and local targets are listed in [Environments](https://developers.drpn.ai/self-host/environments).
+Open **Ask Darpan** with `Cmd/Ctrl+K` or by clicking Tara, the red panda in the corner. Every step below starts from it: type the destination name, then press Enter.
 
-</Step>
-<Step title="Sign in">
-
-Open Darpan and sign in with the credentials provided for your company or test environment.
-
-A new account starts with a temporary password. On your first sign-in Darpan asks for a new password twice, then signs you in. The new password needs at least 12 characters, one number, and one symbol.
-
-If two-factor is on for your account, Darpan then asks for a code from your authenticator app or your passkey. If your role requires two-factor and you have not set it up, the sign-in walks you through it. See [Two-factor sign-in](/guides/two-factor).
-
-If you have no email on file, Darpan asks **Where should password reset codes go?** after you sign in. Save a recovery email there, or choose **Not now**; Darpan asks again at the next sign-in. With a recovery email saved, **Forgot password?** under **Sign In** emails you a 6-digit code. The link appears only when your Darpan instance can send email.
-
-A web sign-in ends after 60 minutes with no activity, and 24 hours after sign-in at the latest. If login fails, start with [login and session troubleshooting](/troubleshooting/login-and-session).
+{/* SCREENSHOT: Home page (Let's Investigate) with Ask Darpan open, showing the Create Run tile and the search box. */}
 
 </Step>
-<Step title="Use the home page as the work queue">
+<Step title="Check both connections">
 
-Darpan opens the home page, **Let's Investigate**, after login. **Go to Dashboard** in Ask Darpan brings you back to it. Treat it as the work queue for saved reconciliation runs.
+Search for **Open Shopify Settings** and open your Shopify connection. Choose **Run connection diagnostics**, the pulse icon at the foot of the page. Every check should read **Passed**.
 
-- **Pinned Runs** shows the reconciliation runs you want quickest access to. Drag a Sync run's tile here to pin it.
-- Audits come next, in their own **Audit** section.
-- The other runs in the active company are grouped by the systems they compare, for example **HotWax ↔ Shopify**, with a count on each heading. Groups run alphabetically and show six tiles, then an **N more** tile for the rest. Lifecycle runs have their own **Lifecycle** section, last.
-- **Create Run** starts new run setup. It asks **What kind of run?** first: **Sync**, **Lifecycle**, or **Audit**. You need edit rights on the tenant to create a run.
+Do the same from **Open HotWax Settings**.
 
-The home page opens at once from your last visit, then refreshes. It works best when the run is already known. **Ask Darpan** is faster for jumping to setup, execution, or results.
+A failed check names what to fix before the run will read anything. See [Connections troubleshooting](/troubleshooting/connections#run-the-diagnostics-first).
 
-</Step>
-<Step title="Open Ask Darpan">
-
-**Ask Darpan** is the search-first navigation surface.
-
-- Press `Cmd/Ctrl+K`.
-- Or click Tara, the red panda in the corner.
-- Type the page, workflow, record, run, or output you want.
-- Use Up/Down to select a result and Enter to open it.
+{/* SCREENSHOT: Shopify connection page with the Diagnostics panel open, all five checks Passed. */}
 
 </Step>
-<Step title="Confirm reusable setup">
+<Step title="Start a Sync run">
 
-Create or confirm the records the run will reuse. Search for the setup surface you need: **Open SFTP Servers**, **Open NetSuite Settings**, **Open Shopify Settings**, **Open HotWax Settings**, **Open Tenant Settings**, **Create Schema**, or **Open Schema Library**.
+On Home, choose **Create Run**. Answer **What kind of run?** with **Sync**.
 
-- SFTP for file exchange
-- NetSuite, Shopify, and HotWax for source-system integration flows
-- Schemas that describe source files or records
+Answer **What should this run be called?** with a name you will recognise in alerts and history, such as `Shopify to HotWax orders`. Add a short description when the next card asks.
 
 </Step>
-<Step title="Create or update the run setup">
+<Step title="Set Shopify as the first source">
 
-Choose **Create Run** on Home, or search for **Create Reconciliation Flow**, when the reconciliation run is new. Search for **Open Runs Settings** when an existing saved run needs a name, source, schema, key, or rule change.
+Answer each card in turn:
 
-Keep the run name stable and specific so it identifies the comparison in history and generated output.
+| Card | Answer |
+| --- | --- |
+| **Which system provides the first source?** | Shopify |
+| **How should Shopify provide data?** | **API** |
+| **Which Shopify config should this source use?** | Your Shopify connection |
+| **Which field identifies each record from …?** | **Order name** |
+
+If the connection has more than one endpoint turned on, a card asks which one: choose orders. If a card asks **Which options should … use?**, leave the options off for this first run.
+
+{/* SCREENSHOT: Create flow on the primary-ID card for Shopify, with Order name selected. */}
 
 </Step>
-<Step title="Run reconciliation">
+<Step title="Set HotWax as the second source">
 
-Search for **Run Reconciliation**. Start the run, provide the requested source files or connection-backed records, and wait for generated output.
+Repeat for the second source: **HotWax**, **API**, your HotWax connection, the orders endpoint, and **Order name** as the field that identifies each record.
+
+Both sides now match on the order name, so the same order lines up across the two systems.
 
 </Step>
-<Step title="Review results">
+<Step title="Draw one rule and save the run">
 
-Search by run name or output file name, then open **Open Result: ...**. Review the differences and classify each one as source data, schema selection, rule behavior, or expected business variance.
+The last card, **How should Darpan compare these two systems?**, is the rules board. A rule says which field must agree once two records match.
+
+Drag from **Item quantity** on the Shopify side to **Item quantity** on the HotWax side. In the popover, keep the **Operator** at `=`, give the rule a **Name** such as `Item quantity`, and choose **Save rule**.
+
+Choose **Save run**. More rules can be added later; see [Author reconciliation rules](/guides/author-rules).
+
+{/* SCREENSHOT: Rules board in the create flow with one line from Shopify Item quantity to HotWax Item quantity and the rule popover open. */}
+
+</Step>
+<Step title="Run it on yesterday's orders">
+
+In **Ask Darpan**, search for **Run Reconciliation**. At **Select a Run**, choose the run you saved.
+
+Answer **Which API time period should we use?** with **Previous Day**. One day keeps the first read small enough to check by hand. Choose **Execute**.
+
+Darpan opens the run. **Run steps** shows each stage as it happens: preparing, extracting Shopify, extracting HotWax, comparing, writing results. You can leave and come back from run history.
+
+{/* SCREENSHOT: Run page mid-run, Run steps showing the Shopify extract done and the HotWax extract in progress. */}
+
+</Step>
+<Step title="Review the result">
+
+When the run finishes, its result appears on the same page.
+
+| Bucket | What it holds |
+| --- | --- |
+| **Missing from HotWax** | Shopify orders HotWax does not have. Usually the first one to read. |
+| **Missing from Shopify** | HotWax orders Shopify does not have. |
+| **Rule differences** | Orders in both systems whose item quantities differ. |
+
+Select a bucket to filter the list. Expand a row (**Show evidence**) to see what each system holds for that order. Check the order in Shopify and HotWax, then decide what it is: a real gap to fix, an order still on its way, or a difference you expect.
+
+{/* SCREENSHOT: Result page with the Missing from HotWax, Missing from Shopify and Rule differences buckets and their counts, one row expanded (Show evidence) showing each system's values for that order. */}
 
 </Step>
 </Steps>
 
-Ask Darpan shows **Create Schema**, **Create Reconciliation Flow**, **Create Run**, and **Run Reconciliation** only to roles that can use them. If one is missing, your role in the active tenant does not allow it; see [Auth and access](/reference/auth-and-access#roles).
+## What you have now
 
-Once runs are in place, an audit turns them into a standing check: its checks read those runs on one schedule, and each finding stays **Open** until a later check sees it **Fixed**. See [Audits](/guides/audits).
+A saved run, `Shopify to HotWax orders`, with one rule, and one reviewed result. A zero-count bucket is a result too, but if every bucket is empty and you expected orders, see [Zero or too few matches](/troubleshooting/reconciliation-runs#zero-or-too-few-matches).
 
-## What to read next
+[Review results](/guides/review-results) covers the rest of the result page: the rule selector, record search, downloads and run history.
+
+## Next
 
 <Columns cols={2}>
-  <Card title="Tenant Admin quickstart" icon="user-gear" href="/getting-started/tenant-admin-quickstart">
-    Manage one tenant's settings, setup records, runs, and automation.
+  <Card title="Run it every morning" icon="clock" href="/guides/setup-automation">
+    Schedule the run so yesterday's orders are checked before you start.
   </Card>
-  <Card title="Audits" icon="clipboard-check" href="/guides/audits">
-    Check what must be true on a schedule and track each finding.
+  <Card title="Turn it into an audit" icon="clipboard-check" href="/guides/audits">
+    Write down what must be true, and track each finding until it is fixed.
   </Card>
-  <Card title="Set up automation" icon="clock" href="/guides/setup-automation">
-    Schedule or manually trigger a saved reconciliation run.
+  <Card title="Get an alert" icon="bell" href="/guides/run-completion-alerts">
+    Post the result to Google Chat or Slack when the run finishes.
   </Card>
-  <Card title="Troubleshooting" icon="wrench" href="/troubleshooting/reconciliation-runs">
-    Failed and unexpected run checks.
+  <Card title="Something went wrong" icon="wrench" href="/troubleshooting/overview">
+    Find your symptom and the check that fixes it.
   </Card>
 </Columns>
+
+Managing a whole tenant? The [Tenant Admin quickstart](/getting-started/tenant-admin-quickstart) covers settings, connections, runs, audits and automations together.

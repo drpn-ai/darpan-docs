@@ -5,15 +5,13 @@ description: "Product docs and release notes for Darpan."
 
 Darpan is a reconciliation workspace. It connects source systems, describes source data with schemas, executes reconciliation runs, applies RuleSets, audits what must stay true, and preserves the output needed to explain each difference.
 
-Most of the work in Darpan is front-loaded: connections, schemas, and a saved run are set up once and reused. The docs follow that shape — set up your sources, build a run, then review output and handle the admin around it. If this is your first time, the quickstart walks the full path end to end.
+Most of the work in Darpan is front-loaded: connections, schemas, and a saved run are set up once and reused. The docs follow that shape — set up your sources, build a run, then review output and handle the admin around it. If this is your first time, the quickstart builds one real run end to end.
 
 <Card title="Start with the quickstart" icon="play" href="/quickstart" horizontal>
-  One complete path from environment selection to result review.
+  Build one Shopify to HotWax orders run and review its first result.
 </Card>
 
-<Card title="Tenant Admin quickstart" icon="user-gear" href="/getting-started/tenant-admin-quickstart" horizontal>
-  Manage one tenant's settings, connections, saved runs, audits, automations, and results.
-</Card>
+Running a whole tenant? The [Tenant Admin quickstart](/getting-started/tenant-admin-quickstart) covers its settings, connections, runs, audits and automations.
 
 ## Set up sources
 
@@ -79,8 +77,8 @@ Most of the work in Darpan is front-loaded: connections, schemas, and a saved ru
   <Card title="Run-completion alerts" icon="bell" href="/guides/run-completion-alerts">
     Get a Google Chat or Slack message when a run finishes flagging differences.
   </Card>
-  <Card title="AI features" icon="microchip" href="/guides/configure-ai">
-    Where Darpan's AI features are turned on.
+  <Card title="The audit agent" icon="microchip" href="/guides/audits#the-audit-agent">
+    Ask about an audit's findings in plain words, once a Darpan admin turns it on.
   </Card>
 </Columns>
 
@@ -104,8 +102,8 @@ Most of the work in Darpan is front-loaded: connections, schemas, and a saved ru
   <Card title="Release updates" icon="tag" href="/releases/updates">
     Shipped tags and their major changes.
   </Card>
-  <Card title="Troubleshooting" icon="wrench" href="/troubleshooting/login-and-session">
-    Login, upload, connection, and run failure checks.
+  <Card title="Troubleshooting" icon="wrench" href="/troubleshooting/overview">
+    Find your symptom: sign-in, connections, runs, audits, alerts.
   </Card>
   <Card title="Developers" icon="code" href="https://developers.drpn.ai">
     The GraphQL API, self-hosting, and engineering docs.
