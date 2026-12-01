@@ -22,7 +22,9 @@ Sign in. Darpan opens the home page, **Let's Investigate**.
 
 Open **Ask Darpan** with `Cmd/Ctrl+K` or by clicking Tara, the red panda in the corner. Every step below starts from it: type the destination name, then press Enter.
 
-{/* SCREENSHOT: Home page (Let's Investigate) with Ask Darpan open, showing the Create Run tile and the search box. */}
+<Frame caption="Ask Darpan open over Home, with Run typed in the search box.">
+  <img src="/images/quickstart/ask-darpan-home.png" alt="Ask Darpan search panel open over the Let's Investigate home page, listing Run Reconciliation, Open Runs Settings, Open Automations and Create Run" />
+</Frame>
 
 </Step>
 <Step title="Check both connections">
@@ -38,7 +40,7 @@ A failed check names what to fix before the run will read anything. See [Connect
 </Step>
 <Step title="Start a Sync run">
 
-On Home, choose **Create Run**. Answer **What kind of run?** with **Sync**.
+On Home, choose the **Create Run** tile. Answer **What kind of run?** with **Sync**.
 
 Answer **What should this run be called?** with a name you will recognise in alerts and history, such as `Shopify to HotWax orders`. Add a short description when the next card asks.
 
@@ -52,16 +54,19 @@ Answer each card in turn:
 | **Which system provides the first source?** | Shopify |
 | **How should Shopify provide data?** | **API** |
 | **Which Shopify config should this source use?** | Your Shopify connection |
-| **Which field identifies each record from …?** | **Order name** |
+| **Which Shopify endpoint provides the first source?** | **Shopify orders** |
+| **Which field identifies each record from Orders?** | **Order name** |
 
-If the connection has more than one endpoint turned on, a card asks which one: choose orders. If a card asks **Which options should … use?**, leave the options off for this first run.
+If a card asks **Which options should … use?**, leave the options off for this first run.
 
-{/* SCREENSHOT: Create flow on the primary-ID card for Shopify, with Order name selected. */}
+<Frame caption="The Shopify side's primary-ID card with Order name selected.">
+  <img src="/images/quickstart/create-run-primary-id-order-name.png" alt="Create flow card asking which field identifies each record from Orders, with Order name selected" />
+</Frame>
 
 </Step>
 <Step title="Set HotWax as the second source">
 
-Repeat for the second source: **HotWax**, **API**, your HotWax connection, the orders endpoint, and **Order name** as the field that identifies each record.
+Repeat for the second source: **HotWax**, **API**, your HotWax connection, the **HotWax orders** endpoint, and **Order name** as the field that identifies each record.
 
 Both sides now match on the order name, so the same order lines up across the two systems.
 
@@ -70,11 +75,17 @@ Both sides now match on the order name, so the same order lines up across the tw
 
 The last card, **How should Darpan compare these two systems?**, is the rules board. A rule says which field must agree once two records match.
 
-Drag from **Item quantity** on the Shopify side to **Item quantity** on the HotWax side. In the popover, keep the **Operator** at `=`, give the rule a **Name** such as `Item quantity`, and choose **Save rule**.
+Drag from **Item quantity** on the Shopify side to **Item quantity** on the HotWax side. In the popover, give the rule a **Name** such as `Item quantity`, keep the **Operator** at `=`, leave **Pre actions** and **Sequence** as they are, and choose the save icon (**Save rule**).
 
 Choose **Save run**. More rules can be added later; see [Author reconciliation rules](/guides/author-rules).
 
-{/* SCREENSHOT: Rules board in the create flow with one line from Shopify Item quantity to HotWax Item quantity and the rule popover open. */}
+<Frame caption="The rule popover after drawing Item quantity to Item quantity.">
+  <img src="/images/quickstart/rules-board-item-quantity-popover.png" alt="Rules board with the rule popover open: Name Item quantity, Operator equals, Sequence 1, with save and delete buttons" />
+</Frame>
+
+<Frame caption="The saved rule: one line from Shopify Item quantity to HotWax Item quantity.">
+  <img src="/images/quickstart/rules-board-item-quantity-rule.png" alt="Rules board with Shopify fields on the left, HotWax fields on the right, and rule 1 joining Item quantity on both sides" />
+</Frame>
 
 </Step>
 <Step title="Run it on yesterday's orders">
@@ -83,22 +94,23 @@ In **Ask Darpan**, search for **Run Reconciliation**. At **Select a Run**, choos
 
 Answer **Which API time period should we use?** with **Previous Day**. One day keeps the first read small enough to check by hand. Choose **Execute**.
 
-Darpan opens the run. **Run steps** shows each stage as it happens: preparing, extracting Shopify, extracting HotWax, comparing, writing results. You can leave and come back from run history.
+Darpan opens the run. **Run steps** shows each stage as it happens, from **Preparing run** through reading each system to **Comparing records** and **Writing results**. A run that draws conclusions or posts an alert shows **Drawing conclusions** and **Sending notifications** too. You can leave and come back from run history.
 
 {/* SCREENSHOT: Run page mid-run, Run steps showing the Shopify extract done and the HotWax extract in progress. */}
 
 </Step>
 <Step title="Review the result">
 
-When the run finishes, its result appears on the same page.
+When the run finishes, its result appears on the same page. **Findings** counts everything below.
 
 | Bucket | What it holds |
 | --- | --- |
 | **Missing from HotWax** | Shopify orders HotWax does not have. Usually the first one to read. |
 | **Missing from Shopify** | HotWax orders Shopify does not have. |
-| **Rule differences** | Orders in both systems whose item quantities differ. |
+| **Rule differences** | Orders in both systems whose item quantities differ, one row per rule failed. |
+| **Duplicated** | Orders one side sent more than once under the same order name. The side that repeats it is the one to fix. |
 
-Select a bucket to filter the list. Expand a row (**Show evidence**) to see what each system holds for that order. Check the order in Shopify and HotWax, then decide what it is: a real gap to fix, an order still on its way, or a difference you expect.
+Select a bucket to filter the list. Expand a row to see what each system holds for that order. Check the order in Shopify and HotWax, then decide what it is: a real gap to fix, an order still on its way, or a difference you expect.
 
 {/* SCREENSHOT: Result page with the Missing from HotWax, Missing from Shopify and Rule differences buckets and their counts, one row expanded (Show evidence) showing each system's values for that order. */}
 
