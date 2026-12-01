@@ -54,6 +54,7 @@
             "group": "Audits",
             "pages": [
               "guides/audits",
+              "guides/audit-report",
               "guides/queries"
             ]
           },
