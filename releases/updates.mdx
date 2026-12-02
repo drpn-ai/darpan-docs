@@ -8,20 +8,21 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
-<Update label="v3.6.3" description="December 1, 2026" tags={["Runs", "Audits", "Alerts", "Connections", "Sign-in", "Settings", "CLI"]}>
+<Update label="v3.6.4" description="December 2, 2026" tags={["Runs", "Audits", "Alerts", "Connections", "Sign-in", "Settings", "CLI"]}>
 
 - Every count agrees: run totals add up, repeated keys get their own **Duplicated** group, and a failed, cancelled or empty run says so on every page.
 - A deleted connection waits in a bin, 14 days by default, and **Restore** brings it back with its settings.
-- Each morning's audit reports yesterday, read whole, so the run on the 1st closes the month just ended. An open finding shows **Fixed when**: what closes it.
+- Each morning's audit reports yesterday, read whole, so the run on the 1st closes the month just ended. Nothing is left unchecked: a record a check could not reach makes it **Partial**, and it reads again.
 
-Covers 3.6.0 to 3.6.3. With app `v4.5.5` and CLI `0.7.3`.
+Covers 3.6.0 to 3.6.4. With app `v4.5.5` and CLI `0.7.3`.
 
 ### Run results
 
 - A run side can add up its records under one key, set by the Darpan team (3.6.3): two credit memos for one return compare as one credit against the amount it should be, instead of being left out as a repeated key.
 - When a key repeats on one side, its partner record now shows as its own row, so totals add up. A new **Duplicated** group on the run page lists the repeated keys, and the Rule differences group matches its count. The Missing and Rule difference tiles show the number of rows you get when you click them.
 - A run that failed, was cancelled or found no data says so on every page that shows it: the saved result, run history and the automation dashboard.
-- A run with nothing to compare, or with only value differences or repeated keys, is no longer reported as clean. Records with a blank key, and a side that read nothing, add a warning instead of passing silently.
+- A run with nothing to compare, or with only value differences or repeated keys, is no longer reported as clean. A side that read nothing adds a warning instead of passing silently. A record with a blank key is not one of the run's records: it is left out of the compare and the counts, with no warning (3.6.4).
+- A run fails instead of skipping a rule it cannot run, one with no logic or with text that does not parse, and the error names the rule (3.6.4).
 - Rows hidden by a conclusion come off the difference counts and the notification's mismatch count. A count of 0 shows as 0. From 3.6.2 they come off each rule's line in the run-completed message too, and a rule whose every row is hidden has no line.
 - Keys written as decimals ("7.0"), or ending in a tab or line break, match their plain form. Rows in a result file come in a stable order.
 - A run of uploaded files takes the same steps as a connected run (3.6.1): **Run steps** shows each file staged, then the compare, conclusions and the write. Conclusion rules and hidden findings apply to uploads, CSV files included, so their counts are the counts after hiding. An uploaded file with no records ends the run as **No data**, and a cancel takes effect between steps. Uploaded files are still not checked against a live system.
@@ -37,6 +38,11 @@ Covers 3.6.0 to 3.6.3. With app `v4.5.5` and CLI `0.7.3`.
 
 ### Audits
 
+- A past month's audit page opens on its latest report (3.6.4), so a month played again after it ended opens on that play.
+- **Re-check all findings** reads every open finding, however many there are, and a past month's findings over that month (3.6.4). A re-check right after a play the same day refreshes what the play found.
+- Return and exchange checks look up every order they need, with no cap (3.6.4). A lookup that fails is asked once more; records still not reached make the check **Partial** that morning, so nothing closes on a partial look and the next run checks them again.
+- A HotWax return's finding shows its sales channel, from the order it came from, and its channel (3.6.4).
+- Audit checks that read the same NetSuite query over the same window share one read on every morning, the first of a month included, so a month-close morning finishes sooner (3.6.4).
 - Each morning's run reads whole days, through the end of yesterday, and reports that day (3.6.3). The run on the 1st closes the month just ended, so the month's last day is no longer left unread, and a system read by date is no longer compared with only the first hours of another. The audit page opens on yesterday once the morning's run has run.
 - Older open findings are re-checked in Shopify however many there are (3.6.3): a re-check of more than about 190 orders no longer stops with "Older findings were not re-checked".
 - Checks that read the same NetSuite query share one read only when they read it with the same filters (3.6.3), so a check that looks at part of the query (only closed lines, say) no longer judges lines outside it.
@@ -85,6 +91,7 @@ Covers 3.6.0 to 3.6.3. With app `v4.5.5` and CLI `0.7.3`.
 - Long text settings save correctly. A peak period name can't contain a date. A stored rule with no field path is kept and marked until you give it one.
 - The Requests and Roadmap page and the unused AI provider settings are gone. Creating a user needs an email address.
 - A query schedule owned by a Darpan admin is no longer switched off at its first run (3.6.1).
+- A query that reads audit findings can read each finding's order, SKU, location and backordered items (3.6.4). A query schedule can run after an audit, once each time its run is done, set through the API for now. See [Queries](/reference/queries).
 
 </Update>
 

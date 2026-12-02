@@ -142,7 +142,7 @@ If a source legitimately carries several rows per key, use a [composite matching
 
 ## Blank keys
 
-A record whose key is empty cannot be compared. It is left out of the compare, and the run's processing warning says how many records each side left out, for example "FILE_1 (HotWax) has 2 record(s) with a blank key; they are left out of the compare."
+A record whose key is empty is not one of the run's records. It is left out of the compare and out of the counts, with no warning. A NetSuite wholesale order with no HotWax order id, say, is not an order HotWax should have.
 
 ## Extract files
 

@@ -98,6 +98,8 @@ An exchange made online adds its new line to the original Shopify order, and Sho
 
 Each check records its counts on the run, in a note that starts **Return presence check:**, **Rebuilt return pairing:**, or **Exchange presence check:**. The notes say what each rule removed and how many exchanges were matched, pending, or in transit, so a count that moved between runs can be traced rather than guessed at.
 
+Each check looks up every record it needs, however many. A lookup that fails is asked once more; records it still could not check are named in the run's notes, and an audit check reads **Partial** that morning.
+
 When a record is reported:
 
 - **Missing from HotWax**: the refund, return, or exchange was not imported. Check the HotWax import for that order.

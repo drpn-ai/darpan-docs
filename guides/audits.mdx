@@ -54,7 +54,7 @@ Open a statement and choose **Add check**:
 | **Run** | The run the check reads. **New run** and **New one-system run** open Create Run to build one. |
 | **Name**, **Check ID** | The check's name. The ID follows the name until you edit it. |
 | **Statements** | The statements this check tests and, for each, which of the run's rows break it: **Missing in** *system*, **Field mismatch**, **Finding**, or **Duplicate in** *system* (a one-system run offers **Finding** and **Duplicate in** only). With **Field mismatch**, you can narrow to the run's rules. **Add statement** links one more. |
-| **Expected causes** | The run's causes that are expected. No statement counts a row with an expected cause. Shown when the run has conclusions. |
+| **Expected causes** | The run's causes that are expected. No statement counts a row with an expected cause. Shown when the run has conclusions. An expected cause can name another check that reports its rows (set by the Darpan team); a row that check never reports becomes this check's finding. |
 | *System* **record** | The kind of record on each side, filled from the run. |
 | **Matched by** | How the run pairs records, filled from the run's keys. |
 | **Fix owner**, **Fix where** | Who fixes a finding, and in which system. |

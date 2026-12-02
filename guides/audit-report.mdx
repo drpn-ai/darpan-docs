@@ -16,7 +16,7 @@ Confirm:
 
 ## Read the audit page
 
-Home lists each audit under **Audit**, first. Each morning's run reads whole days and reports the day before it runs: the run on the 15th reports the 14th, and the run on the 1st reports the last day of the month just ended. The page opens on the last day reported: yesterday's once today's run has run, and the day before until then. An audit with **Daily schedule** off opens on today. Beside the audit's name, the circular-arrow icon (**Re-check all findings**) re-checks every open finding of the report's period now; see [Re-check all findings](#re-check-all-findings). Under the audit's name, one line gives the run type, the dates the report covers and read, and today's movement: new, fixed today, and the oldest open finding. On a monthly audit, a period picker beside the name offers the report's month and the two before it.
+Home lists each audit under **Audit**, first. Each morning's run reads whole days and reports the day before it runs: the run on the 15th reports the 14th, and the run on the 1st reports the last day of the month just ended. The page opens on the last day reported: yesterday's once today's run has run, and the day before until then. An audit with **Daily schedule** off opens on today. A past month opens on its latest report, so a month played again after it ended opens on that play. Beside the audit's name, the circular-arrow icon (**Re-check all findings**) re-checks every open finding of the report's period now; see [Re-check all findings](#re-check-all-findings). Under the audit's name, one line gives the run type, the dates the report covers and read, and today's movement: new, fixed today, and the oldest open finding. On a monthly audit, a period picker beside the name offers the report's month and the two before it.
 
 | Toolbar | Does |
 | --- | --- |
@@ -53,7 +53,7 @@ A finding opens on its basics, then reads verdict first.
 **Rows.** Every finding of a kind lists the same rows, with a dash where that morning's reads gave none, then any deposits:
 
 - An order: **Customer**, **Sales channel** and **Ship method**.
-- A return: **Customer**, **Sales channel** and **Channel**.
+- A return: **Customer**, **Sales channel** and **Channel**. A HotWax return takes its sales channel from the order it came from.
 - An exchange: **Customer**, **Sales channel** and **Warranty ID**.
 
 An order lists its **Lines**. The order name and its HotWax order id name the order; a line is named by its SKU or its HotWax item. An order opens on the line that holds it up, or else on its first open line, so an order listed as **Open** opens as **Open** even when another of its lines was fixed that day.
@@ -86,7 +86,7 @@ Choose the circular-arrow icon (**Re-check all findings**):
 - **Beside the audit's name**, it re-checks every open finding of the report's period.
 - **At the head of the Findings column**, it re-checks the open findings of the statement you have open.
 
-Darpan reads each check's open findings again by key, once per check, from each system. Every finding fixed since the morning check closes, and the rest stay open with today's cause. The page waits for the result, up to 5 minutes, then says what happened and reloads:
+Darpan reads each check's open findings again by key, once per check, from each system, however many there are. A past month's findings are read over that month. Every finding fixed since the morning check closes, and the rest stay open with today's cause. The page waits for the result, up to 5 minutes, then says what happened and reloads:
 
 | Darpan says | Meaning |
 | --- | --- |
