@@ -11,7 +11,7 @@ A query is a read over what a tenant's audits keep, plus a JEXL script that turn
 | --- | --- | --- |
 | `dataset` | `datasetId` | A tenant's kept copy of a source read, from its current version. Only the fields audits keep; a dataset that keeps whole records allows any field. |
 | `runResult` | `savedRunId` | The differences of a saved run's newest finished result. Each row is the difference's own values (`bucket`, `key`, ...) and its record's data fields, flat. |
-| `auditFindings` | `auditId` | One row per finding of an audit, open ones unless the input sets `includeClosed`. Fields: `statement`, `check`, `recordKey`, `period`, `state`, `headline`, `firstFoundDate`, `lastSeenDate`, `timesSeen`, `expectedAmount`, `actualAmount`, `differenceAmount`, `currencyUomId`, `conclusion`, `closedStamp`. |
+| `auditFindings` | `auditId` | One row per finding of an audit, open ones unless the input sets `includeClosed`. Fields: `statement`, `check`, `recordKey`, `period`, `state`, `headline`, `firstFoundDate`, `lastSeenDate`, `timesSeen`, `expectedAmount`, `actualAmount`, `differenceAmount`, `currencyUomId`, `conclusion`, `closedStamp`, and from the finding's records (the first that has each, as the finding page shows them): `orderName`, `sku`, `location`, `locationName`, and `backorderedItems` (the NetSuite order's backordered lines, a list of `{sku, quantity}`). |
 
 A query never reads a system live, never widens what a dataset keeps, and never reads another tenant's dataset, run or audit. Dates reach the script as ISO-8601 text.
 
@@ -51,7 +51,7 @@ A bare text or number is a summary. Files are sent as CSV. The script language a
 
 | Part | Behaviour |
 | --- | --- |
-| When | **Daily at** a time, on the tenant's clock. A schedule saved with a cron outside the app reads as **Cron** *expression*. |
+| When | **Daily at** a time, on the tenant's clock. A schedule saved with a cron outside the app reads as **Cron** *expression*. **After an audit** (`afterAuditId`, from the API or CLI): once each time that audit's run is done, after its last check finishes, the moment its run update would go out; a later play of the audit runs it again. |
 | Owner | Whoever saved it, or last saved its query. It reads and sends as them. Only the owner can **Send now**. |
 | Owner check | At every run the owner must be a current member and a Tenant admin of the tenant (or a Darpan admin). Otherwise the run is **Owner can no longer send it** and the schedule switches off. |
 | Who may schedule | A Tenant admin. Writing, running and saving a query needs Tenant admin or Company editor; once it has a schedule, changing or deleting it needs a Tenant admin. |
