@@ -19,10 +19,12 @@ Darpan seeds six permission groups. Two are Darpan-wide; the four tenant roles a
 | --- | --- |
 | Super admin | Everything a Darpan admin has, and the admin app, where tenants, users, memberships, and CLI and AI access are managed. Receives the audit run emails. |
 | Darpan admin | Works in every tenant as a tenant admin without a membership: sees and edits each tenant's data, uses the CLI without a grant, and has AI access where the agent is on. Edits settings shared by every tenant on the instance, such as AI configuration. Does not use the admin app. |
-| Tenant admin | Views, runs, creates, updates, and deletes the tenant's data, and talks to the audit agent. Only a tenant admin shares a configuration with another tenant, changes who gets an audit's run email, schedules a query, and creates GraphQL agent keys for the tenant. |
+| Tenant admin | Views, runs, creates, updates, and deletes the tenant's data, and talks to the audit agent. Only a tenant admin shares a configuration with another tenant, changes who gets an audit's or an automation's run email, schedules a query, and creates GraphQL agent keys for the tenant. |
 | Company editor | Views, runs, creates, updates, and deletes the tenant's data, and talks to the audit agent, without the tenant-admin-only actions above. |
 | Tenant user | Views tenant pages, uploads files, and runs: plays an audit, resolves a finding or re-checks all of them, starts a saved run, a one-off comparison or a reconciliation. Saves and deletes connections (NetSuite, Shopify, HotWax, SFTP and database). Cannot change other setup or talk to the audit agent. |
-| Company view only | Views tenant data. Cannot run or change anything, except to acknowledge an audit finding and send Darpan feedback on one, which every role can do. |
+| Company view only | Views tenant data. Cannot run or change anything, except to acknowledge an audit finding or a run's record and send Darpan feedback on a finding, which every role can do. |
+
+An action your role cannot take is shown disabled, never hidden. Rest on it, and the mascot names the access it needs: **Needs run access**, **Needs edit access** or **Tenant admins only**. The server checks the same line.
 
 **Darpan admins** are users with either Darpan-wide role. A Darpan admin reaches every tenant as a tenant admin, with no membership to add. The admin app needs Super admin. A super admin adds or removes the Darpan admin and Super admin roles on a user's page in the admin app; their own Super admin role cannot be removed there.
 

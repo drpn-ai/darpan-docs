@@ -41,7 +41,7 @@ If the run setup does not exist yet, start with [Set up a reconciliation run](/g
 
 Starting a run takes you straight to it, so a long extract is something you can watch rather than guess at. The run shows its current stage, the files it has pulled so far, and results as they land.
 
-A run moves through a fixed sequence of stages, and the stage it is on tells you where the time is going. The run page lists them under **Run steps**:
+A run moves through a fixed sequence of stages, and the stage it is on tells you where the time is going. On the run page, **Run health** names the stage it is on; choose it to list the stages as **Steps**:
 
 | Stage | What is happening |
 | --- | --- |
@@ -59,13 +59,13 @@ A run moves through a fixed sequence of stages, and the stage it is on tells you
 
 Stages that do not apply are skipped: a file upload has no extract stage, a run that checks one system has no second extract, **Re-checking older findings** runs only on an audit window that has older open findings, each verification pass runs only for sources that support it, and **Drawing conclusions** runs only when the run has conclusion rules. The stage codes behind these labels are listed in [Reconciliation runs](/reference/reconciliation-runs#stage-sequence).
 
-To be told when it finishes instead of watching, choose **Notify me** — see [Run-completion alerts](/guides/run-completion-alerts).
+To be told when it finishes instead of watching, choose the bell (**Notify me**) beside the run's name — see [Run-completion alerts](/guides/run-completion-alerts).
 
 ## Stopping a run
 
-A run started against the wrong date window does not have to finish. On a running run, choose **Cancel run**, then confirm with **Stop run**.
+A run started against the wrong date window does not have to finish. On a running run, choose the cross (**Cancel run**) beside the run's name, then confirm with **Stop run**.
 
-Stopping is cooperative rather than instant. Darpan records the request and the run ends itself at its next checkpoint — a stage boundary, or a progress tick during a long paged extract — so it may keep reporting as running for a few seconds. The button reads **Stopping run…** in the meantime.
+Stopping is cooperative rather than instant. Darpan records the request and the run ends itself at its next checkpoint — a stage boundary, or a progress tick during a long paged extract — so it may keep reporting as running for a few seconds. The icon reads **Stopping run…** in the meantime.
 
 <Warning>
 Any work completed so far is discarded. A stopped run finishes as cancelled and produces no reviewable output — it is not a pause, and it cannot be resumed.

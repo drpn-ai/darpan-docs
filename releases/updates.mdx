@@ -8,16 +8,18 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
-<Update label="v3.6.4" description="December 2, 2026" tags={["Runs", "Audits", "Alerts", "Connections", "Sign-in", "Settings", "CLI"]}>
+<Update label="v3.6.5" description="December 3, 2026" tags={["Runs", "Audits", "Alerts", "Connections", "Sign-in", "Settings", "CLI"]}>
 
 - Every count agrees: run totals add up, repeated keys get their own **Duplicated** group, and a failed, cancelled or empty run says so on every page.
-- A deleted connection waits in a bin, 14 days by default, and **Restore** brings it back with its settings.
+- The run page reads like one check of an audit. Acknowledge a record you already know about, and it stays off **open** on the saved run's later runs. An automation can email each run to the people a Tenant admin picks.
 - Each morning's audit reports yesterday, read whole, so the run on the 1st closes the month just ended. Nothing is left unchecked: a record a check could not reach makes it **Partial**, and it reads again.
 
-Covers 3.6.0 to 3.6.4. With app `v4.5.5` and CLI `0.7.3`.
+Covers 3.6.0 to 3.6.5. With app `v4.5.6` and CLI `0.7.3`.
 
 ### Run results
 
+- The run page reads as one check of an audit (3.6.5): **Run health** with the run's steps, then its conclusions or difference groups, the records of the one you pick, and the record drawn as an audit finding, with its **Evidence** and raw record. **open**, **acknowledged** and **all** filter the records. See [Review results](/guides/review-results).
+- Acknowledge a run's record with a note and a remind day (3.6.5). It stays acknowledged on every later run of the saved run until its remind day, then is back on **open**. Anyone who can see the run can acknowledge. See [Acknowledge a record](/guides/review-results#acknowledge-a-record).
 - A run side can add up its records under one key, set by the Darpan team (3.6.3): two credit memos for one return compare as one credit against the amount it should be, instead of being left out as a repeated key.
 - When a key repeats on one side, its partner record now shows as its own row, so totals add up. A new **Duplicated** group on the run page lists the repeated keys, and the Rule differences group matches its count. The Missing and Rule difference tiles show the number of rows you get when you click them.
 - A run that failed, was cancelled or found no data says so on every page that shows it: the saved result, run history and the automation dashboard.
@@ -25,7 +27,7 @@ Covers 3.6.0 to 3.6.4. With app `v4.5.5` and CLI `0.7.3`.
 - A run fails instead of skipping a rule it cannot run, one with no logic or with text that does not parse, and the error names the rule (3.6.4).
 - Rows hidden by a conclusion come off the difference counts and the notification's mismatch count. A count of 0 shows as 0. From 3.6.2 they come off each rule's line in the run-completed message too, and a rule whose every row is hidden has no line.
 - Keys written as decimals ("7.0"), or ending in a tab or line break, match their plain form. Rows in a result file come in a stable order.
-- A run of uploaded files takes the same steps as a connected run (3.6.1): **Run steps** shows each file staged, then the compare, conclusions and the write. Conclusion rules and hidden findings apply to uploads, CSV files included, so their counts are the counts after hiding. An uploaded file with no records ends the run as **No data**, and a cancel takes effect between steps. Uploaded files are still not checked against a live system.
+- A run of uploaded files takes the same steps as a connected run (3.6.1): its steps show each file staged, then the compare, conclusions and the write. Conclusion rules and hidden findings apply to uploads, CSV files included, so their counts are the counts after hiding. An uploaded file with no records ends the run as **No data**, and a cancel takes effect between steps. Uploaded files are still not checked against a live system.
 - Each run stores its counts once, and the result tiles, run history, the diff page, search and the run-completed message all show those stored counts, so they agree (3.6.1). A single-system run's message calls its findings value differences, not repeated keys. Older results change only where their stored counts disagreed.
 - Run history opened from a link names its run, not its id (app 4.5.5). **Create Run** in Ask Darpan offers Sync, Lifecycle or Audit, like the tile on Home.
 - A scheduled run's result is named after its saved run (3.6.1): Ask Darpan lists it as **Open Result:** *run name* and finds it by that name. Results from before keep their file name.
@@ -38,6 +40,7 @@ Covers 3.6.0 to 3.6.4. With app `v4.5.5` and CLI `0.7.3`.
 
 ### Audits
 
+- On an earlier morning's report, the audit page's finding groups count that morning's findings, so they add up to the counts above them (app 4.5.6).
 - A past month's audit page opens on its latest report (3.6.4), so a month played again after it ended opens on that play.
 - **Re-check all findings** reads every open finding, however many there are, and a past month's findings over that month (3.6.4). A re-check right after a play the same day refreshes what the play found.
 - Return and exchange checks look up every order they need, with no cap (3.6.4). A lookup that fails is asked once more; records still not reached make the check **Partial** that morning, so nothing closes on a partial look and the next run checks them again.
@@ -60,6 +63,7 @@ Covers 3.6.0 to 3.6.4. With app `v4.5.5` and CLI `0.7.3`.
 
 ### Notifications
 
+- An automation can email each finished run to the people a Tenant admin picks under **Run email** on its dashboard (3.6.5), in the words of its chat card. A quiet day sends its one line. A run that did not run, or a saved run started by hand, sends none, and a disabled account is never mailed. An automation behind an audit's checks shows **Set by audit** *name*: its audit sends one email per audit run. See [Email each run](/guides/setup-automation#email-each-run).
 - A run that is stopped before it finishes posts a neutral line and its run page says why. Raw error text never reaches your chat rooms.
 - A sync pulse whose upstream data can't be read no longer says it caught up. A new sync pair starts with the pulse off; peak periods still turn it on.
 - While a sync pair is already late, a pulse that finds more orders past the allowance names them (3.6.2), oldest first and at most five: "HotWax → NetSuite orders: 2 more past the 6h allowance: #955458, #955460 (7 in all)".
@@ -68,6 +72,7 @@ Covers 3.6.0 to 3.6.4. With app `v4.5.5` and CLI `0.7.3`.
 
 ### Sign-in and access
 
+- An action your role can't take is shown disabled instead of disappearing (app 4.5.6). Rest on it and the mascot names the access it needs.
 - Changing or resetting your password, or **Sign out everywhere**, ends every session, including other tabs, CLI keys and pending CLI sign-ins. A temporary lockout no longer signs you out; your password can't be changed until it ends.
 - Passkey sign-in without a username works with passkeys stored on your device. A person required to use two-factor loses web access at the required date until they add one.
 - View-only members can't cancel runs, run database queries or read live NetSuite fields. Chat webhook links and NetSuite header values are shown only to people who may edit them. A User who may save a connection may also test it.
@@ -91,7 +96,9 @@ Covers 3.6.0 to 3.6.4. With app `v4.5.5` and CLI `0.7.3`.
 - Long text settings save correctly. A peak period name can't contain a date. A stored rule with no field path is kept and marked until you give it one.
 - The Requests and Roadmap page and the unused AI provider settings are gone. Creating a user needs an email address.
 - A query schedule owned by a Darpan admin is no longer switched off at its first run (3.6.1).
-- A query that reads audit findings can read each finding's order, SKU, location and backordered items (3.6.4). A query schedule can run after an audit, once each time its run is done, set through the API for now. See [Queries](/reference/queries).
+- A query that reads audit findings can read each finding's order, SKU, location and backordered items (3.6.4). A query schedule can run after an audit, once each time its run is done (3.6.4).
+- A query's schedule runs **Daily at** a time, **After an audit** or **After a run automation**, chosen on the query's page (3.6.5). After an automation, it runs once each time that automation's run ends complete, a run with no data included. Saving a schedule without changing when it runs keeps its audit or automation. See [Queries](/guides/queries#schedule-it).
+- **Preview send** shows each file's name, row count, header and first 5 rows (app 4.5.6), so the columns can be checked before **Send now**.
 - **Run** on a saved query, and running a query from the CLI, answer again instead of stopping with an error (3.6.4).
 
 </Update>

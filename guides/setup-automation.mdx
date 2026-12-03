@@ -115,11 +115,39 @@ An [audit](/guides/audits) runs each check through an automation, and that autom
 
 Such an automation is never scheduled, paused, or resumed on its own. Its **Active**/**Inactive** toggle is disabled, and saving a schedule change is refused with a message that names the audit; change the schedule in the audit's settings instead. **Run automation now** still works.
 
+Its **Run email** shows **Set by audit** *name* too. The audit sends one email per audit run, to the people its settings name under **After each run**, never one per check. See [Audit settings](/guides/audits#audit-settings).
+
+## Email each run
+
+A chat card reaches whoever is watching the room. Some people would rather have each run in their inbox. An automation's **Run email** sends every finished run to the people a Tenant admin picks.
+
+<Steps>
+<Step title="Open the run email">
+
+On the automation's dashboard, choose the **Run email** fact. It shows the first address, with **+** *N* **more** when there are others, or **Off** when nobody gets it.
+
+</Step>
+<Step title="Pick who gets each run">
+
+Darpan asks **Who gets each run?** Under **Send to**, type an address and press Enter, once for each person. Any address works, inside or outside your company. Choose **Save**. To stop the email, remove every address and save.
+
+</Step>
+</Steps>
+
+Each email carries the words of the run's chat card: the verdict, the **Details** counts and the run's link. See [What the alert says](/guides/run-completion-alerts#what-the-alert-says). The email goes out whether or not the automation posts to a chat space.
+
+- A quiet day sends its one line, as chat does.
+- A run that did not run sends no email. Its error goes to the Darpan team.
+- A saved run you start by hand, outside an automation, emails nobody.
+- An address whose Darpan account is disabled is never mailed.
+
+Only a Tenant admin changes who gets the run email. Anyone else sees the **Run email** fact disabled.
+
 ## Watch a run, or stop it
 
 An automation's run opens on its result page while it is still going. Each stage appears as it starts, and a stage that is reading a source shows how many records it has read so far, so a long read shows its progress rather than looking stuck.
 
-**Cancel run** stops it. Confirm, and the button reads **Stopping run…** until the run reaches its next checkpoint, which can be in the middle of a read. The run ends cancelled, not failed.
+The cross beside the run's name, **Cancel run**, stops it. Confirm, and it reads **Stopping run…** until the run reaches its next checkpoint, which can be in the middle of a read. The run ends cancelled, not failed.
 
 ## Delete an automation
 
@@ -152,6 +180,7 @@ Sync when the drift report names a field you care about. Ignore it when it names
 - If **Sync** is refused, the automation's saved run no longer exists. Recreate the automation against a current run.
 - If a schedule fires at an unexpected hour, or reconciles the wrong day, check the **Timezone** shown on the automation's schedule. It is the zone the automation was saved with, which may no longer match the tenant's. Correct it in the edit form. See [Timezone](#timezone).
 - If an automation's **Active**/**Inactive** toggle is disabled, or a schedule change is refused because it runs an audit's checks, change the schedule in that audit's settings. See [Automations behind an audit](#automations-behind-an-audit).
+- If the **Run email** fact is disabled, you are not a Tenant admin in the active tenant. If it shows **Set by audit** *name*, its audit sends the email; see [Automations behind an audit](#automations-behind-an-audit). For a run email that did not arrive, see [Run email never arrived](/troubleshooting/automations-and-alerts#run-email-never-arrived).
 - If saving or syncing is refused with a view-access message, your active tenant grants you view access only; automation changes need write access.
 - If no SFTP source appears, create or reactivate the required SFTP server from **Open SFTP Servers**.
 - If no API source appears, confirm the relevant system setup from [Set up Shopify](/guides/setup-shopify) or [Set up HotWax](/guides/setup-hotwax).

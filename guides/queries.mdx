@@ -72,13 +72,15 @@ Choose **Schedule** or **Sends to** on the fact strip. Answer **Set up the sched
 
 | Field | What it does |
 | --- | --- |
-| **Daily at** | The time it runs every day, on the tenant's clock (the zone is named beside it). |
+| **When** | **Daily at** a time, on the tenant's clock (the zone is named beside it); **After an audit**, then the **Audit**; or **After a run automation**, then the **Automation**. An automation that runs an audit's checks is not offered: pick its audit instead. |
 | **Email to** | Any addresses, inside or outside your company, separated by commas. Each gets the summary and the files as CSV. Up to 50 addresses with **Cc**. |
 | **Cc** | Addresses copied on the email. |
 | **Chat space** | A switched-on chat space that gets the summary and which files go by email, never the files. **No chat** sends none. |
 | **On schedule** | Whether it runs by itself. |
 
 A schedule must send somewhere: an email address or a chat space. Choose **Save**.
+
+A schedule after an audit runs once each time the audit's run is done. A schedule after a run automation runs once each time that automation's run ends complete, a run that found no data included; a run that failed or was cancelled does not start it. The **Schedule** fact then reads **After** *name*.
 
 </Step>
 <Step title="Save the query">
@@ -88,7 +90,7 @@ The popup and the **On schedule** switch beside the title change only this page.
 </Step>
 <Step title="Preview what it would send">
 
-Choose **Preview send** (the eye icon in **Result**). It runs the saved query now and says what it would send and where, without sending. Any Tenant admin can preview. Only the schedule's owner sees **Send now**, which sends it once and records the run.
+Choose **Preview send** (the eye icon in **Result**). It runs the saved query now and says what it would send and where, without sending. Each file shows its name and row count, its header and its first 5 rows, then **…** *N* **more rows**, so you can check the columns before anything goes out. Any Tenant admin can preview. Only the schedule's owner sees **Send now**, which sends it once and records the run.
 
 </Step>
 </Steps>
@@ -113,7 +115,7 @@ Choose the trash icon beside **Save query**. The popup asks **Delete** *name*?; 
 
 ## Expected result
 
-Your questions are on the **Queries** page, the ones you use most pinned at the top. A scheduled one shows **Daily at** its time and where it sends, and its email arrives with the summary and its files.
+Your questions are on the **Queries** page, the ones you use most pinned at the top. A scheduled one shows when it runs, **Daily at** its time or **After** its audit or automation, and where it sends, and its email arrives with the summary and its files.
 
 ## Next step
 

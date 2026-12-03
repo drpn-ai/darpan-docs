@@ -198,6 +198,10 @@ Run alerts are not the only thing that posts to a chat space. A space can also r
 - A query's summary, when its schedule posts to it. See [Queries](/guides/queries#schedule-it).
 - Tenant-wide streak messages, when the **Streaks** row on the Notifications page points to it. A streak one automation earns posts to that automation's own space.
 
+## Email a run
+
+An automation can also email each finished run, beside its chat card. A Tenant admin picks the addresses on the automation's dashboard under **Run email**; see [Email each run](/guides/setup-automation#email-each-run). The email carries the card's words and the run's link, and a quiet day sends its one line. A run that did not run is never emailed, and an address whose Darpan account is disabled is never mailed. An automation behind an audit's checks is emailed by its audit, once per audit run.
+
 ## Expected result
 
 Every finished run reports to its automation's space, and to the space of anyone who asked to be notified. The message opens with what happened rather than a wall of counts, and a failure surfaces in chat with a one-click path to the result in the right tenant.

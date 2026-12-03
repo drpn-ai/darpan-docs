@@ -97,6 +97,20 @@ To add, rename, or deactivate a chat space, go to [Run-completion alerts](/guide
 
 Choosing your own default space in **User Settings** and using **Notify me** on a run are personal preferences and need no tenant write access.
 
+## Run email never arrived
+
+An automation's **Run email** sends each finished run to the addresses a Tenant admin picked. See [Email each run](/guides/setup-automation#email-each-run).
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| No email after a run | The run did not run. A run that fails is never emailed; its error goes to the Darpan team. | Open the run from the automation to read its error. |
+| No email after a run you started by hand | A saved run started outside an automation emails nobody. | Use **Run automation now** on the automation, or wait for its schedule. |
+| One person never gets it | Their Darpan account is disabled, so Darpan leaves the address out at every send. | Ask a Darpan admin to enable the account, or use another address. |
+| The **Run email** fact is disabled | Only a Tenant admin changes who gets the run email. | Ask a Tenant admin. |
+| Saving answers "*automation* runs audit *audit*'s checks, so the audit sends its run email: set who gets it in the audit's settings." | The automation runs an audit's checks. Its audit sends one email per audit run, never one per check. | Set the recipients under **After each run** in the audit's settings. See [Audit settings](/guides/audits#audit-settings). |
+| Saving answers "Only a tenant admin can change who gets *automation*'s run email." | You are not a Tenant admin in the active tenant. | Ask a Tenant admin. |
+| The popup says "*address* is not an email address." or saving answers "Not an email address: *address*." | A recipient is not `name@domain.tld`. Nothing is saved. | Correct the address and save again. |
+
 ## Automation no longer matches its saved run
 
 An automation is a snapshot of a saved run taken when the automation was created, not a live pointer at it. Editing the run afterwards leaves the automation as it was.

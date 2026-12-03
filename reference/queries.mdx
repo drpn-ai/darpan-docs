@@ -51,14 +51,14 @@ A bare text or number is a summary. Files are sent as CSV. The script language a
 
 | Part | Behaviour |
 | --- | --- |
-| When | **Daily at** a time, on the tenant's clock. A schedule saved with a cron outside the app reads as **Cron** *expression*. **After an audit** (`afterAuditId`, from the API or CLI): once each time that audit's run is done, after its last check finishes, the moment its run update would go out; a later play of the audit runs it again. |
+| When | One of three. **Daily at** a time, on the tenant's clock; a schedule saved with a cron outside the app reads as **Cron** *expression*. **After an audit** (`afterAuditId`): once each time that audit's run is done, after its last check finishes, the moment its run update would go out; a later play of the audit runs it again. **After a run automation** (`afterAutomationId`): once each time that automation's run ends complete, every window done or with no data; a failed or cancelled run does not start it, and an automation behind an audit's checks is reached through its audit instead. A save that leaves when it runs unchanged keeps it. |
 | Owner | Whoever saved it, or last saved its query. It reads and sends as them. Only the owner can **Send now**. |
 | Owner check | At every run the owner must be a current member and a Tenant admin of the tenant (or a Darpan admin). Otherwise the run is **Owner can no longer send it** and the schedule switches off. |
 | Who may schedule | A Tenant admin. Writing, running and saving a query needs Tenant admin or Company editor; once it has a schedule, changing or deleting it needs a Tenant admin. |
 | One at a time | A tenant's queries run one after another. Queries wait while reconciliation runs are queued or at their cap, while the server is busy, and on an instance whose scheduled jobs are switched off. |
 | Recipients | Up to 50 email addresses (**Email to** and **Cc** together). A chat space must be the tenant's and switched on. |
 | Restore and import | A config restore or import that creates or changes a query switches its schedules off. |
-| **Preview send** | Runs the saved query now, as you, and says what it would send and where. Nothing is sent or recorded. Any Tenant admin can preview. |
+| **Preview send** | Runs the saved query now, as you, and says what it would send and where: the summary, then each file's name, row count, header and first 5 rows. Nothing is sent or recorded. Any Tenant admin can preview. |
 
 ## Deliveries
 

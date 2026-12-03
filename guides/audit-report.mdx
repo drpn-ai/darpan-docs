@@ -36,6 +36,8 @@ The first column's head switches the board between **Record type** and **Priorit
 | **Findings** | The statement's findings, each with its state and age, grouped under their cause. A cause's heading folds its group. An order sits under the cause holding it up, with its other causes named beneath it. An acknowledged finding reads **Acknowledged**, with who acknowledged it, when, and the first line of the note. |
 | Detail | The open finding. With none open, the statement: each check's status (**Ran**, **Partial**, **Not run**), how many records each system read, **Matched by**, and **Read**, then its counts. |
 
+The board follows the report's date. On an earlier morning, the finding groups and their counts are that morning's, so they add up to the counts above them.
+
 **Run health** says how many checks ran, which statements are **Not covered** by any check, and what each system read. On today's report, a check that did not run offers **Retry from last read**: it runs again from what that morning already read, and no system is read again. **Retry** *N* **not run** retries them all.
 
 An order with findings under several statements counts once, under its earliest statement. Its later findings are listed with it under **Also on this order**, each named by its item, and the statement's counts say how many sit **under an earlier step**.

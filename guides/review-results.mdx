@@ -9,35 +9,67 @@ The results page is where a reconciliation earns its keep. It shows which record
 
 1. From **Ask Darpan**, search by run name or output file name.
 2. Open **Open Result: ...**.
-3. Confirm the run's source files and **Run steps**.
-4. Review the difference buckets and their counts.
-5. Open the differences, or download the saved result.
-6. Classify each difference as source data, schema, mapping, rule behavior, or expected variance.
+3. Check **Run health**: how the run ended, and its steps.
+4. Read the result: the run's conclusions, or its difference groups, with their counts.
+5. Pick a group to list its records, and open a record to read it.
+6. Classify each record as source data, schema, mapping, rule behavior, or expected variance. Acknowledge the ones you already know about.
 
 ## Reading the result page
 
+The run page reads like one check of an audit: the run's result on the left, the records of what you pick in the middle, and the record itself on the right.
+
 | Part | What it shows |
 | --- | --- |
-| Source files | The files each side read, with a download for each while it is kept. Extracts read from a source system are deleted 7 days after the run. |
-| **Run steps** | The stages the run went through and how each ended. Collapse it once you have read it. |
-| Difference buckets | **Missing from** *system* for each side, **Duplicated** when a key repeats, and **Rule differences** when any rule failed. **Rule differences** counts only matched pairs that failed a rule; records under a repeated key are counted under **Duplicated**. A run that checks one system shows a single **Findings** bucket. Select a bucket to filter the list to it. The tiles show the counts the run stored, so they match run history and the run's notification. |
-| Conclusion tiles | Shown in place of the difference buckets when the run's scope has conclusion rules. See [Conclusions](#conclusions). |
-| Rule selector | The panel at the side lists **All** plus each rule, by its name, with its count. Pick a rule to see only the pairs that failed it; the buckets give way to one **Total results** count. |
-| **Record search** | Type a record ID to find it in the differences. |
-| Download | **Download saved result** saves the full result file. |
-| **Notify me** | Sends a message to your chat space when this run finishes. See [Run-completion alerts](/guides/run-completion-alerts). |
+| Title | The run's name, with its actions beside it as icons: **Notify me** (the bell; see [Run-completion alerts](/guides/run-completion-alerts)), **Cancel run** while it runs, **Open run**, **Download saved result**, **View previous runs** and **Run settings**. |
+| Facts | **Ran**: when the run ran. **Read**: the dates or files it read. Then how many records each system read. |
+| **open**, **acknowledged**, **all** | Counts that filter the records. **open** lists the records no one has acknowledged on this saved run, **acknowledged** only those someone has, and **all** both. The page opens on **open**. See [Acknowledge a record](#acknowledge-a-record). |
+| **Order or record id** | Searches the records. |
+| **Result** | **Run health** first. Then the run's conclusions when its scope has conclusion rules (see [Conclusions](#conclusions)), else its difference groups: **Missing from** *system* for each side, **Rule differences** when any rule failed, and **Duplicated** when a key repeats. A run that checks one system shows a single **Findings** group. **Rule differences** counts only matched pairs that failed a rule; records under a repeated key count under **Duplicated**. The counts are the ones the run stored, so they match run history and the run's notification. |
+| **Rule** | At the head of **Result**, when the run has rules. It lists the run by its rules instead: **All**, then each rule by its name with its count. Pick a rule to list only the pairs that failed it. |
+| **Records** | The records of the group you picked. An acknowledged record shows who acknowledged it, the day, and the first line of the note. |
+| Record | The record you opened, drawn as an audit draws a finding: its state, what it is and its headline, each system's status, its details, **Evidence** (the tests its conclusion ran on it, passed out of total, open when one failed) and the **Raw record**. |
 
-The footer links to **Open run**, **View previous runs**, and **Run settings**.
+While a record is open, **Result** folds to a narrow rail so the record has room. The page opens on **Run health** when a run ended short of a clean finish (cancelled, no data or skipped), else on **Unexplained** when the run has conclusions, else on the first group with records.
+
+### Run health
+
+**Run health** says how the run ended, how many steps it took and how long, for example "done · 8 steps · 1m 16s", or the step a failed run stopped at. Choose it to list the run's **Steps**, then pick a step to see its status, how long it **Took**, the **Records** it handled, its full error, and the file its read wrote, with a download while the file is kept. Extracts read from a source system are deleted 7 days after the run. A failed run offers **Retry from** *step* on the step it stopped at; see [Retrying a failed run](/guides/run-reconciliation#retrying-a-failed-run).
+
+## Acknowledge a record
+
+Some records you already know about: a return waiting on a refund, an order the warehouse is chasing. Acknowledging a record takes it off the run's **open** list, with a note that says why if you write one, so the next person does not chase it again. It changes what the page lists, not the run's counts or its notifications.
+
+<Steps>
+<Step title="Open the record">
+
+On the run page, open a record that is **Open**.
+
+</Step>
+<Step title="Acknowledge it">
+
+Choose the eye icon (**Acknowledge**) in the record's head. Type why it is known if you like, up to 4,000 characters; a note is optional. **Remind me in 5 days if still open** is on by default; turn it off to keep the record acknowledged until someone reopens it. Choose **Acknowledge**.
+
+</Step>
+</Steps>
+
+The record now reads **Acknowledged** and moves from **open** to **acknowledged**. Its head shows who acknowledged it, the day, and the remind day after **until**, with the note under it.
+
+| To | Do this |
+| --- | --- |
+| Change the note or the reminder | Choose the pencil (**Edit acknowledgement**), change them, and choose **Save**. |
+| Put the record back on **open** | Choose **Reopen**. |
+
+An acknowledgement belongs to the saved run, not to one result. The record stays acknowledged on every later run of the saved run that reports it, until its remind day; then it is back on **open**. Acknowledge it again to start a fresh reminder. Anyone who can see the run can acknowledge a record. An audit's findings are acknowledged on the audit page instead; see [Acknowledge a finding](/guides/audit-report#acknowledge-a-finding).
 
 ## Conclusions
 
 When a run's scope has conclusion rules, the result names what each finding most likely means instead of leaving the raw difference to be worked out.
 
-- The page summarises by conclusion: one tile per conclusion with its count. **Unexplained** is always shown, always last, and lists the findings no rule could name.
-- The **Conclusion** column names each finding. Expand a row to see each system's state, **How Darpan concluded** (the fields the deciding rule tested), and the **Raw record**. A HotWax order or return, or a Shopify return, that was found shows its status and its ids, such as the order name or the return's order.
-- Where a conclusion needs a decision, **Stop flagging in rules board ›** opens the rules board with a filter pre-filled. **Keep flagging** leaves the rules as they are.
+- **Result** lists one row per conclusion, with its count. **Unexplained** is always shown, always last, and lists the findings no rule could name.
+- A record's label names its conclusion. Each system's state comes from the conclusion that judged it, and **Evidence** lists the fields the deciding rule tested. A HotWax order or return, or a Shopify return, that was found shows its status and its ids, such as the order name or the return's order.
+- To change what a conclusion reports, edit the run's conclusions or filters from **Run settings**. The run page asks no question about a conclusion for now.
 
-A run whose scope has no conclusion rules shows the difference buckets as before.
+A run whose scope has no conclusion rules shows the difference groups as before.
 
 ### Edit a run's conclusions
 
@@ -93,10 +125,10 @@ If a result file was cut off or cannot be read, the result page and its download
 | Category | Where it shows |
 | --- | --- |
 | Matched | Not listed. A matched pair that passes every rule is not a difference. |
-| Missing from one side | The **Missing from** *system* bucket for the side that lacks it. |
-| Value mismatch | The **Rule differences** bucket, and under each failed rule in the rule selector. |
-| Repeated key | The **Duplicated** bucket: each record under the key, and the other system's record for that key. See [Repeated keys](/reference/reconciliation-runs#repeated-keys). |
-| Processing error | The run fails. The run page shows the error, and **Run steps** marks the step that failed. See [Failed run](/troubleshooting/reconciliation-runs#failed-run). |
+| Missing from one side | The **Missing from** *system* group for the side that lacks it. |
+| Value mismatch | The **Rule differences** group, and under each failed rule with **Rule**. |
+| Repeated key | The **Duplicated** group: each record under the key, and the other system's record for that key. See [Repeated keys](/reference/reconciliation-runs#repeated-keys). |
+| Processing error | The run fails. **Run health** names the step that failed and shows its error. See [Failed run](/troubleshooting/reconciliation-runs#failed-run). |
 
 ## Where the numbers come from
 
