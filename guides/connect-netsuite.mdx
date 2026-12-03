@@ -69,6 +69,8 @@ The query setup asks, one question at a time:
 | **Which field is the key?** | The field that matches a NetSuite record to the other side. |
 | **Preview, then save.** | Pick a day and choose **Preview** to see the first rows NetSuite returns and the SuiteQL Darpan sent. Nothing is saved until you save. |
 
+To read the customer's name, add the column `ADDRESSEE(billingaddress, shippingaddress) AS customer_name`. It reads the name on the record's own bill-to address, else its ship-to address, and never the address itself. Name only one of the two fields to read just that address.
+
 ## Import existing NetSuite checks
 
 If the tenant already has NetSuite checks, Home shows **Import NetSuite Checks** beside **Create Run** to users who can edit the tenant. It turns the checks into runs in one step and reports how many it imported and skipped, with the reason for each skip. Running it again adds only checks that are not yet in a run.

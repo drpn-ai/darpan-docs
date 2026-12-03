@@ -70,7 +70,7 @@ Each connection enables endpoints separately under **Available Endpoints**. An e
 
 ## Customer data
 
-Darpan reads Shopify's protected customer data at Level 1: it never reads a customer's email, phone, name or address. Orders carry their customer's ID only, and the field catalog offers no email or shipping address fields. Every Shopify read goes through this check, including runs, lookups, free-form GraphQL and the audit agent's queries, so a query that asks for those fields is refused before anything is sent to Shopify.
+Darpan reads Shopify's protected customer data at Level 1: it never reads a customer's email, phone, name or address. Orders carry their customer's ID only, and the field catalog offers no email or shipping address fields. They do carry their shipping method and the app that created them, so a finding names the order's ship method and sales channel. Every Shopify read goes through this check, including runs, lookups, free-form GraphQL and the audit agent's queries, so a query that asks for those fields is refused before anything is sent to Shopify.
 
 Match Shopify orders to other systems by order name, order ID or transaction IDs, not by email.
 
