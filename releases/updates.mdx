@@ -14,7 +14,7 @@ Running Darpan yourself? Migrations, component versions and upgrade steps for ea
 - The run page reads like one check of an audit. Acknowledge a record you already know about, and it stays off **open** on the saved run's later runs. An automation can email each run to the people a Tenant admin picks.
 - Each morning's audit reports yesterday, read whole, so the run on the 1st closes the month just ended. Nothing is left unchecked: a record a check could not reach makes it **Partial**, and it reads again.
 
-Covers 3.6.0 to 3.6.10. With app `v4.5.14` and CLI `0.7.3`.
+Covers 3.6.0 to 3.6.10. With app `v4.5.15` and CLI `0.7.3`.
 
 ### Run results
 
@@ -47,7 +47,7 @@ Covers 3.6.0 to 3.6.10. With app `v4.5.14` and CLI `0.7.3`.
 - A finding names its order's customer, sales channel and ship method in each system that holds them (3.6.6). HotWax orders always carry them, whatever the check compares; Shopify orders carry their shipping method and the app that created them; a NetSuite query can read the customer's name. The same facts show on a run's record.
 - A store sale with no shipping line in Shopify shows **No shipping** as its ship method, as HotWax does, and a NetSuite sales order line shows its order's total (3.6.8).
 - An audit no longer warns that a read or pairing needs fixing when the only records left are ones the next morning checks (3.6.8).
-- A finding's order lines say what each item is: **Digital good** or **Finished good** from HotWax, **Gift card**, **Digital good** or **Physical good** from Shopify (3.6.9). **Re-check all** re-checks Shopify store-exchange findings instead of failing.
+- A finding's and a run record's order lines say what each item is: **Digital good** or **Finished good** from HotWax, **Gift card**, **Digital good** or **Physical good** from Shopify (3.6.10, app 4.5.15). **Re-check all** re-checks Shopify store-exchange findings instead of failing.
 - An acknowledged finding or run record shows one line: who acknowledged it and when. Click that line to read the note, a paragraph per line, with a leading word like **Reason:** set above its text (app 4.5.13). In a list, an acknowledged row names only who acknowledged it (app 4.5.14).
 - On an earlier morning's report, the audit page's finding groups count that morning's findings, so they add up to the counts above them (app 4.5.6).
 - A past month's audit page opens on its latest report (3.6.4), so a month played again after it ended opens on that play.
