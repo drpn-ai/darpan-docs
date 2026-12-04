@@ -8,19 +8,20 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
-<Update label="v3.6.9" description="December 4, 2026" tags={["Runs", "Audits", "Alerts", "Connections", "Sign-in", "Settings", "CLI"]}>
+<Update label="v3.6.10" description="December 4, 2026" tags={["Runs", "Audits", "Alerts", "Connections", "Sign-in", "Settings", "CLI"]}>
 
 - Every count agrees: run totals add up, repeated keys get their own **Duplicated** group, and a failed, cancelled or empty run says so on every page.
 - The run page reads like one check of an audit. Acknowledge a record you already know about, and it stays off **open** on the saved run's later runs. An automation can email each run to the people a Tenant admin picks.
 - Each morning's audit reports yesterday, read whole, so the run on the 1st closes the month just ended. Nothing is left unchecked: a record a check could not reach makes it **Partial**, and it reads again.
 
-Covers 3.6.0 to 3.6.9. With app `v4.5.14` and CLI `0.7.3`.
+Covers 3.6.0 to 3.6.10. With app `v4.5.14` and CLI `0.7.3`.
 
 ### Run results
 
 - A run's record lists its order's lines by SKU, with each system's status and the quantity, as an audit finding does, when the run reads its lines (app 4.5.11). Starting a run opens the run page as it waits, not the older steps page.
 - A run whose causes read a record looked up in another system no longer fails reading HotWax orders with "cannot supply field(s)" (3.6.7).
 - A run that adds up repeated keys no longer fails when its read by key finds nothing on one side, and a run whose filters kept nothing on either side is a quiet day, not a "partly ran" alert (3.6.9).
+- An automation whose run reads order lines or exchange orders no longer shows as out of date right after a sync, and Ask Darpan can apply changes to its run again (3.6.10).
 - The run page reads as one check of an audit (3.6.5): **Run health** with the run's steps, then its conclusions or difference groups, the records of the one you pick, and the record drawn as an audit finding, with its **Evidence** and raw record. **open**, **acknowledged** and **all** filter the records. See [Review results](/guides/review-results).
 - Acknowledge a run's record with a note and a remind day (3.6.5). It stays acknowledged on every later run of the saved run until its remind day, then is back on **open**. Anyone who can see the run can acknowledge. See [Acknowledge a record](/guides/review-results#acknowledge-a-record).
 - A run side can add up its records under one key, set by the Darpan team (3.6.3): two credit memos for one return compare as one credit against the amount it should be, instead of being left out as a repeated key.
