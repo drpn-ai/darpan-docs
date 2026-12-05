@@ -18,7 +18,7 @@ Confirm:
 - You are signed in to the correct active company or active tenant.
 - You are a Tenant user, Company editor or Tenant admin in the active tenant. A Company view only member can read connections but not change them.
 - The Shopify shop or Admin API URL is known.
-- The Shopify API version is known.
+- The Shopify API version, if not the default `2026-10`. See [API version](#api-version).
 - The timezone for Shopify date windows is known.
 - The Shopify access token can read orders, and returns if you will reconcile returns. Without `read_all_orders`, Shopify only serves orders from the last 60 days.
 
@@ -55,6 +55,12 @@ The connection is ready when a reconciliation run or automation can select Shopi
 
 </Step>
 </Steps>
+
+## API version
+
+A new connection starts on Shopify API version `2026-10`; **API Version** shows it until you type another. Darpan supports `2025-07`, `2025-10`, `2026-01`, `2026-04`, `2026-07` and `2026-10`. When Shopify retires a version, the Darpan team moves existing connections to a newer one.
+
+From `2026-10`, Shopify calls some orders it used to call unfulfilled **Fulfillment not required**, and a finding or a run's record shows the Shopify status that way.
 
 ## Endpoints
 

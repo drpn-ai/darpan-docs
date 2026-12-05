@@ -14,6 +14,8 @@ Alerts are built around a **registry of named chat spaces** for the tenant. A sp
 3. That list is deduplicated, then filtered to spaces that are active, still deliverable, and belong to the run's own tenant. One space subscribed by three people receives one message.
 4. Darpan classifies the result, writes the message, and posts it to each surviving destination.
 
+A run of an audit's check is the exception: it posts nothing of its own, to its automation's space or to **Notify me**, whether it finished, did not run, or had a quiet day. The audit's update after each run reports its checks, and Darpan still gets their warnings and errors. See [Audit settings](/guides/audits#audit-settings).
+
 A run never fails because an alert could not be sent. If a webhook is unreachable or a Slack channel rejects the post, the result is still saved and viewable in the app. Each run notifies at most once, even if several stages report completion.
 
 <Note>
@@ -27,11 +29,11 @@ An automation run that does not run never posts its error to your chat spaces, a
 "*name* did not run this morning. Darpan has been alerted and is working on a fix."
 
 - The automation's own chat space is never posted a run error; only **Notify me** gets the line, on any run, scheduled or started by hand.
-- An automation behind an audit's checks posts nothing here. The audit update's email says which checks did not run; its chat card does not. See [Audit settings](/guides/audits#audit-settings).
+- An automation behind an audit's checks posts nothing, not even the **Notify me** line. The audit update's email says which checks did not run; its chat card does not. See [Audit settings](/guides/audits#audit-settings).
 
 A failed run's page still shows its full error.
 
-An automation run where both sides read nothing is a quiet day, not an error. So is one where a side read nothing and the other kept nothing after its filters, such as a store's run on a day the store was closed. A side that kept nothing the morning after it kept some is a quiet day too; on the second morning in a row it is an error. A quiet day posts one plain line where a finished run posts, the automation's chat space and each **Notify me** space, once:
+An automation run where both sides read nothing is a quiet day, not an error. So is one where a side read nothing and the other kept nothing after its filters, such as a store's run on a day the store was closed. A side that kept nothing the morning after it kept some is a quiet day too; on the second morning in a row it is an error. A quiet day posts one plain line where a finished run posts, the automation's chat space and each **Notify me** space, once, unless the run is an audit's check, which posts nothing:
 
 "*name* · *day*: nothing to compare (*system* *kept*, *system* *kept*)"
 
@@ -204,11 +206,11 @@ An automation can also email each finished run, beside its chat card. A Tenant a
 
 ## Expected result
 
-Every finished run reports to its automation's space, and to the space of anyone who asked to be notified. The message opens with what happened rather than a wall of counts, and a failure surfaces in chat with a one-click path to the result in the right tenant.
+Every finished run reports to its automation's space, and to the space of anyone who asked to be notified, apart from an audit's checks, which its audit's update reports. The message opens with what happened rather than a wall of counts, and a failure surfaces in chat with a one-click path to the result in the right tenant.
 
 ## Turning alerts off
 
-Deactivate the space from its edit button on the Notifications page (**Deactivate space**) to stop messages while keeping the configuration. Alternatively, unlink the automation from its space, or clear your personal default.
+Deactivate the space from its edit button on the Notifications page (**Deactivate space**) to stop messages while keeping the configuration. A space that posts through a webhook can be deactivated even when its webhook is missing or no longer works; to use **Activate space** on it again, give it a valid webhook. Alternatively, unlink the automation from its space, or clear your personal default.
 
 A space that nothing references can be deleted outright. A space still referenced by an automation or a subscription must be deactivated instead — Darpan refuses the delete rather than silently breaking the automation pointing at it.
 

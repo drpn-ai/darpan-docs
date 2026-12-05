@@ -63,6 +63,15 @@ The result page, **Download saved result** and the CSV download refuse a result 
 
 Each starts with "Generated output '*file*' cannot be shown:". Run the saved run again to write a complete result.
 
+## Run not found in this tenant
+
+The run page says "Run not found in this tenant." and stops loading.
+
+| Cause | Fix |
+| --- | --- |
+| The run belongs to another tenant, for example from a link or a tab opened while another tenant was active. | Switch to the tenant that owns the run, then open the link again. |
+| The run is gone. | Open the saved run's history with **View previous runs**, or search the run by name in **Ask Darpan**, and open a run that is there. |
+
 ## A side cannot be filtered
 
 A run fails before it reads anything, and the error starts with the side and its system, for example "File 2 (OMS_GQL) cannot be filtered: ...". Darpan stops here on purpose. Comparing the side without its filters would report records you chose to leave out.
@@ -81,12 +90,15 @@ A scheduled run that fails this way is not retried, because a retry would fail t
 
 The **Verifying differences** step can say a side was not looked up:
 
-- "Verification pass skipped for *side*: *N* of *M* records are reported missing there, above the *P*% a lookup is for. The read or the pairing needs fixing; nothing was looked up." *P* is 5 unless the source's connector sets its own. Only an audit's checks skip this way.
+- "Verification pass skipped for *side*: *N* of *M* records are reported missing there, above the *P*% a lookup is for, so nothing was looked up. Either the two reads cover different windows or date fields, or the read of *side* misses records." *P* is 5 unless the source's connector sets its own. Only an audit's checks skip this way.
+- "Verification pass skipped for *side*: its records are keyed on more than one field, which a lookup by one id cannot answer; *N* missing difference(s) stay as the read reported them." The side uses a [composite matching key](/reference/composite-matching-keys). Its records stay as the read found them, and the check is not made **Partial** for it. Another side of the same run is still looked up.
 - "Verification pass skipped for *side*: the run did not say how many records were checked against it, so *N* missing difference(s) were not looked up."
 
-A lookup is for the few records an export missed. When many are reported missing, the read or the key is wrong, and a record-by-record lookup would hide that. Check that both sides read the same days and that the primary IDs hold the same values, then run again. The reported differences stay as found.
+A lookup is for the few records an export missed. When many are reported missing, the two reads cover different days or date fields, or one read misses records, and a record-by-record lookup would hide that. Check that both sides read the same days by the same kind of date, and that the primary IDs hold the same values, then run again. The reported differences stay as found.
 
-Any other run, manual or scheduled, looks every one of them up and says so in a note instead: "Verification pass: the read left *N* of *M* records missing in *side*, above the *P*% a read should leave; all were looked up. The read or the pairing needs fixing." The result is corrected by the lookups; the note says the read itself should have covered those records.
+Any other run, manual or scheduled, looks every one of them up and says so in a note instead: "Verification pass: *N* of *M* records were reported missing in *side*, above the *P*% a read should leave; all were looked up. Either the two reads cover different windows or date fields, or the read of *side* misses records." The result is corrected by the lookups.
+
+When the lookup finds records, the note says what it found: "Verification pass: *X* of *N* 'missing in *side*' difference(s) confirmed present in *side* by point lookup and removed; *Y* confirmed missing." It adds how many could not be checked, if any.
 
 ## Wrong window or setup, mid-run
 

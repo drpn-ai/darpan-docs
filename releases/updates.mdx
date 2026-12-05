@@ -8,6 +8,49 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
+<Update label="v3.7.0" description="December 5, 2026" tags={["Audits", "Runs", "Alerts", "Connections", "Sign-in"]}>
+
+- Audit mornings read HotWax by what changed since the last complete read, so they finish sooner.
+- The agent is on every run results page, with the record you opened in view. A conclusion can test only the list items you name, such as an order's open lines.
+- An audit's checks no longer post to your chat rooms on their own: the audit's update speaks for them. New Shopify connections start on API version 2026-10.
+
+Covers 3.7.0. With app `v4.6.0` and CLI `0.7.3`.
+
+### Audits
+
+- Each morning keeps a snapshot of the window's open HotWax orders and their line statuses. The next morning reads only the orders that changed since the last complete read: an order gone from the snapshot, a line whose status moved, or an order imported late. With no snapshot to compare against, such as on the first morning after this upgrade, the morning reads the whole window, as before.
+- An audit check's run tells no client on its own: no chat card, no **Notify me** line and no quiet-day post. The audit's update after each run reports its checks, and Darpan still gets their warnings and errors. See [Run-completion alerts](/guides/run-completion-alerts#when-an-automation-run-does-not-run).
+- A play of only some checks speaks only of the checks it played. The checks it did not play stay off the not-run list, the chat card and the rule rows.
+- A morning that reports the same day as an earlier play refreshes the play's findings and closes the ones that are fixed. A re-check or a play is never retried on its own: play it again.
+- An audit finding's HotWax return lists its own items as lines, as the run's record does.
+- The agent's draft of a new check keeps the owner you named and shows it as **Owner** beside **Before the change** and **After the change**.
+
+### Run results
+
+- When the agent is on for you, every run results page has **Agent**. On a narrow window it is a tab in place of the record, with the record you opened pinned above the thread; on a wide window, the agent takes a column of its own beside the record. Ask about the run or the record, or have the agent draft a change to the saved run, such as a conclusion or its fix. See [Review results](/guides/review-results#ask-the-agent).
+- A conclusion's field can filter a list, so one condition reads only the items it names: `lineItems[unfulfilledQuantity>0].requiresShipping` reads every open line and skips the shipped ones. See [Filter a list](/guides/review-results#filter-a-list).
+- The rules board marks the field each side pairs its rows on with an **ID** tab.
+- A saved run that reads a database asks **Which time period should we use?** on **Run Reconciliation**, then runs. An automation with a database side can be edited and saved.
+- A run that is gone, or that belongs to another tenant, says "Run not found in this tenant." instead of loading forever. See [Reconciliation runs](/troubleshooting/reconciliation-runs#run-not-found-in-this-tenant).
+- A retry that succeeds no longer shows the error of the attempt before it.
+- A one-off HotWax "No definition found for entity-name" error is asked again, as a timeout is. A HotWax read in parallel pages keeps the run's progress and **Cancel run** working.
+- The lookup that verifies missing records skips a side keyed on more than one field, instead of looking it up by the wrong id. Its records stay as the read reported them, and the check is not made **Partial**. Its note says what the lookup found, and above the lookup limit names both possible causes. See [Verification pass skipped](/troubleshooting/reconciliation-runs#verification-pass-skipped).
+
+### Connections
+
+- New Shopify connections start on API version 2026-10, and Darpan now supports 2026-07 and 2026-10. The Darpan team moves existing connections. See [API version](/guides/setup-shopify#api-version).
+- From API version 2026-10, Shopify calls some orders it used to call unfulfilled **Fulfillment not required**, and a finding or a run's record shows that label.
+
+### Alerts
+
+- A chat space that posts through a webhook can be switched off with **Deactivate space** even when its webhook is missing or no longer works. Turning it back on still needs a valid webhook. See [Turning alerts off](/guides/run-completion-alerts#turning-alerts-off).
+
+### Sign-in
+
+- When Darpan's server ends your session, the app opens the sign-in page with "Your session has ended. Sign in again to continue." instead of a raw error. See [Login and session](/troubleshooting/login-and-session).
+
+</Update>
+
 <Update label="v3.6.10" description="December 4, 2026" tags={["Runs", "Audits", "Alerts", "Connections", "Sign-in", "Settings", "CLI"]}>
 
 - Every count agrees: run totals add up, repeated keys get their own **Duplicated** group, and a failed, cancelled or empty run says so on every page.

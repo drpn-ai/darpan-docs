@@ -61,6 +61,12 @@ The record now reads **Acknowledged** and moves from **open** to **acknowledged*
 
 An acknowledgement belongs to the saved run, not to one result. The record stays acknowledged on every later run of the saved run that reports it, until its remind day; then it is back on **open**. Acknowledge it again to start a fresh reminder. Anyone who can see the run can acknowledge a record. An audit's findings are acknowledged on the audit page instead; see [Acknowledge a finding](/guides/audit-report#acknowledge-a-finding).
 
+## Ask the agent
+
+Every run results page has the agent, for the people who have it on the audit page; see [The audit agent](/guides/audits#the-audit-agent). Choose **Agent** above the record, and type in **Ask the agent** to ask about the run or the record you opened, or to have it draft a change to the saved run, such as a conclusion or its fix. Each draft waits for your **Approve** or **Reject**, as on the audit page.
+
+On a narrow window, **Agent** is a tab in place of the record, and the record you opened stays pinned above the thread. On a window 1,200 pixels wide or more, the agent opens in a column of its own beside the record. The page keeps one conversation per run.
+
 ## Conclusions
 
 When a run's scope has conclusion rules, the result names what each finding most likely means instead of leaving the raw difference to be worked out.
@@ -102,6 +108,19 @@ A **When** line picks a side and a field (**Pick what to check**, or **Type a pa
 A conclusion can also test whether a field starts with one of several prefixes, or with none of them, case ignored: for example an exchange order's lines, whose order name starts with `EXC-`, apart from the rest. This page does not offer that test yet; a conclusion that uses it is set up by Darpan, and its line shows the field without the test.
 
 A line can also test whether the side's record **is there**, **is missing**, or **was set aside** by the side's filters, alone or before a field test. On a field inside a list, such as an order's lines, the line says whether **any**, **every**, or **no** item must pass.
+
+#### Filter a list
+
+A field typed with **Type a path…** can keep only some items of a list before the test reads them. Put one filter in square brackets after the list's name: `lineItems[unfulfilledQuantity>0].requiresShipping` reads `requiresShipping` on the open lines only, so **every** with **is one of** `false` holds when every open line needs no shipping, however many lines have shipped.
+
+| Filter | Keeps the items whose field |
+| --- | --- |
+| `[field=value]` | Equals the value, case ignored. |
+| `[field!=value]` | Does not equal the value, case ignored. An item without the field is kept. |
+| `[field>number]` | Is more than the number. |
+| `[field<number]` | Is less than the number. |
+
+`=` and `!=` take alternatives joined by `|`, such as `orderItems[productTypeId!=DIGITAL_GOOD|SERVICE].sku`. `>` and `<` take one number. A path has at most five parts joined by dots, and each part takes at most one filter. Inside the brackets, the field is one plain name, not a dotted path, and a value holds only letters, digits, `_`, `.` and `-`. When no item passes the filter, the field reads as one blank value, so **is one of** does not hold. A field that does not follow these rules is refused when you save, as "is not a record field".
 
 Nothing is stored until you choose **Save conclusions**, which saves the whole list at once and returns to the run. **Cancel changes** drops every change. Leaving the page with unsaved changes asks **Discard unsaved conclusion changes?**
 

@@ -57,14 +57,14 @@ When Darpan asks **How will Darpan get source data for …?**, choose one input 
 - **SFTP scheduled file pickup** for two remote file paths.
 - **API extraction** for two API-backed sources and a date window.
 
-If the saved run uses only API sources, Darpan picks **API extraction** for you and skips the question.
+If the saved run's sides all read from APIs or databases, Darpan picks **API extraction** for you and skips the question.
 
 </Step>
 <Step title="Configure the sources">
 
 For **SFTP scheduled file pickup**, choose the SFTP server for the first file, enter the first remote path, choose the SFTP server for the second file, and enter the second remote path.
 
-For **API extraction**, choose the API source for each side when there is more than one, then answer **How far back should each scheduled run reconcile?** with a window: **Previous day**, **Previous week**, **Previous month**, **Last N days**, **Last N weeks**, **Last N months**, or **Custom range**. The **Last N** windows also ask for the number.
+For **API extraction**, choose the API source for each side when there is more than one, then answer **How far back should each scheduled run reconcile?** with a window: **Previous day**, **Previous week**, **Previous month**, **Last N days**, **Last N weeks**, **Last N months**, or **Custom range**. The **Last N** windows also ask for the number. A database side reads its run's saved query over the same window, so Darpan asks no source for it.
 
 </Step>
 <Step title="Choose the schedule">
