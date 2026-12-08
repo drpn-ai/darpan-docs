@@ -8,13 +8,13 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
-<Update label="v3.7.1" description="December 8, 2026" tags={["Audits", "Runs", "Alerts", "Connections", "Sign-in", "CLI"]}>
+<Update label="v3.7.2" description="December 8, 2026" tags={["Audits", "Runs", "Alerts", "Connections", "Sign-in", "CLI"]}>
 
 - Audit mornings read HotWax by what changed since the last complete read, so they finish sooner, and the agent is on every run results page.
 - Darpan emails you when your account signs in from a browser it has not seen before, and each time you approve a CLI sign-in.
 - A query schedule offers your tenant's members as recipients, and a query can read an audit's latest morning.
 
-Covers 3.7.0 and 3.7.1. With app `v4.6.2` and CLI `0.7.3`.
+Covers 3.7.0 to 3.7.2. With app `v4.6.2` and CLI `0.7.3`.
 
 ### Audits
 
@@ -23,6 +23,7 @@ Covers 3.7.0 and 3.7.1. With app `v4.6.2` and CLI `0.7.3`.
 - A play of only some checks speaks only of the checks it played. The checks it did not play stay off the not-run list, the chat card and the rule rows.
 - A morning that reports the same day as an earlier play refreshes the play's findings and closes the ones that are fixed. A re-check or a play is never retried on its own: play it again.
 - An audit finding's HotWax return lists its own items as lines, as the run's record does.
+- During a peak period that holds the morning's checks past their time, the audit page, and a query reading the audit, open on the morning the held checks reported, not on an empty one that reads "not run" (3.7.2).
 - The agent's draft of a new check keeps the owner you named and shows it as **Owner** beside **Before the change** and **After the change**.
 - An audit's checks no longer post to your chat rooms on their own: the audit's update speaks for them.
 - The audit page lists only the record types that have statements.
