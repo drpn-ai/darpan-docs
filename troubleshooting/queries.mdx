@@ -35,7 +35,7 @@ Most query failures say exactly what went wrong: the run's cell names the field,
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | Saving answers `Scheduling a query sends the tenant's data out, so it needs tenant-admin access.` | Only a Tenant admin schedules a query. | Ask a Tenant admin. |
-| The schedule popup says `Send it somewhere: an email address or a chat space.` | A schedule needs a recipient. | Add an address, a chat space, or both. |
+| The schedule popup says `Send it somewhere: an email address or a chat space.`, or saving answers `Send it somewhere: an email address, a chat space or a webhook.` | A schedule needs a recipient. | Add an address, a chat space, or both. |
 | Saving answers `A schedule sends to at most 50 addresses; this one names` *N* | **Email to** and **Cc** together name more than 50. | Send to a group address instead. |
 | Saving answers `Chat space '`*name*`' is switched off.` | The chat space is deactivated. | Switch it on in **Notifications**, or pick another. |
 | Saving or deleting a query answers `This query has a schedule that sends its answer out, so changing or deleting it needs tenant-admin access.` | A query with a schedule is a Tenant admin's to change. | Ask a Tenant admin. Saving it makes them the schedule's owner. |
@@ -51,6 +51,8 @@ Most query failures say exactly what went wrong: the run's cell names the field,
 | **Last run** reads **Owner can no longer send it**, and the schedule is off | At its run, the owner had left the tenant, was no longer a Tenant admin, or the account was gone or disabled. | A Tenant admin switches it back on and saves it, and so owns it. |
 | **Last run** reads **Held**, **Waiting** or **Skipped (waited too long)** | The server was busy: reconciliation runs were queued or at their cap, the tenant's previous query was still running, the owner was locked out for now, or the instance's scheduled jobs are switched off. A run that waits past an hour is skipped. | Nothing, usually; it runs at its next time. If it keeps happening, move it away from your heavy run times. |
 | **Partly delivered** or **Not delivered** | A delivery failed: the chat space was deleted, switched off or lost its webhook, or the mail server refused. Each delivery fails on its own. | Fix the space in **Notifications**, or the addresses, then preview again. |
+| **Partly delivered** or **Not delivered**, and the run says *destination* `refused the post (HTTP` *n*`)` | The system behind the webhook answered with an error. The start of its answer follows, keys masked. | Fix it on that system, or the connection's key; then **Preview send**. The next run posts the whole result again. |
+| Saving answers *connection* `was not found.`, `is switched off.`, or *destination* `is a read, not a destination.` | The webhook names a connection that is not the tenant's or is off, or a definition that reads data. | Name one of the tenant's switched-on connections and a destination definition. |
 | The email arrives without files and says they were too big to attach | The files passed 20 MB in all. | Narrow or group the query. |
 | A chat space cannot be moved to **Nowhere** for a query schedule | A query schedule always posts somewhere. | Switch the schedule off on its query instead. |
 | A chat space cannot be deleted | A query schedule, an automation or a run subscription still posts to it. | Move them, or deactivate the space. |

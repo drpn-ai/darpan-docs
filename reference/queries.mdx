@@ -11,6 +11,7 @@ A query is a read over what a tenant's audits keep, plus a JEXL script that turn
 | --- | --- | --- |
 | `dataset` | `datasetId` | A tenant's kept copy of a source read, from its current version. Only the fields audits keep; a dataset that keeps whole records allows any field. |
 | `runResult` | `savedRunId` | The differences of a saved run's newest finished result. Each row is the difference's own values (`bucket`, `key`, ...) and its record's data fields, flat. |
+| `auditReport` | `auditId`, `part` | An audit's latest morning, one `part` per input: `run` (one row: audit, period, date, time zone, window with `windowThruDate` exclusive), `statements` (one row per statement the report shows: text, category, priority, status, fix, and `checks`, each with `savedRunId`, status, compared counts, window and `settledThru`), or `findings` (its open findings of any period and those fixed that morning, with `records`, `history`, cause, priority and `fixAction` filled in for the record). `allowanceDays` (`{checkId: days}`, 0 to 31) moves a check's `settledThru` back from its window's end. No `window`. |
 | `auditFindings` | `auditId` | One row per finding of an audit, open ones unless the input sets `includeClosed`. Fields: `statement`, `check`, `recordKey`, `period`, `state`, `headline`, `firstFoundDate`, `lastSeenDate`, `timesSeen`, `expectedAmount`, `actualAmount`, `differenceAmount`, `currencyUomId`, `conclusion`, `closedStamp`, and from the finding's records (the first that has each, as the finding page shows them): `orderName`, `sku`, `location`, `locationName`, and `backorderedItems` (the NetSuite order's backordered lines, a list of `{sku, quantity}`). |
 
 A query never reads a system live, never widens what a dataset keeps, and never reads another tenant's dataset, run or audit. Dates reach the script as ISO-8601 text.
@@ -56,7 +57,7 @@ A bare text or number is a summary. Files are sent as CSV. The script language a
 | Owner check | At every run the owner must be a current member and a Tenant admin of the tenant (or a Darpan admin). Otherwise the run is **Owner can no longer send it** and the schedule switches off. |
 | Who may schedule | A Tenant admin. Writing, running and saving a query needs Tenant admin or Company editor; once it has a schedule, changing or deleting it needs a Tenant admin. |
 | One at a time | A tenant's queries run one after another. Queries wait while reconciliation runs are queued or at their cap, while the server is busy, and on an instance whose scheduled jobs are switched off. |
-| Recipients | Up to 50 email addresses (**Email to** and **Cc** together). A chat space must be the tenant's and switched on. |
+| Recipients | Up to 50 email addresses (**Email to** and **Cc** together), each a real address. A chat space must be the tenant's and switched on. A webhook's destination must be active and its connection the tenant's and switched on. |
 | Restore and import | A config restore or import that creates or changes a query switches its schedules off. |
 | **Preview send** | Runs the saved query now, as you, and says what it would send and where: the summary, then each file's name, row count, header and first 5 rows. Nothing is sent or recorded. Any Tenant admin can preview. |
 
@@ -66,6 +67,7 @@ A bare text or number is a summary. Files are sent as CSV. The script language a
 | --- | --- | --- |
 | Email | The summary in the body and every file attached as CSV, from Darpan's support address. | Any address. Each file an email carried is logged with its recipients. Past 20 MB of files in all, the email goes without them and says they were too big to attach. |
 | Chat space | The query's name and summary, and which files go by email to how many people. | Never the files. The space must be the tenant's and switched on. |
+| Webhook | The script's `data` as JSON, in one POST. | `webhook`: `destinationId` (a destination definition, such as `OMS_NETSUITE_RECON_REPORT_POST_V1`), the tenant's own connection by its id (`omsRestSourceConfigId`, `shopifyAuthConfigId` or `nsAuthConfigId`), and an optional `stamp` (`{"path.to.field": "queryId" \| "queryRunId" \| "scheduleId" \| "sentAt"}`). The destination's address starts with the connection's own, so its key goes nowhere else. Checked at save and at every post. A non-2xx answer fails the delivery with the start of the answer, keys masked. Up to 10 MB. Each post is logged. Set it through the API or CLI; a save without `webhook` keeps it, `{}` removes it. |
 
 Each delivery succeeds or fails on its own. Notifications lists a query schedule that posts to chat as one row; moving it needs a Tenant admin, and it cannot be moved to no space (switch it off instead).
 

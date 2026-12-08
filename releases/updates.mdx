@@ -8,13 +8,13 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
-<Update label="v3.7.0" description="December 5, 2026" tags={["Audits", "Runs", "Alerts", "Connections", "Sign-in"]}>
+<Update label="v3.7.1" description="December 8, 2026" tags={["Audits", "Runs", "Alerts", "Connections", "Sign-in", "CLI"]}>
 
-- Audit mornings read HotWax by what changed since the last complete read, so they finish sooner.
-- The agent is on every run results page, with the record you opened in view. A conclusion can test only the list items you name, such as an order's open lines.
-- An audit's checks no longer post to your chat rooms on their own: the audit's update speaks for them. New Shopify connections start on API version 2026-10.
+- Audit mornings read HotWax by what changed since the last complete read, so they finish sooner, and the agent is on every run results page.
+- Darpan emails you when your account signs in from a browser it has not seen before, and each time you approve a CLI sign-in.
+- A query schedule offers your tenant's members as recipients, and a query can read an audit's latest morning.
 
-Covers 3.7.0. With app `v4.6.1` and CLI `0.7.3`.
+Covers 3.7.0 and 3.7.1. With app `v4.6.2` and CLI `0.7.3`.
 
 ### Audits
 
@@ -24,6 +24,14 @@ Covers 3.7.0. With app `v4.6.1` and CLI `0.7.3`.
 - A morning that reports the same day as an earlier play refreshes the play's findings and closes the ones that are fixed. A re-check or a play is never retried on its own: play it again.
 - An audit finding's HotWax return lists its own items as lines, as the run's record does.
 - The agent's draft of a new check keeps the owner you named and shows it as **Owner** beside **Before the change** and **After the change**.
+- An audit's checks no longer post to your chat rooms on their own: the audit's update speaks for them.
+- The audit page lists only the record types that have statements.
+
+### Queries
+
+- A schedule's **Email to** and **Cc** take addresses as pills. Clicking in offers your tenant's members by name; any other address can still be typed. Text that is not an email address is refused when you save. See [Schedule it](/guides/queries#schedule-it).
+- A schedule can post its result to a system your tenant connects to, such as your OMS, signed in with that connection. It is set through the API or CLI. See [Deliveries](/reference/queries#deliveries).
+- A query can read an audit's latest morning through the `auditReport` source: the run, each statement with its checks, and the open and just-fixed findings with their records, history, cause and fix. See [What a query may read](/reference/queries#what-a-query-may-read).
 
 ### Run results
 
@@ -48,10 +56,13 @@ Covers 3.7.0. With app `v4.6.1` and CLI `0.7.3`.
 ### Sign-in
 
 - When Darpan's server ends your session, the app opens the sign-in page with "Your session has ended. Sign in again to continue." instead of a raw error. See [Login and session](/troubleshooting/login-and-session).
+- Darpan emails you when your account signs in from a browser it has not seen before or not used for a year, and each time you approve a CLI sign-in. Each email names the time, the address and the browser or computer. Your first browser after this release is recorded without an email. See [An email says your account signed in](/troubleshooting/login-and-session#an-email-says-your-account-signed-in).
 
 ### Around the app
 
 - Through 26 December, Tara wears a wool Santa hat in place of her ears, and her bow turns crimson to match. Both come off on their own after that (app 4.6.1).
+- From 21 December to 20 March, a hand-drawn winter village sits along the bottom of the app. It stays still if your system asks for reduced motion (app 4.6.2).
+- A long address under **Sends to** wraps inside its cell (app 4.6.2).
 
 </Update>
 

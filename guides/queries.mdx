@@ -73,12 +73,14 @@ Choose **Schedule** or **Sends to** on the fact strip. Answer **Set up the sched
 | Field | What it does |
 | --- | --- |
 | **When** | **Daily at** a time, on the tenant's clock (the zone is named beside it); **After an audit**, then the **Audit**; or **After a run automation**, then the **Automation**. An automation that runs an audit's checks is not offered: pick its audit instead. |
-| **Email to** | Any addresses, inside or outside your company, separated by commas. Each gets the summary and the files as CSV. Up to 50 addresses with **Cc**. |
-| **Cc** | Addresses copied on the email. |
+| **Email to** | Addresses as pills. Clicking in offers the tenant's members by name; type any other address, inside or outside your company, and press Enter or a comma. Each gets the summary and the files as CSV. Up to 50 addresses with **Cc**. |
+| **Cc** | Addresses copied on the email, picked the same way. |
 | **Chat space** | A switched-on chat space that gets the summary and which files go by email, never the files. **No chat** sends none. |
 | **On schedule** | Whether it runs by itself. |
 
-A schedule must send somewhere: an email address or a chat space. Choose **Save**.
+A schedule must send somewhere: an email address, a chat space, or a webhook. Choose **Save**.
+
+A webhook posts the result as JSON to a system your tenant connects to, such as your OMS, signed in with that connection. It is set through the API or CLI (`save#TenantQuerySchedule` with `webhook`), not in this popup, and the popup keeps it when you save. See [Deliveries](/reference/queries#deliveries).
 
 A schedule after an audit runs once each time the audit's run is done. A schedule after a run automation runs once each time that automation's run ends complete, a run that found no data included; a run that failed or was cancelled does not start it. The **Schedule** fact then reads **After** *name*.
 
