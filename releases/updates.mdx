@@ -8,6 +8,45 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
+<Update label="v3.8.0" description="December 9, 2026" tags={["Runs", "Audits", "Automations", "Connections", "CLI"]}>
+
+- A run that left records unchecked now reads **Partial**, never Done.
+- Expected rows are listed on their own and count in nothing.
+- Returns on Shopify orders older than 60 days are read whole.
+
+Covers 3.8.0. With app `v4.7.0` and CLI `0.8.0`.
+
+### Runs
+
+- A run that finished but left records unchecked, such as a lookup that kept failing, ends **Partial** with a message that names the records and why. `darpan run wait` treats Partial like a finished run and says some records were not checked; update the CLI before relying on it. See [A run reads Partial](/troubleshooting/reconciliation-runs#a-run-reads-partial).
+- Records a conclusion shows as **Expected** are listed in a quiet **Expected** group after the findings and count in no group, tile or total. See [Review results](/guides/review-results).
+- A sum over repeated keys adds decimals exactly (148.4 + 74.2 = 222.6), and a mismatch shows plain decimals.
+- Runs wait their turn in a queue that survives a restart, so a run queued before an upgrade still starts after it.
+
+### Audits
+
+- A finding closes only when its own statement judged the record clean.
+- A finding shows its audit's hints, each answered yes, no or unknown.
+- A finding's **Fixed when**, owner, where and headline follow its cause.
+- The categories offered for a new statement, and the system names, come from your audit's own data.
+
+### Automations
+
+- A new automation runs a saved run built on rules; saved runs built on a mapping are no longer offered. An automation already on a mapping run keeps it. See [Set up an automation](/guides/setup-automation).
+
+### Connections
+
+- Shopify: a return on an order past Shopify's 60-day read limit is read whole through the order's own event and judged like any other order. See [Returns on orders older than 60 days](/guides/returns-and-exchanges#returns-on-orders-older-than-60-days).
+- HotWax: an exchange line counts as completed only once its exchange order has shipped.
+- NetSuite: a query with linked-record columns is read by what changed, through the linked records' own change dates.
+- SFTP: a server can be entered as a bare host name.
+
+### Queries and email
+
+- Query schedule emails and Unexplained CSV emails never go to a disabled account.
+
+</Update>
+
 <Update label="v3.7.2" description="December 8, 2026" tags={["Audits", "Runs", "Alerts", "Connections", "Sign-in", "CLI"]}>
 
 - Audit mornings read HotWax by what changed since the last complete read, so they finish sooner, and the agent is on every run results page.
