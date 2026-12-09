@@ -111,6 +111,10 @@ An automation's **Run email** sends each finished run to the addresses a Tenant 
 | Saving answers "Only a tenant admin can change who gets *automation*'s run email." | You are not a Tenant admin in the active tenant. | Ask a Tenant admin. |
 | The popup says "*address* is not an email address." or saving answers "Not an email address: *address*." | A recipient is not `name@domain.tld`. Nothing is saved. | Correct the address and save again. |
 
+## A new automation is refused
+
+Saving answers "New automations need a rule-set run. Mapping runs are retired; choose or create a rule-set run." The saved run was built on a mapping, which new automations no longer take; the wizard leaves such runs out, so this comes from the CLI or an API call. Build the run on rules instead (see [Set up a reconciliation run](/guides/setup-reconciliation-run)) and automate that. An automation already on a mapping run keeps working, and still saves.
+
 ## Automation no longer matches its saved run
 
 An automation is a snapshot of a saved run taken when the automation was created, not a live pointer at it. Editing the run afterwards leaves the automation as it was.

@@ -78,6 +78,8 @@ Choose **Schedule** or **Sends to** on the fact strip. Answer **Set up the sched
 | **Chat space** | A switched-on chat space that gets the summary and which files go by email, never the files. **No chat** sends none. |
 | **On schedule** | Whether it runs by itself. |
 
+An address whose Darpan account is disabled is left out at every send. When only **Cc** addresses are left, they become the **Email to**; when none is left, the email is not sent.
+
 A schedule must send somewhere: an email address, a chat space, or a webhook. Choose **Save**.
 
 A webhook posts the result as JSON to a system your tenant connects to, such as your OMS, signed in with that connection. It is set through the API or CLI (`save#TenantQuerySchedule` with `webhook`), not in this popup, and the popup keeps it when you save. See [Deliveries](/reference/queries#deliveries).

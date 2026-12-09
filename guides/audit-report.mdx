@@ -52,6 +52,8 @@ A finding opens on its basics, then reads verdict first.
 
 **Verdict.** Its state (**Open** or **Fixed**) and statement come first, then a line saying where its priority came from (**P0 from R11**, or **Known set on** a cause). Then what is wrong, **Stuck on** (what holds it up), and **Do this** (the fix, with its owner). Under the owner, **Fixed when** gives the check's **Passes when** line, filled in for this finding, when the check has one.
 
+A cause can carry its own words for the findings it explains: a headline, **Fixed when**, the system the fix is made in, and the owner. While a finding shows its cause's fix, it takes the cause's **Fixed when** alone (none when the cause has none, never the check's), and the cause's system and owner where it sets them, else the check's. The cause's headline replaces the check's. They are set from the CLI or by an approved agent change; the conclusions page keeps them when you save it.
+
 **Rows.** Every finding of a kind lists the same rows, with a dash where that morning's reads gave none, then any deposits:
 
 - An order: **Customer**, **Sales channel** and **Ship method**.
@@ -59,6 +61,8 @@ A finding opens on its basics, then reads verdict first.
 - An exchange: **Customer**, **Sales channel** and **Warranty ID**.
 
 An order lists its **Lines**. The order name and its HotWax order id name the order; a line is named by its SKU or its HotWax item. An order opens on the line that holds it up, or else on its first open line, so an order listed as **Open** opens as **Open** even when another of its lines was fixed that day.
+
+**Hints.** When the statement has hints, the finding lists them before its verdict: plain yes-or-no facts about its records, such as whether an order has a payment preference, each read **Yes**, **No** or **Unknown**. **Unknown** means no record held the field, never no. Rest on a hint that has a reason, or choose it, to read why it matters. A hint never changes the finding's cause or priority. To add or change a statement's hints, ask the audit agent; **Audit settings** does not edit them.
 
 **Evidence** shows only when no conclusion explains the finding. **History** lists when it was found, still open, fixed, or reopened.
 
@@ -144,9 +148,11 @@ Your note joins the list, and the Darpan team gets it with the finding attached.
 
 A fix counts when a check sees it, not when someone says so. Each morning run re-checks open findings by key and reads the month so far, through the end of yesterday, so a finding fixed in its own system closes on the next run. To close fixed findings before then, see [Re-check all findings](#re-check-all-findings). There is no control that marks a finding fixed by hand, and acknowledging one does not close it.
 
+A finding closes only when a check of its own statement judged its record clean that morning: the record was in the check's period, and neither broken nor missing for that statement. Another statement's check passing the same record closes nothing, and a check that read only part of its records closes nothing that morning.
+
 A check that reads HotWax orders by order date also reads, each morning, the orders whose items were approved, completed or cancelled since its last read, when they were placed in the period. So an order completed days after it was placed is seen completed, and its other systems are read for it by key. An order placed before the period stays out.
 
-A daily NetSuite check that reads only NetSuite, and whose query Darpan can read by change, reads what could have moved since its last complete read instead of the month to date: the records changed or dated since then, plus its open findings by key. The checks of one morning that read the same thing share one read. A check whose query also asks HotWax stays on the whole month until it is set up for reading by change.
+A daily NetSuite check that reads only NetSuite, and whose query Darpan can read by change, reads what could have moved since its last complete read instead of the month to date: the records changed or dated since then, plus its open findings by key. The checks of one morning that read the same thing share one read. A check whose query also asks HotWax stays on the whole month until it is set up for reading by change. A query that reads linked records, such as a sales order's deposits or fulfillments, is read by change too, through the changes to those linked records. On Thursdays such a check reads the whole month instead, so nothing a change read could miss stays missed for more than a week.
 
 ## Orders on their way to NetSuite
 

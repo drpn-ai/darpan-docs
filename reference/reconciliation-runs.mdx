@@ -22,6 +22,7 @@ Every run has one of three types, chosen when you create it.
 | Pending | The run record exists but processing has not started or completed. |
 | Running | Darpan is processing inputs. |
 | Succeeded | Processing finished and output is ready to review. |
+| Partial | Processing finished and output is ready, but some records were left unchecked: a verification pass could not look them up, or older findings could not be read again. The run page says **Run finished, but some records were left unchecked.**, opens on the step that left them, and that step says which records and why. Read its counts as incomplete. The run's chat message says it finished, but not cleanly, and the Darpan team gets the reason. |
 | No data | Processing finished but no input data was available. When one side kept records and the other read none, or kept none after its filters, an automation run did not really run: Darpan is alerted, and its audit checks are **Not run**. A quiet day is when both sides read none, when one read none and the other kept none, or when a side kept none the morning after it kept some (the second morning in a row is an error). On a quiet day the run's chat spaces get one line saying there was nothing to compare, and its audit checks close nothing. |
 | Failed | Processing stopped before producing expected output. |
 | Skipped duplicate | This window was already processed, so the run was skipped. |
@@ -29,7 +30,7 @@ Every run has one of three types, chosen when you create it.
 | Dead-lettered | Automation executions only. A scheduled execution failed transiently, used up its retries, and was given up on. Darpan is alerted, and the automation's chat space is told it did not run. |
 | Not run | Lifecycle runs only. A question above this one failed or was switched off, so this one was not asked. |
 
-Pending and Running are the active statuses. Succeeded, No data, Failed, Skipped duplicate and Cancelled are the terminal statuses for a run: a run in any of them is finished, will not change status again, and triggers run-completion alerts. An automation run that fails, or reads nothing on one side, sends one plain line instead of its error; see [When an automation run does not run](/guides/run-completion-alerts#when-an-automation-run-does-not-run). Dead-lettered is also final, but it is recorded on the automation execution rather than on a run result. Not run is final for the lifecycle question that carries it.
+Pending and Running are the active statuses. Succeeded, Partial, No data, Failed, Skipped duplicate and Cancelled are the terminal statuses for a run: a run in any of them is finished, will not change status again, and triggers run-completion alerts. An automation run that fails, or reads nothing on one side, sends one plain line instead of its error; see [When an automation run does not run](/guides/run-completion-alerts#when-an-automation-run-does-not-run). Dead-lettered is also final, but it is recorded on the automation execution rather than on a run result. Not run is final for the lifecycle question that carries it.
 
 A failed run of a saved run offers **Retry from** *step*, named after the step that failed (**Retry** when no single step is marked failed). The retry is a new run over the same window that reuses what the failed run already read. It is refused when the saved run was edited after the failed run started, or when the failed run did not finish reading either side.
 
@@ -109,7 +110,7 @@ Scheduled runs and their automatic retries, an audit play, **Retry from last rea
 | Runs at once, per tenant | 5 |
 | Runs waiting, per tenant | 50 |
 
-Tenants with waiting runs take turns; within a tenant, runs start in the order they were asked for. While the instance is short of memory, no new run starts until memory frees up. A run waiting in the queue has no run record yet; on an audit page, **Run health** shows it as **Queued**.
+Tenants with waiting runs take turns; within a tenant, runs start in the order they were asked for. A waiting run keeps its place when Darpan restarts. One that has waited more than 6 hours by then is not started, and the Darpan team is told. A run that was already starting when Darpan restarted is not started again. While the instance is short of memory, no new run starts until memory frees up. A run waiting in the queue has no run record yet; on an audit page, **Run health** shows it as **Queued**.
 
 Past the waiting limit, a new run is refused with: "This tenant already has *N* runs waiting for a slot; try again once some have started."
 
@@ -120,6 +121,8 @@ The difference count on a run's result is:
 > records missing from one side + rule differences + records under repeated keys
 
 Rule differences are value mismatches on matched records, found by the run's rules. A run with value mismatches and no missing records therefore has a non-zero difference count.
+
+A record a conclusion shows as **Expected** is not a finding and counts in none of these numbers: not the difference count, its bucket, its rule, the run's message, nor run history. It stays in the result, listed apart under **Expected**. A run whose records are all expected reads as a clean run. Findings no cause names still count when **Unexplained** shows as **Expected**.
 
 A run that checks one system has no second side: every row it reports is a finding.
 
@@ -136,9 +139,11 @@ A compare ID should identify exactly one record on each side. When a side of a t
 
 This applies to every two-system run: a repeated key never fails the run or collapses into a match, and run setup has no question about it.
 
-A side whose system splits one record across several on purpose can add them up instead: set by the Darpan team, the side's records under one key become one record before the compare, with the named amount fields totalled and any other field kept when the records agree, or listed when they differ (two credit memos for one return read as one credit, their numbers listed together). Its keys no longer repeat, so they are compared like any other.
+A side whose system splits one record across several on purpose can add them up instead: set by the Darpan team, the side's records under one key become one record before the compare, with the named amount fields totalled exactly, as the decimals they spell (148.4 and 74.2 total 222.6), and any other field kept when the records agree, or listed when they differ (two credit memos for one return read as one credit, their numbers listed together). Its keys no longer repeat, so they are compared like any other.
 
 If a source legitimately carries several rows per key, use a [composite matching key](/reference/composite-matching-keys) that makes each row unique. A conclusion rule with the outcome Hide can explain expected repeats; the other side's record for a key is hidden only once every repeat of that key is hidden.
+
+A value in a mismatch is written in plain digits with its own decimal places: `12500000`, never `1.25E+7`, and `96.90` stays `96.90`.
 
 ## Blank keys
 

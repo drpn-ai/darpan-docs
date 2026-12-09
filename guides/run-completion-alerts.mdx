@@ -67,7 +67,7 @@ Under the verdict, a **Details** block lists the counts:
 - **&lt;rule name&gt; Mismatch: N**, one line per named rule, busiest first. Past eight rules, the rest share one **+N more rules** line.
 - **Field mismatches: N** pools mismatches from rules with no name.
 
-These lines count only the rows the run reports: rows a conclusion hides come off their rule's line, and a rule whose every row is hidden has no line.
+These lines count only the rows the run reports: rows a conclusion hides or shows as expected come off their rule's line, and a rule whose every row is hidden or expected has no line.
 
 Mismatch lines appear only when there are mismatches. No alert prints a rule's formula.
 
@@ -77,6 +77,7 @@ The verdict names the situation:
 | --- | --- |
 | The run failed | No verdict. One plain line says the run did not run, or did not finish, and the error goes to the Darpan team. |
 | The run finished with warnings | That it completed but hit problems worth reading. |
+| The run left records unchecked (**Partial**) | That it finished, but not cleanly. The message never says why; the Darpan team gets the reason. |
 | Nothing missing, nothing mismatched | A clean run, stated plainly. |
 | Nothing missing, values disagree | Value drift — the records line up, the data does not. |
 | Both sides missing roughly equally | An even split, which usually points at a window or timing difference rather than one broken source. |

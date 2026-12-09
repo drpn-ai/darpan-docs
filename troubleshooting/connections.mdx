@@ -58,6 +58,7 @@ Setup guide: [Set up Shopify](/guides/setup-shopify).
 | **Credential readable** fails: "The stored access token could not be decrypted." | Enter the access token again and save. |
 | **API version supported** fails | The shop did not serve the saved API version. Check the version and the store address. |
 | Orders older than about 60 days are reported missing from Shopify | The token lacks the `read_all_orders` scope. Without it, Shopify answers a lookup of an older order successfully but with no order, which Darpan can only read as "absent". Grant `read_all_orders` and run again. |
+| A returns run fails: "Order *N* is past Shopify's 60-day read limit and its event *E* gave no order, so its returns were not checked." | Darpan reads a return's order older than 60 days through Shopify's event for the return, and Shopify did not answer it. Run again; if it repeats, tell the Darpan team. See [Returns on orders older than 60 days](/guides/returns-and-exchanges#returns-on-orders-older-than-60-days). |
 | A run fails: "Shopify bulk operation could not start because another bulk operation was still running after N retry attempt(s)." | Another bulk read was still running on the store. Run again once it has finished. |
 | A run fails: "Shopify bulk operation … did not complete after N poll attempt(s)." | Shopify took too long to finish the export. Run a shorter window. |
 | The save is rejected | The store address is not `https`, or does not end in `.myshopify.com`. |
@@ -111,6 +112,8 @@ Darpan saves an SFTP server's key the first time it connects and checks it on ev
 | "The SFTP server host:port presented a different key (…) from the one saved (…), so nothing was sent to it. If the server was replaced on purpose, reset its saved key in SFTP settings." | If you know the server was replaced or rebuilt, search **Ask Darpan** for **Open SFTP Servers**, edit the server, tick **Forget saved key** under **Server key**, and save. The new key is saved on the next connection. If you don't know why the key changed, check with whoever runs the server before you reset it. |
 | The save asks you to enter the password or key again | You changed the host or port. See [Rules every connection follows](#rules-every-connection-follows). Changing the host or port also clears the saved server key. |
 | The connection fails | Check host, port, username, and whether the server expects a password or a private key. |
+| The save is rejected: "SFTP host is not allowed: Host must be a host name or IP address only: no scheme, port or path (the port has its own field)." | The host carries `sftp://`, a `:port` or a `/path`. Enter the bare host, and the port in **Port**. A server saved that way before still runs until you save it again. |
+| A scheduled pickup fails: "SFTP host is not allowed: …" | Darpan checks the host again at every connection. The saved host, or the address it resolves to today, is a loopback or cloud-metadata address. Point the server at its public or private network address. |
 
 ## Database sources
 

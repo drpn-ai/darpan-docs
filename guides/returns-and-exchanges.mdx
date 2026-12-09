@@ -49,7 +49,6 @@ Several kinds of one-sided record are expected, not gaps. Darpan removes them be
 | Whole-order cancellation | A refund on a cancelled order is booked in HotWax as a cancellation, not a return. |
 | Superseded return draft | Shopify keeps every draft return; HotWax books one return per settled outcome. A draft on an order that already has a HotWax return is not a gap. |
 | Cancelled-item refund | A refund for lines that were never shipped is booked as an item cancellation, not a return. |
-| Return on an older order | See [Returns on orders older than 60 days](#returns-on-orders-older-than-60-days). |
 
 Darpan applies these rules before any lookup, so the 5% share a lookup is measured against counts only the records they could not explain. Records still reported missing are then checked one by one with a point lookup, by Shopify refund ID and Shopify return ID. A refund is found by its own ID even on an order older than Shopify's 60-day read limit. Records found that way are dropped. See [Verification passes](/guides/review-results#verification-passes).
 
@@ -59,15 +58,9 @@ A rule only removes a record when the record's own data proves it. Where the evi
 
 ### Returns on orders older than 60 days
 
-A Shopify token without `read_all_orders` cannot read orders older than 60 days. Their returns still appear, but Darpan has to rebuild them from Shopify's return events, and a rebuilt return carries no refund ID to match on.
+A Shopify token without `read_all_orders` cannot read an order older than 60 days by its ID. A return on such an order is still read whole: Darpan reads the order through Shopify's own event for the return, and judges it like any other order. Its refund carries its own ID and is matched to HotWax by it, so it needs no pairing by order and lines.
 
-Darpan pairs each rebuilt return with the HotWax return on the same order and lines instead, before any lookups. A pair needs all of the following:
-
-- The HotWax return was entered no more than 30 days before the Shopify return.
-- Every line the Shopify return touched is covered by a HotWax return line.
-- The HotWax return is not cancelled.
-
-A paired Shopify return is dropped, and the HotWax return is dropped once every one of its lines is accounted for. A rebuilt return that does not pair stays reported. To match these returns by ID instead, give the Shopify token `read_all_orders`. See [Set up Shopify](/guides/setup-shopify).
+If Shopify does not answer the order through its event, the run fails rather than leave the return unchecked: "Order *N* is past Shopify's 60-day read limit and its event *E* gave no order, so its returns were not checked." Run it again; if it repeats, tell the Darpan team.
 
 ## Exchanges
 
@@ -92,11 +85,11 @@ When an orders run compares **Shopify orders** with **HotWax orders**, Darpan al
 
 Each run looks up every exchange left over, 100 order IDs per HotWax request.
 
-An exchange made online adds its new line to the original Shopify order, and Shopify holds that line until the return arrives; HotWax makes the exchange order only then. A Shopify order carries **Return Status** (Shopify's return state for the whole order), so a cause can treat an order held for a return still on its way as expected instead of as not fulfilled.
+An exchange made online adds its new line to the original Shopify order, and Shopify holds that line until the return arrives; HotWax makes the exchange order only then. HotWax completes the original order on its own, so a completed HotWax order's **Completed** field reads `Y` only once each of its exchange orders is completed or cancelled too. Until then it reads `N`, as the Shopify order still waiting on the exchange line does. A Shopify order carries **Return Status** (Shopify's return state for the whole order), so a cause can treat an order held for a return still on its way as expected instead of as not fulfilled.
 
 ## Reading the result
 
-Each check records its counts on the run, in a note that starts **Return presence check:**, **Rebuilt return pairing:**, or **Exchange presence check:**. The notes say what each rule removed and how many exchanges were matched, pending, or in transit, so a count that moved between runs can be traced rather than guessed at.
+Each check records its counts on the run, in a note that starts **Return presence check:** or **Exchange presence check:**. The notes say what each rule removed and how many exchanges were matched, pending, or in transit, so a count that moved between runs can be traced rather than guessed at.
 
 Each check looks up every record it needs, however many. A lookup that fails is asked once more; records it still could not check are named in the run's notes, and an audit check reads **Partial** that morning.
 

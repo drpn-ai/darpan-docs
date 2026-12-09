@@ -75,6 +75,8 @@ When a run's scope has conclusion rules, the result names what each finding most
 - A record's label names its conclusion. Each system's state comes from the conclusion that judged it, and **Evidence** lists the fields the deciding rule tested. A HotWax order or return, or a Shopify return, that was found shows its status and its ids, such as the order name or the return's order.
 - To change what a conclusion reports, edit the run's conclusions or filters from **Run settings**. The run page asks no question about a conclusion for now.
 
+When a conclusion shows records as **Expected**, the result lists them in a quiet **Expected** group of their own (**Expected, so not counted.**), after the findings. No other group, tile or count includes them, and a run whose records are all expected opens on **Run health** and reads **No findings**.
+
 A run whose scope has no conclusion rules shows the difference groups as before.
 
 ### Edit a run's conclusions
@@ -89,10 +91,10 @@ The page lists the conclusions in the order they are tried; the first match wins
 | **Explains** | Which rows it is tried on: **any check**, a side's missing rows, the rules, or every finding. |
 | **When** | The conditions, one per line, joined by "and". All must hold. The plus (**Add a line**) adds one; the trash icon on a line removes it. |
 | **Asks** | The question it answers. |
-| **Shows as** | **Shown** (a finding you see), **Expected** (not a finding; counted as expected), or **Hidden** (not a finding; left out of counts). |
+| **Shows as** | **Shown** (a finding you see), **Expected** (not a finding; listed under **Expected** on the result and left out of every count), or **Hidden** (not a finding; left out of counts). |
 | **Fix** | How you fix it, in your own words. Darpan never writes it. |
 
-The arrows move the open conclusion up or down, and the trash icon deletes it. The plus at the end of the list (**Add conclusion**) adds one. **Unexplained** can show as **Shown** or **Expected**, never **Hidden**.
+The arrows move the open conclusion up or down, and the trash icon deletes it. The plus at the end of the list (**Add conclusion**) adds one. **Unexplained** can show as **Shown** or **Expected**, never **Hidden**; its findings still count when it shows as **Expected**.
 
 A **When** line picks a side and a field (**Pick what to check**, or **Type a path…** for a field the list does not offer), then a test:
 
@@ -133,7 +135,7 @@ Nothing is stored until you choose **Save conclusions**, which saves the whole l
 - **Most Recent**: the latest result.
 - **Previous Results**: earlier results, newest first.
 
-A run that failed, was cancelled or had no data after writing a result file carries a **Failed**, **Cancelled** or **No data** badge on its result, here and on the run page's latest result. Read such a result as incomplete.
+A run that failed, was cancelled, had no data or left records unchecked after writing a result file carries a **Failed**, **Cancelled**, **No data** or **Partial** badge on its result, here and on the run page's latest result. Read such a result as incomplete. A **Partial** run's steps say which records were left unchecked and why; see [Reconciliation runs](/reference/reconciliation-runs#status-interpretation).
 
 A scheduled run's result is named after its saved run: **Open Result:** *run name* in **Ask Darpan**, and on the result page.
 

@@ -97,7 +97,7 @@ The choice is saved on this machine. To use a different tenant for one command, 
 | Command | What it does |
 | --- | --- |
 | `darpan runs` | The saved runs you can start. |
-| `darpan run start <id>` then `darpan run wait <id>` | Start a saved run and wait for it to finish. |
+| `darpan run start <id>` then `darpan run wait <id>` | Start a saved run and wait for it to finish. A run that finished but left some records unchecked (**Partial** in the app) ends the wait as a success, with the note `The run finished, but some records were not checked.` |
 | `darpan result <id>` | A run's result, or only its differences. |
 | `darpan audits` and `darpan report` | Your tenant's audits, and one morning's audit report as the audit page shows it. |
 | `darpan findings list` and `darpan findings show <id>` | Audit findings, filtered and paged; one finding in full. |
