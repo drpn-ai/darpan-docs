@@ -8,17 +8,18 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
-<Update label="v3.9.1" description="December 10, 2026" tags={["Runs", "Audits", "Connections", "Sign-in", "Settings", "CLI"]}>
+<Update label="v3.9.2" description="December 10, 2026" tags={["Runs", "Audits", "Connections", "Sign-in", "Settings", "CLI"]}>
 
 - Queries are now Insights and automations are now Routines. Old links still open them.
 - An insight's schedule can be held to the weekdays you pick, at a time or after an audit or a routine.
 - An audit finding names its order by its Shopify order name, such as #GOR197395235.
 
-Covers 3.9.0 to 3.9.1. With app `v4.8.0` to `v4.8.1` and CLI `0.8.0`.
+Covers 3.9.0 to 3.9.2. With app `v4.8.0` to `v4.8.2` and CLI `0.8.0`.
 
 ### Insights and routines
 
 - Queries are now called Insights, at `/insights`, and automations are now called Routines, at `/routines`. An old address or link opens the new page, and Ask Darpan still finds them by their old names. Emails, chat cards and messages use the new names. See [Insights](/guides/insights) and [Set up a routine](/guides/set-up-a-routine).
+- An insight reads everything an audit keeps about a finding: its statement, check, category and cause codes, its diagnosis, every record with all of its fields, and the finding as its page shows it, with its fix and history. A script can read any field your systems sent, under the name your read gave it. See [Insights reference](/reference/insights).
 - An insight's schedule popup asks **When**: **At a time**, **After an audit** or **After a routine**. **Day** holds any of them to the weekdays you pick; left empty, it runs every day. After an audit or a routine, only a run that ends on a picked day starts it. The **Schedule** fact names the days, such as Mondays and Saturdays after Month close, and so do chat messages. See [Schedule it](/guides/insights#schedule-it).
 
 ### Audits
@@ -38,6 +39,7 @@ Covers 3.9.0 to 3.9.1. With app `v4.8.0` to `v4.8.1` and CLI `0.8.0`.
 
 - The page where you approve a CLI sign-in says how long the CLI stays signed in: 7 days, or 12 hours for darpan-admin. It has no **Deny**: if the request is not yours, close the page, and it expires in 10 minutes. The link to an authenticator code reads **Use authenticator**. See [Sign in](/getting-started/set-up-darpan-cli#sign-in).
 - The welcome email gives where to sign in, the username, the temporary password and the tenant in a small table, and no longer names the role. The new-browser and CLI sign-in emails show their facts the same way, and the password reset email centres its code. See [Create a user and grant access](/guides/manage-users-and-access#create-a-user-and-grant-access).
+- Switching tenant from a link stays switched: the next click or a reload no longer switches back.
 - While Darpan cannot be reached, the sign-in page takes nothing and says so. It opens by itself once Darpan answers, with what you typed still there. See [Login and session](/troubleshooting/login-and-session).
 
 </Update>
