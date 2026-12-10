@@ -1,11 +1,11 @@
 ---
 title: "Set up Shopify"
-description: "Create the Shopify connection used by API-backed reconciliation runs and automations."
+description: "Create the Shopify connection used by API-backed reconciliation runs and routines."
 ---
 
 import ConnectionBin from '/snippets/connection-bin.mdx';
 
-Shopify setup is a one-time task — save the connection once and every reconciliation run or automation that reads Shopify order data can use it from then on.
+Shopify setup is a one-time task — save the connection once and every reconciliation run or routine that reads Shopify order data can use it from then on.
 
 <Note>
 Keep access tokens, customer hostnames, and account-specific values in secure configuration. The docs should describe the sequence, not store credentials.
@@ -51,7 +51,7 @@ Leaving **Access Token** blank keeps the stored token only while **Shop/API URL*
 
 Return to **Open Shopify Settings**. The saved connection should appear on the settings surface.
 
-The connection is ready when a reconciliation run or automation can select Shopify as an API source.
+The connection is ready when a reconciliation run or routine can select Shopify as an API source.
 
 </Step>
 </Steps>
@@ -101,7 +101,7 @@ The same panel appears on HotWax connections and on NetSuite auth profiles and e
 
 ## Remove a connection
 
-On the saved connection's page, choose **Delete Shopify config** and confirm. Only the tenant that owns the connection can delete it, and not while it is shared with other tenants. Stop sharing it first. Darpan pauses the automations that read the connection but does not check saved runs, so check which runs depend on it before you delete it.
+On the saved connection's page, choose **Delete Shopify config** and confirm. Only the tenant that owns the connection can delete it, and not while it is shared with other tenants. Stop sharing it first. Darpan pauses the routines that read the connection but does not check saved runs, so check which runs depend on it before you delete it.
 
 <ConnectionBin />
 

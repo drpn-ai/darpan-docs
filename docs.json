@@ -55,13 +55,13 @@
             "pages": [
               "guides/audits",
               "guides/audit-report",
-              "guides/queries"
+              "guides/insights"
             ]
           },
           {
             "group": "Schedules & alerts",
             "pages": [
-              "guides/setup-automation",
+              "guides/set-up-a-routine",
               "guides/peak-periods-and-sync-pulse",
               "guides/run-completion-alerts"
             ]
@@ -88,8 +88,8 @@
               "reference/file-formats",
               "reference/schema-model",
               "reference/composite-matching-keys",
-              "reference/queries",
-              "reference/query-functions",
+              "reference/insights",
+              "reference/insight-functions",
               "reference/auth-and-access"
             ]
           },
@@ -102,8 +102,8 @@
               "troubleshooting/connections",
               "troubleshooting/reconciliation-runs",
               "troubleshooting/audits",
-              "troubleshooting/automations-and-alerts",
-              "troubleshooting/queries"
+              "troubleshooting/routines-and-alerts",
+              "troubleshooting/insights"
             ]
           }
         ]
@@ -208,6 +208,30 @@
     {
       "source": "/guides/configure-ai",
       "destination": "/guides/audits#the-audit-agent"
+    },
+    {
+      "source": "/guides/queries",
+      "destination": "/guides/insights"
+    },
+    {
+      "source": "/guides/setup-automation",
+      "destination": "/guides/set-up-a-routine"
+    },
+    {
+      "source": "/reference/queries",
+      "destination": "/reference/insights"
+    },
+    {
+      "source": "/reference/query-functions",
+      "destination": "/reference/insight-functions"
+    },
+    {
+      "source": "/troubleshooting/automations-and-alerts",
+      "destination": "/troubleshooting/routines-and-alerts"
+    },
+    {
+      "source": "/troubleshooting/queries",
+      "destination": "/troubleshooting/insights"
     }
   ]
 }

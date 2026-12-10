@@ -5,39 +5,39 @@ description: "Send finished reconciliation runs to named Google Chat or Slack de
 
 A run that fails at 3am is only a problem if nobody finds out until morning. Run-completion alerts close that gap: when a run reaches any final state — succeeded, failed, cancelled, or nothing-to-compare — Darpan posts a summary to chat with the counts that matter and a link straight to the result.
 
-Alerts are built around a **registry of named chat spaces** for the tenant. A space posts to Google Chat or to Slack; the rest of Darpan does not care which. An automation points at one space permanently. Anyone watching a run can point that single run at their own space with **Notify me**, without touching tenant settings or interrupting anyone else's alerts.
+Alerts are built around a **registry of named chat spaces** for the tenant. A space posts to Google Chat or to Slack; the rest of Darpan does not care which. A routine points at one space permanently. Anyone watching a run can point that single run at their own space with **Notify me**, without touching tenant settings or interrupting anyone else's alerts.
 
 ## How the flow works
 
-1. A run finishes. This applies to a run started manually and to a run started by an [automation](/guides/setup-automation).
-2. Darpan collects the destinations for that run: the automation's linked chat space, plus one space for each person who subscribed with **Notify me**.
+1. A run finishes. This applies to a run started manually and to a run started by an [routine](/guides/set-up-a-routine).
+2. Darpan collects the destinations for that run: the routine's linked chat space, plus one space for each person who subscribed with **Notify me**.
 3. That list is deduplicated, then filtered to spaces that are active, still deliverable, and belong to the run's own tenant. One space subscribed by three people receives one message.
 4. Darpan classifies the result, writes the message, and posts it to each surviving destination.
 
-A run of an audit's check is the exception: it posts nothing of its own, to its automation's space or to **Notify me**, whether it finished, did not run, or had a quiet day. The audit's update after each run reports its checks, and Darpan still gets their warnings and errors. See [Audit settings](/guides/audits#audit-settings).
+A run of an audit's check is the exception: it posts nothing of its own, to its routine's space or to **Notify me**, whether it finished, did not run, or had a quiet day. The audit's update after each run reports its checks, and Darpan still gets their warnings and errors. See [Audit settings](/guides/audits#audit-settings).
 
 A run never fails because an alert could not be sent. If a webhook is unreachable or a Slack channel rejects the post, the result is still saved and viewable in the app. Each run notifies at most once, even if several stages report completion.
 
 <Note>
-Alerts fire on final states, not only success, because silence would look the same as success. A run that fails is the exception: it sends one plain line, and its error goes to the Darpan team. See [When an automation run does not run](#when-an-automation-run-does-not-run) and [When a saved run you started fails](#when-a-saved-run-you-started-fails).
+Alerts fire on final states, not only success, because silence would look the same as success. A run that fails is the exception: it sends one plain line, and its error goes to the Darpan team. See [When a routine run does not run](#when-a-routine-run-does-not-run) and [When a saved run you started fails](#when-a-saved-run-you-started-fails).
 </Note>
 
-## When an automation run does not run
+## When a routine run does not run
 
-An automation run that does not run never posts its error to your chat spaces, and no error or warning reaches a client chat room. That covers a run that fails, one that gives up after its retries, one whose rules could not run, and one where a side read no records, or kept none after its filters, while the other side read some. The error goes to the Darpan team, which is alerted and works on the fix. A **Notify me** space gets one plain line instead:
+A routine run that does not run never posts its error to your chat spaces, and no error or warning reaches a client chat room. That covers a run that fails, one that gives up after its retries, one whose rules could not run, and one where a side read no records, or kept none after its filters, while the other side read some. The error goes to the Darpan team, which is alerted and works on the fix. A **Notify me** space gets one plain line instead:
 
 "*name* did not run this morning. Darpan has been alerted and is working on a fix."
 
-- The automation's own chat space is never posted a run error; only **Notify me** gets the line, on any run, scheduled or started by hand.
-- An automation behind an audit's checks posts nothing, not even the **Notify me** line. The audit update's email says which checks did not run; its chat card does not. See [Audit settings](/guides/audits#audit-settings).
+- The routine's own chat space is never posted a run error; only **Notify me** gets the line, on any run, scheduled or started by hand.
+- A routine behind an audit's checks posts nothing, not even the **Notify me** line. The audit update's email says which checks did not run; its chat card does not. See [Audit settings](/guides/audits#audit-settings).
 
 A failed run's page still shows its full error.
 
-An automation run where both sides read nothing is a quiet day, not an error. So is one where a side read nothing and the other kept nothing after its filters, such as a store's run on a day the store was closed. A side that kept nothing the morning after it kept some is a quiet day too; on the second morning in a row it is an error. A quiet day posts one plain line where a finished run posts, the automation's chat space and each **Notify me** space, once, unless the run is an audit's check, which posts nothing:
+A routine run where both sides read nothing is a quiet day, not an error. So is one where a side read nothing and the other kept nothing after its filters, such as a store's run on a day the store was closed. A side that kept nothing the morning after it kept some is a quiet day too; on the second morning in a row it is an error. A quiet day posts one plain line where a finished run posts, the routine's chat space and each **Notify me** space, once, unless the run is an audit's check, which posts nothing:
 
 "*name* · *day*: nothing to compare (*system* *kept*, *system* *kept*)"
 
-The day is the run's window in the automation's time zone, and each count is what that side kept, for example "Daily Return Reconciliation · Nov 26: nothing to compare (HotWax 0, Shopify 0)". A run that rechecks findings by key posts nothing.
+The day is the run's window in the routine's time zone, and each count is what that side kept, for example "Daily Return Reconciliation · Nov 26: nothing to compare (HotWax 0, Shopify 0)". A run that rechecks findings by key posts nothing.
 
 ## When a saved run you started fails
 
@@ -183,7 +183,7 @@ Repeat for each destination. Each column heading shows the space's chat product 
 
 There are three ways a run alert reaches a space, and they stack.
 
-**An automation's linked space.** When you create or edit an [automation](/guides/setup-automation), the chat-space step offers **My default space (&lt;name&gt;)**, any other active space, a new space, or none. Every run that automation starts reports to the space it is linked to. An automation can link only a space of its own tenant: saving one that names another tenant's space, or an inactive one, is refused with **Chat space '…' was not found or is inactive.**
+**A routine's linked space.** When you create or edit an [routine](/guides/set-up-a-routine), the chat-space step offers **My default space (&lt;name&gt;)**, any other active space, a new space, or none. Every run that routine starts reports to the space it is linked to. A routine can link only a space of its own tenant: saving one that names another tenant's space, or an inactive one, is refused with **Chat space '…' was not found or is inactive.**
 
 **Your personal default.** In **User Settings**, the **Notifications** card sets which space your own alerts go to. This is a personal preference — it needs no tenant write access, and it does not change anyone else's alerts. A default pointing at a space that was deleted or deactivated reads as not configured.
 
@@ -198,27 +198,27 @@ There are three ways a run alert reaches a space, and they stack.
 Run alerts are not the only thing that posts to a chat space. A space can also receive:
 
 - An audit's update after each run, when the audit's settings pick it under **Chat space**. See [Audits](/guides/audits#audit-settings).
-- A query's summary, when its schedule posts to it. See [Queries](/guides/queries#schedule-it).
-- Tenant-wide streak messages, when the **Streaks** row on the Notifications page points to it. A streak one automation earns posts to that automation's own space.
+- An insight's summary, when its schedule posts to it. See [Insights](/guides/insights#schedule-it).
+- Tenant-wide streak messages, when the **Streaks** row on the Notifications page points to it. A streak one routine earns posts to that routine's own space.
 
 ## Email a run
 
-An automation can also email each finished run, beside its chat card. A Tenant admin picks the addresses on the automation's dashboard under **Run email**; see [Email each run](/guides/setup-automation#email-each-run). The email carries the card's words and the run's link, and a quiet day sends its one line. A run that did not run is never emailed, and an address whose Darpan account is disabled is never mailed. An automation behind an audit's checks is emailed by its audit, once per audit run.
+A routine can also email each finished run, beside its chat card. A Tenant admin picks the addresses on the routine's dashboard under **Run email**; see [Email each run](/guides/set-up-a-routine#email-each-run). The email carries the card's words and the run's link, and a quiet day sends its one line. A run that did not run is never emailed, and an address whose Darpan account is disabled is never mailed. A routine behind an audit's checks is emailed by its audit, once per audit run.
 
 ## Expected result
 
-Every finished run reports to its automation's space, and to the space of anyone who asked to be notified, apart from an audit's checks, which its audit's update reports. The message opens with what happened rather than a wall of counts, and a failure surfaces in chat with a one-click path to the result in the right tenant.
+Every finished run reports to its routine's space, and to the space of anyone who asked to be notified, apart from an audit's checks, which its audit's update reports. The message opens with what happened rather than a wall of counts, and a failure surfaces in chat with a one-click path to the result in the right tenant.
 
 ## Turning alerts off
 
-Deactivate the space from its edit button on the Notifications page (**Deactivate space**) to stop messages while keeping the configuration. A space that posts through a webhook can be deactivated even when its webhook is missing or no longer works; to use **Activate space** on it again, give it a valid webhook. Alternatively, unlink the automation from its space, or clear your personal default.
+Deactivate the space from its edit button on the Notifications page (**Deactivate space**) to stop messages while keeping the configuration. A space that posts through a webhook can be deactivated even when its webhook is missing or no longer works; to use **Activate space** on it again, give it a valid webhook. Alternatively, unlink the routine from its space, or clear your personal default.
 
-A space that nothing references can be deleted outright. A space still referenced by an automation or a subscription must be deactivated instead — Darpan refuses the delete rather than silently breaking the automation pointing at it.
+A space that nothing references can be deleted outright. A space still referenced by a routine or a subscription must be deactivated instead — Darpan refuses the delete rather than silently breaking the routine pointing at it.
 
 Choosing **Disconnect** on a Slack workspace follows the same rule. Darpan refuses while chat spaces still post through it and names them, because a silent disconnect would leave those destinations resolving to nothing and the tenant would learn about it from missing notifications. Repoint or delete those spaces first.
 
 ## Troubleshooting
 
-Alerts that never arrive, spaces that will not save or delete, and Slack refusals: [Alert never arrived](/troubleshooting/automations-and-alerts#alert-never-arrived).
+Alerts that never arrive, spaces that will not save or delete, and Slack refusals: [Alert never arrived](/troubleshooting/routines-and-alerts#alert-never-arrived).
 
 See [Manage tenant settings](/guides/manage-tenant-settings) for the full tenant settings surface and [Author reconciliation rules](/guides/author-rules) for the rules that produce the mismatches these alerts report.

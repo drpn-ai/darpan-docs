@@ -28,7 +28,7 @@ Confirm:
 
 ## Steps
 
-1. From **Ask Darpan**, open **Run Reconciliation**.
+1. From **Ask Darpan**, open **Start a Run**.
 2. At **Select a Run**, choose the saved run. Opening the page from a run skips this card.
 3. If Darpan asks, confirm the first and second systems for the run.
 4. When a side reads from an API or a database, answer **Which time period should we use?** with **Previous Day**, **Previous Week**, **Month to Date**, or **Custom Dates**. Each of the first three names the dates it covers; **Custom Dates** opens **Select custom dates**, a calendar for the start and end date. See [Run window](/reference/reconciliation-runs#run-window).
@@ -83,9 +83,9 @@ A successful run creates saved output that can be opened from result, history, o
 
 Use a saved run when the same comparison will happen again. Saved runs keep setup stable so the next execution can focus on fresh source data and reviewable output.
 
-Use **Create Reconciliation Flow** when the setup itself is still being defined. Use **Open Runs Settings** when the setup exists but needs a name, schema, source, or rule update before the next run.
+Use **Create Sync Run** when the setup itself is still being defined. Use **Open Runs Settings** when the setup exists but needs a name, schema, source, or rule update before the next run.
 
-Use [Set up an automation](/guides/setup-automation) when the saved run should execute on demand or on a recurring schedule.
+Use [Set up a routine](/guides/set-up-a-routine) when the saved run should execute on demand or on a recurring schedule.
 
 <Warning>
 If a run completes with zero matches, do not assume the data is clean. Check join keys, source identifiers, schema selection, and file encoding.

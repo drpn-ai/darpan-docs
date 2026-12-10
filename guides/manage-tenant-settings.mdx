@@ -53,7 +53,7 @@ Select the timezone for the tenant and save. Use the timezone that operators exp
 
 The tenant timezone leads: when it is set, everyone on the tenant sees times in it, whatever their personal setting. See [Timezones and how dates resolve](#timezones-and-how-dates-resolve) below.
 
-Changing it does not move existing automations. Each automation keeps the zone it was saved with; see [Set up an automation](/guides/setup-automation#timezone). An audit with no zone of its own is different: it uses the tenant's zone for its schedule and its day window.
+Changing it does not move existing routines. Each routine keeps the zone it was saved with; see [Set up a routine](/guides/set-up-a-routine#timezone). An audit with no zone of its own is different: it uses the tenant's zone for its schedule and its day window.
 
 </Step>
 <Step title="Register chat spaces">
@@ -66,14 +66,14 @@ The page is a grid. Each column is a chat space, with its chat product (Google C
 Webhook URLs are stored in clear text and returned to members of the tenant who can read its chat spaces. Anyone holding the URL can post into the space. If one leaks, create a new webhook in the chat product and update the space.
 </Warning>
 
-Automations link to a space, and individual users pick one of these spaces as their personal default. The same spaces receive an audit's update after each run, a scheduled query's summary, and streaks.
+Routines link to a space, and individual users pick one of these spaces as their personal default. The same spaces receive an audit's update after each run, a scheduled insight's summary, and streaks.
 
-To choose where tenant-wide streak messages go, set the dot on the **Streaks** row to a space, or to **Nowhere** to send none. A streak one automation earns posts to that automation's own space. For the end-to-end alert flow, see [Run-completion alerts](/guides/run-completion-alerts).
+To choose where tenant-wide streak messages go, set the dot on the **Streaks** row to a space, or to **Nowhere** to send none. A streak one routine earns posts to that routine's own space. For the end-to-end alert flow, see [Run-completion alerts](/guides/run-completion-alerts).
 
 </Step>
 <Step title="Verify the change">
 
-Return to **Open Tenant Settings** and confirm the timezone, and open **Notifications** to confirm the registered spaces. For notification changes, run a small saved reconciliation or automation test when the team needs proof that messages are delivered.
+Return to **Open Tenant Settings** and confirm the timezone, and open **Notifications** to confirm the registered spaces. For notification changes, run a small saved reconciliation or routine test when the team needs proof that messages are delivered.
 
 </Step>
 </Steps>
@@ -90,7 +90,7 @@ The tenant leads because reconciliation dates describe the tenant's business day
 
 This affects more than formatting. Run date windows and API day ranges are anchored to midnight in the resolved timezone. Set the tenant timezone to the one your operations actually run on.
 
-Scheduled automations are the exception: each one runs in its own saved zone. See [Set up an automation](/guides/setup-automation#timezone). An audit with no zone of its own runs in the tenant's zone; see [Audits](/guides/audits#audit-settings).
+Scheduled routines are the exception: each one runs in its own saved zone. See [Set up a routine](/guides/set-up-a-routine#timezone). An audit with no zone of its own runs in the tenant's zone; see [Audits](/guides/audits#audit-settings).
 
 Times in the app carry no zone code. Rest on one and Tara names its zone and offset. A run's date window is shown in the zone the run was anchored in, which can differ from the resolved zone above, and Tara gives the exact instants the run covered.
 
@@ -160,9 +160,9 @@ Config history lists versions of the tenant's audit config, every audit together
 
 Choose an older version to **Restore** it. Restoring and keeping a version need tenant edit access; others can read the list.
 
-## Queries
+## Insights
 
-Queries have their own page: **Queries** on the Dashboard, or in Cmd+K. A query is a read over what the tenant's audits keep and a JEXL script that answers a question, which a schedule can email every day. See [Queries](/guides/queries).
+Insights have their own page: **Insights** on the Dashboard, or in Cmd+K. An insight is a read over what the tenant's audits keep and a JEXL script that answers a question, which a schedule can email every day. See [Insights](/guides/insights).
 
 ## Share a source configuration with another tenant
 
@@ -174,7 +174,7 @@ Sharing is set on the connection itself, not in Tenant Settings. Open the Shopif
 | --- | --- |
 | You cannot save tenant settings | Confirm you are a Tenant Admin for the active tenant. Tenant Users can view tenant data and run reconciliation but cannot edit tenant settings. |
 | The wrong tenant changed | Switch to the intended tenant from **User Settings**, then review **Open Tenant Settings** again. |
-| A space is registered but no message arrives | Confirm the space is active and still has a webhook, and that an automation is linked to it or someone subscribed with **Notify me**. Registering a space does not by itself route any run to it. |
-| A space cannot be deleted | An automation, a query schedule or an active run subscription still references it. Deactivate it instead. |
+| A space is registered but no message arrives | Confirm the space is active and still has a webhook, and that a routine is linked to it or someone subscribed with **Notify me**. Registering a space does not by itself route any run to it. |
+| A space cannot be deleted | A routine, an insight schedule or an active run subscription still references it. Deactivate it instead. |
 | You do not see **API keys** | Only Tenant Admins of the active tenant see the section. Check the active tenant in **User Settings**, or ask a Tenant Admin. |
 | Timestamps differ between two people on the same tenant | The tenant has no timezone set, so each person's **User Settings** timezone applies. Set the tenant timezone. |

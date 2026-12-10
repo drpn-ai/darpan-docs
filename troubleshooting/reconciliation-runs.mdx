@@ -84,7 +84,7 @@ Every run applies a side's filters, yours and the ones its source sets aside by 
 | The side's "records are not top-level" | The side's record root is not the top-level `records`, or a key field runs through a nested list. | Point the side at top-level records and key it on fields of the record itself. Or remove the side's filters. |
 | The connector's "Keep lines ... are not loaded" | The instance was upgraded without loading the release's upgrade data. | Ask a Darpan admin to load the upgrade data, then run again. |
 
-A scheduled run that fails this way is not retried, because a retry would fail the same way. Fix the setup, then let the next scheduled run go or start it from the automation.
+A scheduled run that fails this way is not retried, because a retry would fail the same way. Fix the setup, then let the next scheduled run go or start it from the routine.
 
 ## A run reads Partial
 
@@ -95,7 +95,7 @@ Check:
 - The step's message, which says which records and why.
 - The connection the step names. See [Connections](/troubleshooting/connections).
 
-The Darpan team is told on its own channel. The run's chat message says only that it finished, but not cleanly. A **Partial** run does not end an automation's clean streak. Its counts are only what the run could check, so run it again once the cause is fixed. `darpan run wait` treats it as finished and adds the note `The run finished, but some records were not checked.`
+The Darpan team is told on its own channel. The run's chat message says only that it finished, but not cleanly. A **Partial** run does not end a routine's clean streak. Its counts are only what the run could check, so run it again once the cause is fixed. `darpan run wait` treats it as finished and adds the note `The run finished, but some records were not checked.`
 
 ## Verification pass skipped
 

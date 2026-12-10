@@ -1,16 +1,16 @@
 ---
-title: "Query functions"
-description: "What a Darpan query's script can call: the fn: functions, the JEXL built-ins, the result it returns, and the limits on every run."
+title: "Insight functions"
+description: "What a Darpan insight's script can call: the fn: functions, the JEXL built-ins, the result it returns, and the limits on every run."
 ---
 
-A query's script reads `input` and returns one value. It can call the `fn:` functions on this page and JEXL's own built-ins, and nothing else: no method calls on values, no clock, no randomness, no network, so the same input always gives the same result. The script language comes from the [moqui-jexl](https://github.com/drpn-ai/moqui-jexl) component, which Darpan runs from 3.4.0. Before 3.4.0 the prefix was `d:`.
+An insight's script reads `input` and returns one value. It can call the `fn:` functions on this page and JEXL's own built-ins, and nothing else: no method calls on values, no clock, no randomness, no network, so the same input always gives the same result. The script language comes from the [moqui-jexl](https://github.com/drpn-ai/moqui-jexl) component, which Darpan runs from 3.4.0. Before 3.4.0 the prefix was `d:`.
 
 ## What the script gets
 
 - `input.<name>`: the rows each input of the read returned, a list of maps. Dates arrive as ISO-8601 text, for example `2026-11-20T10:00:00Z`.
 - `input.run`: `date` and `timeZone` of the run.
 
-What a read may name is in [Queries](/reference/queries#what-a-query-may-read).
+What a read may name is in [Insights](/reference/insights#what-an-insight-may-read).
 
 ## The fn: functions
 
@@ -67,7 +67,7 @@ At most 5 files, sent as CSV (UTF-8 with a byte order mark; a text cell that cou
 
 ## Limits
 
-Every query runs with the `QUERY` profile. A run stops with an error when it passes a limit; the error names the limit and, where there is one, the line.
+Every insight runs with the `QUERY` profile. A run stops with an error when it passes a limit; the error names the limit and, where there is one, the line.
 
 | Limit | Value |
 | --- | --- |
@@ -93,4 +93,4 @@ for (var f : input.findings) { fn:push(rows, [f.recordKey, f.headline, f.firstFo
   'files': [{ 'name': 'findings.csv', 'columns': ['record', 'headline', 'first found'], 'rows': rows }] }
 ```
 
-For how the backend runs a query (the sandbox, the read sources, schedules and deliveries), see [Tenant queries](https://developers.drpn.ai/backend/tenant-queries) on the developer site.
+For how the backend runs an insight (the sandbox, the read sources, schedules and deliveries), see [Tenant queries](https://developers.drpn.ai/backend/tenant-queries) on the developer site.

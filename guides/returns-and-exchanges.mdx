@@ -66,7 +66,7 @@ If Shopify does not answer the order through its event, the run fails rather tha
 
 An exchange in Shopify becomes a separate exchange order in HotWax, carrying the same Shopify order ID as the original. A run on HotWax **Orders** sets exchange orders aside before the compare, so they do not show up as extra orders in an orders run.
 
-To compare exchange orders too, turn on **Keep exchange orders** when you set up the HotWax side. It is the last card, **Which options should … use?**, and it is off by default. On a run you already made, switch it in **Read options** on the run's **Ruleset Manager**; the switch saves the run at once. An automation reads the change after **Sync**. A check that every order HotWax approves reaches NetSuite uses it, so a missing exchange order is reported there once. The **Exchange order** field still tells them apart on the rules board.
+To compare exchange orders too, turn on **Keep exchange orders** when you set up the HotWax side. It is the last card, **Which options should … use?**, and it is off by default. On a run you already made, switch it in **Read options** on the run's **Ruleset Manager**; the switch saves the run at once. A routine reads the change after **Sync**. A check that every order HotWax approves reaches NetSuite uses it, so a missing exchange order is reported there once. The **Exchange order** field still tells them apart on the rules board.
 
 When an orders run compares **Shopify orders** with **HotWax orders**, Darpan also runs an exchange presence check:
 
@@ -100,4 +100,4 @@ When a record is reported:
 
 ## Next step
 
-Schedule the run in [Set up an automation](/guides/setup-automation). Scheduled runs apply the same checks as a manual run.
+Schedule the run in [Set up a routine](/guides/set-up-a-routine). Scheduled runs apply the same checks as a manual run.

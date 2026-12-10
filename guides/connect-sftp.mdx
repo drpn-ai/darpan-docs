@@ -5,7 +5,7 @@ description: "Create or maintain an SFTP connection record."
 
 import ConnectionBin from '/snippets/connection-bin.mdx';
 
-An SFTP connection is a one-time record. Set it up once, and every automation that picks up files from that server can use it without re-entering credentials.
+An SFTP connection is a one-time record. Set it up once, and every routine that picks up files from that server can use it without re-entering credentials.
 
 ## Before you start
 
@@ -14,7 +14,7 @@ Confirm these values with the server owner:
 - Host and port
 - Username
 - Password, private key, or both
-- The remote folders and file paths automations will read from
+- The remote folders and file paths routines will read from
 
 ## Create the connection
 
@@ -55,7 +55,7 @@ If the server was replaced or rebuilt on purpose, tick **Forget saved key** and 
 
 ## Validation
 
-SFTP servers have no connection diagnostics button. After saving, create a test automation with **SFTP scheduled file pickup** that reads a known file from the server, and use **Run automation now**. If it fails, check the remote path, the password or key, and whether the Darpan deployment can reach the host. [Connections troubleshooting](/troubleshooting/connections#sftp) covers a changed server key and other SFTP failures.
+SFTP servers have no connection diagnostics button. After saving, create a test routine with **SFTP scheduled file pickup** that reads a known file from the server, and use **Run routine now**. If it fails, check the remote path, the password or key, and whether the Darpan deployment can reach the host. [Connections troubleshooting](/troubleshooting/connections#sftp) covers a changed server key and other SFTP failures.
 
 <Warning>
 Private keys, passwords, and customer hostnames belong in secure configuration, not public docs.
@@ -63,8 +63,8 @@ Private keys, passwords, and customer hostnames belong in secure configuration, 
 
 ## Expected result
 
-The connection appears on the **SFTP Servers** page (**Open SFTP Servers**) and can be selected in any automation that uses **SFTP scheduled file pickup**. Runs built in **Create Run** do not read SFTP.
+The connection appears on the **SFTP Servers** page (**Open SFTP Servers**) and can be selected in any routine that uses **SFTP scheduled file pickup**. Runs built in **Create Run** do not read SFTP.
 
 ## Next step
 
-Use the connection in [Set up an automation](/guides/setup-automation).
+Use the connection in [Set up a routine](/guides/set-up-a-routine).

@@ -9,7 +9,7 @@ Darpan access is session-based: a user signs in, gets a session, and works insid
 
 A user can belong to more than one tenant. The active tenant decides which records they read and write, and permissions are checked for that tenant, so the same person can hold different roles in different tenants. Another tenant's record ID answers exactly like a missing one.
 
-Confirm the active tenant before saving settings, connections, schemas, saved runs, or automations.
+Confirm the active tenant before saving settings, connections, schemas, saved runs, or routines.
 
 ## Roles
 
@@ -19,7 +19,7 @@ Darpan seeds six permission groups. Two are Darpan-wide; the four tenant roles a
 | --- | --- |
 | Super admin | Everything a Darpan admin has, and the admin app, where tenants, users, memberships, and CLI and AI access are managed. Receives the audit run emails. |
 | Darpan admin | Works in every tenant as a tenant admin without a membership: sees and edits each tenant's data, uses the CLI without a grant, and has AI access where the agent is on. Edits settings shared by every tenant on the instance, such as AI configuration. Does not use the admin app. |
-| Tenant admin | Views, runs, creates, updates, and deletes the tenant's data, and talks to the audit agent. Only a tenant admin shares a configuration with another tenant, changes who gets an audit's or an automation's run email, schedules a query, and creates GraphQL agent keys for the tenant. |
+| Tenant admin | Views, runs, creates, updates, and deletes the tenant's data, and talks to the audit agent. Only a tenant admin shares a configuration with another tenant, changes who gets an audit's or a routine's run email, schedules an insight, and creates GraphQL agent keys for the tenant. |
 | Company editor | Views, runs, creates, updates, and deletes the tenant's data, and talks to the audit agent, without the tenant-admin-only actions above. |
 | Tenant user | Views tenant pages, uploads files, and runs: plays an audit, resolves a finding or re-checks all of them, starts a saved run, a one-off comparison or a reconciliation. Saves and deletes connections (NetSuite, Shopify, HotWax, SFTP and database). Cannot change other setup or talk to the audit agent. |
 | Company view only | Views tenant data. Cannot run or change anything, except to acknowledge an audit finding or a run's record and send Darpan feedback on a finding, which every role can do. |

@@ -1,11 +1,11 @@
 ---
-title: "Queries"
-description: "What a query may read, the read format, what a script returns, schedules and deliveries, run statuses, and the limits on every run."
+title: "Insights"
+description: "What an insight may read, the read format, what a script returns, schedules and deliveries, run statuses, and the limits on every run."
 ---
 
-A query is a read over what a tenant's audits keep, plus a JEXL script that turns the rows into a summary and CSV files. For the workflow, see [Queries](/guides/queries).
+An insight is a read over what a tenant's audits keep, plus a JEXL script that turns the rows into a summary and CSV files. For the workflow, see [Insights](/guides/insights).
 
-## What a query may read
+## What an insight may read
 
 | Source | Names | Rows |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ A query is a read over what a tenant's audits keep, plus a JEXL script that turn
 | `auditReport` | `auditId`, `part` | An audit's latest morning, one `part` per input: `run` (one row: audit, period, date, time zone, window with `windowThruDate` exclusive), `statements` (one row per statement the report shows: text, category, priority, status, fix, and `checks`, each with `savedRunId`, status, compared counts, window and `settledThru`), or `findings` (its open findings of any period and those fixed that morning, with `records`, `history`, cause, priority and `fixAction` filled in for the record). `allowanceDays` (`{checkId: days}`, 0 to 31) moves a check's `settledThru` back from its window's end. No `window`. |
 | `auditFindings` | `auditId` | One row per finding of an audit, open ones unless the input sets `includeClosed`. Fields: `statement`, `check`, `recordKey`, `period`, `state`, `headline`, `firstFoundDate`, `lastSeenDate`, `timesSeen`, `expectedAmount`, `actualAmount`, `differenceAmount`, `currencyUomId`, `conclusion`, `closedStamp`, and from the finding's records (the first that has each, as the finding page shows them): `orderName`, `sku`, `location`, `locationName`, and `backorderedItems` (the NetSuite order's backordered lines, a list of `{sku, quantity}`). |
 
-A query never reads a system live, never widens what a dataset keeps, and never reads another tenant's dataset, run or audit. Dates reach the script as ISO-8601 text.
+An insight never reads a system live, never widens what a dataset keeps, and never reads another tenant's dataset, run or audit. Dates reach the script as ISO-8601 text.
 
 ## The read
 
@@ -46,30 +46,30 @@ A script returns nothing (nothing is sent), or:
 { 'summary': '3 orders are late', 'files': [ { 'name': 'late.csv', 'columns': ['order', 'days'], 'rows': [['SO-1', 3]] } ] }
 ```
 
-A bare text or number is a summary. Files are sent as CSV. The script language and its `fn:` functions are on [Query functions](/reference/query-functions).
+A bare text or number is a summary. Files are sent as CSV. The script language and its `fn:` functions are on [Insight functions](/reference/insight-functions).
 
 ## Schedules
 
 | Part | Behaviour |
 | --- | --- |
-| When | One of three. **Daily at** a time, on the tenant's clock; a schedule saved with a cron outside the app reads as **Cron** *expression*. **After an audit** (`afterAuditId`): once each time that audit's run is done, after its last check finishes, the moment its run update would go out; a later play of the audit runs it again. **After a run automation** (`afterAutomationId`): once each time that automation's run ends complete, every window done or with no data; a failed or cancelled run does not start it, and an automation behind an audit's checks is reached through its audit instead. A save that leaves when it runs unchanged keeps it. |
-| Owner | Whoever saved it, or last saved its query. It reads and sends as them. Only the owner can **Send now**. |
+| When | One of three. **Daily at** a time, on the tenant's clock; a schedule saved with a cron outside the app reads as **Cron** *expression*. **After an audit** (`afterAuditId`): once each time that audit's run is done, after its last check finishes, the moment its run update would go out; a later play of the audit runs it again. **After a routine** (`afterAutomationId`): once each time that routine's run ends complete, every window done or with no data; a failed or cancelled run does not start it, and a routine behind an audit's checks is reached through its audit instead. A save that leaves when it runs unchanged keeps it. |
+| Owner | Whoever saved it, or last saved its insight. It reads and sends as them. Only the owner can **Send now**. |
 | Owner check | At every run the owner must be a current member and a Tenant admin of the tenant (or a Darpan admin). Otherwise the run is **Owner can no longer send it** and the schedule switches off. |
-| Who may schedule | A Tenant admin. Writing, running and saving a query needs Tenant admin or Company editor; once it has a schedule, changing or deleting it needs a Tenant admin. |
-| One at a time | A tenant's queries run one after another. Queries wait while reconciliation runs are queued or at their cap, while the server is busy, and on an instance whose scheduled jobs are switched off. |
+| Who may schedule | A Tenant admin. Writing, running and saving an insight needs Tenant admin or Company editor; once it has a schedule, changing or deleting it needs a Tenant admin. |
+| One at a time | A tenant's insights run one after another. Insights wait while reconciliation runs are queued or at their cap, while the server is busy, and on an instance whose scheduled jobs are switched off. |
 | Recipients | Up to 50 email addresses (**Email to** and **Cc** together), each a real address. A chat space must be the tenant's and switched on. A webhook's destination must be active and its connection the tenant's and switched on. |
-| Restore and import | A config restore or import that creates or changes a query switches its schedules off. |
-| **Preview send** | Runs the saved query now, as you, and says what it would send and where: the summary, then each file's name, row count, header and first 5 rows. Nothing is sent or recorded. Any Tenant admin can preview. |
+| Restore and import | A config restore or import that creates or changes an insight switches its schedules off. |
+| **Preview send** | Runs the saved insight now, as you, and says what it would send and where: the summary, then each file's name, row count, header and first 5 rows. Nothing is sent or recorded. Any Tenant admin can preview. |
 
 ## Deliveries
 
 | Delivery | Sends | Notes |
 | --- | --- | --- |
 | Email | The summary in the body and every file attached as CSV, from Darpan's support address. | Any address. Each file an email carried is logged with its recipients. Past 20 MB of files in all, the email goes without them and says they were too big to attach. |
-| Chat space | The query's name and summary, and which files go by email to how many people. | Never the files. The space must be the tenant's and switched on. |
+| Chat space | The insight's name and summary, and which files go by email to how many people. | Never the files. The space must be the tenant's and switched on. |
 | Webhook | The script's `data` as JSON, in one POST. | `webhook`: `destinationId` (a destination definition, such as `OMS_NETSUITE_RECON_REPORT_POST_V1`), the tenant's own connection by its id (`omsRestSourceConfigId`, `shopifyAuthConfigId` or `nsAuthConfigId`), and an optional `stamp` (`{"path.to.field": "queryId" \| "queryRunId" \| "scheduleId" \| "sentAt"}`). The destination's address starts with the connection's own, so its key goes nowhere else. Checked at save and at every post. A non-2xx answer fails the delivery with the start of the answer, keys masked. Up to 10 MB. Each post is logged. Set it through the API or CLI; a save without `webhook` keeps it, `{}` removes it. |
 
-Each delivery succeeds or fails on its own. Notifications lists a query schedule that posts to chat as one row; moving it needs a Tenant admin, and it cannot be moved to no space (switch it off instead).
+Each delivery succeeds or fails on its own. Notifications lists an insight schedule that posts to chat as one row; moving it needs a Tenant admin, and it cannot be moved to no space (switch it off instead).
 
 ## Run statuses
 
@@ -78,10 +78,10 @@ Each delivery succeeds or fails on its own. Notifications lists a query schedule
 | `OK` | Sent | Ran and delivered. |
 | `NOTHING_TO_SEND` | Nothing to send | The script returned nothing; nothing went out. |
 | `PREVIEW` | Preview | A **Preview send**; nothing went out. |
-| `HELD` | Held | Not run this time: the owner is locked out for now, the tenant's previous query was still running, or every query thread was busy. It runs at its next time. |
+| `HELD` | Held | Not run this time: the owner is locked out for now, the tenant's previous insight was still running, or every insight thread was busy. It runs at its next time. |
 | `WAITING` | Waiting | Due, waiting for a busy server. |
 | `EXPIRED` | Skipped (waited too long) | Waited past an hour and was skipped. |
-| `DISABLED` | Queries are switched off | Queries are switched off on this instance. |
+| `DISABLED` | Insights are switched off | Insights are switched off on this instance. |
 | `OWNER_LOST` | Owner can no longer send it | The owner left the tenant, is no longer a Tenant admin, or the account is gone or disabled. The schedule switched off. A Darpan admin always passes this check, as when the schedule is saved (before 3.6.1, a schedule owned by the framework's `ADMIN` user was switched off at its first run). |
 | `READ_ERROR` | Read failed | The read failed: a field no longer kept, no kept copy yet, no finished result, or the read ran past its time. |
 | `READ_NOT_ALLOWED` | Read not allowed | The read names a dataset, run or audit that is not the tenant's, or the owner is not a member. |
@@ -91,12 +91,12 @@ Each delivery succeeds or fails on its own. Notifications lists a query schedule
 | `DELIVERY_PARTIAL` | Partly delivered | One delivery failed and another went out. |
 | `DELIVERY_FAILED` | Not delivered | Every delivery failed. |
 | `STUCK` | Stuck | A run did not stop at its time limit. |
-| `SCRIPT_MISSING` | Query missing | The schedule's query is gone. |
-| `NO_INPUT` | No input | The query had no input to run on. |
+| `SCRIPT_MISSING` | Insight missing | The schedule's insight is gone. |
+| `NO_INPUT` | No input | The insight had no input to run on. |
 
 ## Limits
 
-Every query run has these limits. Passing one stops the run with the limit named.
+Every insight run has these limits. Passing one stops the run with the limit named.
 
 | Limit | Value |
 | --- | --- |
@@ -117,10 +117,10 @@ Every query run has these limits. Passing one stops the run with the limit named
 
 | Action | Who |
 | --- | --- |
-| See queries and schedules | Anyone with access to the tenant. |
-| Pin a query on the **Queries** page | Anyone with access to the tenant. Pins are your own and kept per tenant. |
-| Write, run, ask, save, delete a query | Tenant admin, Company editor. A query with a schedule: Tenant admin. **Ask** also needs AI access. |
+| See insights and schedules | Anyone with access to the tenant. |
+| Pin an insight on the **Insights** page | Anyone with access to the tenant. Pins are your own and kept per tenant. |
+| Write, run, ask, save, delete an insight | Tenant admin, Company editor. An insight with a schedule: Tenant admin. **Ask** also needs AI access. |
 | Save, switch on, preview or delete a schedule | Tenant admin. |
 | **Send now** | The schedule's owner. |
 
-The Darpan CLI may call the query and schedule methods with the same rules. See [Auth and access](/reference/auth-and-access).
+The Darpan CLI may call the insight and schedule methods with the same rules. See [Auth and access](/reference/auth-and-access).

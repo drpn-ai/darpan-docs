@@ -12,9 +12,8 @@ The terms below are the ones the app puts on screen, defined the way Darpan uses
 | AI access | Permission to use the audit agent in one tenant. A Darpan admin grants it per user, for a period and with a spend limit; it pauses when spend reaches the limit. The agent must also be on for the tenant. |
 | Ask Darpan | Search-first navigation for app destinations and selected records. Opens with `Cmd/Ctrl+K` or from Tara. |
 | Audit | A run type that asks whether what must be true is still true. An audit holds a tenant's statements and the checks that test them, runs every check on its one schedule, and keeps each finding open until a later run clears it. See [Audits](/guides/audits). |
-| Automation | A schedule that runs a saved run unattended. It runs its own copy of the saved run's sources and filters, taken when the automation was created or last synced. |
 | Cause | On an audit finding, the one thing holding the record up (**Stuck on**), read from the systems themselves, with the fix and who owns it (**Do this**). |
-| Chat space | A named destination for messages: one Google Chat webhook or one Slack channel, set up in tenant settings. Automations, query schedules, audit run updates and your own notification default post to chat spaces. |
+| Chat space | A named destination for messages: one Google Chat webhook or one Slack channel, set up in tenant settings. Routines, insight schedules, audit run updates and your own notification default post to chat spaces. |
 | Check | One comparison that tests an audit statement. **Ran** means every read was complete. **Partial** means it found what it could and closed nothing, so open findings stay open. |
 | CLI access | Whether the Darpan CLI may act for a user in one tenant. Off by default; a Darpan admin turns it on, pauses it, or ends it. See [Set up the Darpan CLI](/getting-started/set-up-darpan-cli). |
 | CLI session | One terminal signed in to the Darpan CLI as you, listed in **User settings** under **CLI sessions** with its host, sign-in time, and expiry. **Revoke** ends one; a password change ends all of them. See [Set up the Darpan CLI](/getting-started/set-up-darpan-cli). |
@@ -28,20 +27,21 @@ The terms below are the ones the app puts on screen, defined the way Darpan uses
 | Exclusion filter | A condition on a source that leaves records out of a run before comparison: either the listed values (**Exclude these values**) or everything but them (**Only these values**). |
 | Extract | The raw records a run read from a source, saved as a file. Deleted 7 days after the run; results and findings stay. |
 | Finding | A record a run reports for attention: a difference in a Sync run, a row a one-system check returns, or a record that stopped at a place marked as a finding in a lifecycle. In an audit, a finding is one record breaking one statement. It is **Open** until a complete check stops reporting it, then **Fixed**. An open finding can be **Acknowledged**, which takes it off the **open** list without closing it. |
+| Insight | A question about a tenant's own data, on the **Insights** page: a read over what its audits keep (a dataset's kept fields, a saved run's newest result, an audit's findings) and a JEXL script that returns a summary and up to five CSV files. It never writes. Insights were called scripts before 3.4.0, and queries after that. See [Insights](/reference/insights). |
+| Insight schedule | When a saved insight runs by itself (**Daily at** a time, on the tenant's clock) and where its answer goes: email addresses get the summary and the files, a chat space the summary. It sends as whoever saved it, and switches off if that person is no longer a Tenant admin of the tenant. **Preview send** runs it without sending. |
 | Lifecycle | A run type that follows NetSuite records from a start record through their stages and shows where each one stopped. Every record lands in exactly one named place. See [Lifecycle runs](/guides/lifecycle-runs). |
 | Passkey | A second factor kept on your device or a security key, such as Touch ID, Windows Hello, a phone passkey or a YubiKey. Managed in **User Settings** under **Two-factor**. See [Two-factor sign-in](/guides/two-factor). |
-| Query | A question about a tenant's own data, on the **Queries** page: a read over what its audits keep (a dataset's kept fields, a saved run's newest result, an audit's findings) and a JEXL script that returns a summary and up to five CSV files. It never writes. Before 3.4.0 queries were called scripts. See [Queries](/reference/queries). |
-| Query schedule | When a saved query runs by itself (**Daily at** a time, on the tenant's clock) and where its answer goes: email addresses get the summary and the files, a chat space the summary. It sends as whoever saved it, and switches off if that person is no longer a Tenant admin of the tenant. **Preview send** runs it without sending. |
 | Reconciliation run | One execution of a saved run. |
 | Recovery code | One of ten one-time codes you save when two-factor goes on. Each signs you in once in place of a code or passkey. |
 | Result | Reviewable output from a run. |
+| Routine | A schedule that runs a saved run unattended. It runs its own copy of the saved run's sources and filters, taken when the routine was created or last synced. |
 | Rule set | The rules a saved run carries: which fields are matched, how records are keyed, and what is excluded. Drawn on the rules board when you set up the run, and edited later in the **Ruleset Manager**. See [Author rules](/guides/author-rules). |
 | Run flowchart | A run built as a chart of yes/no questions. Each question is one reconciliation, and the questions under it run on its yes or no for the records that reached it. A lifecycle is built on one. |
 | Run type | What a run asks, chosen at **Create Run**: **Sync**, **Lifecycle**, or **Audit**. |
 | Saved run | The reusable run setup that ties sources, schemas, primary IDs, and rules together, reused across executions. |
 | Schema | Saved definition of source data shape. |
 | Statement | Something a tenant needs to be true, in its own words, in an audit. Checks test it. A statement no check reads is **Not covered**, which is not the same as passing. |
-| Sync | Re-deriving an automation's copy from its saved run after the run was edited. |
+| Sync | Re-deriving a routine's copy from its saved run after the run was edited. |
 | Sync run | A run type that asks whether two systems hold the same records. Healthy is zero differences. |
 | Tara | The red panda in the corner, Darpan's mascot. She opens Ask Darpan, explains what you rest on, and raises warnings. The name is Hindi for star, and for the one who helps you across. |
 | Tenant | The organization whose data and configuration a set of users shares. Every saved record belongs to one tenant. |

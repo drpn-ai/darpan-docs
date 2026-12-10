@@ -89,7 +89,7 @@ A statement lists only the causes its checks can reach. A check that looks for m
 A new audit's schedule is off, set to 06:00 in the tenant's time zone. The audit does not run on its own until you turn **Daily schedule** on.
 </Note>
 
-The audit owns its schedule. The automations behind its checks show **Set by audit** *name* under **Schedule**, linking back to these settings, and are not scheduled or paused on their own. When the checks' times differ, the page says **Checks run at different times; a change here sets them all.** Turning the **Daily schedule** off stops every check; their findings stay.
+The audit owns its schedule. The routines behind its checks show **Set by audit** *name* under **Schedule**, linking back to these settings, and are not scheduled or paused on their own. When the checks' times differ, the page says **Checks run at different times; a change here sets them all.** Turning the **Daily schedule** off stops every check; their findings stay.
 
 A statement turned off is left out of the next run, and its findings so far stay on record.
 
@@ -112,7 +112,7 @@ Pick another space, or fix the space in **Tenant Settings** under **Notification
 
 ## A check on no statement
 
-A check that tests no statement does not run. It reports nowhere, so running it would only read your systems for nothing. A check ends up like this when an import or a restored config version takes it off its last statement and leaves it on its automation. Its automation still runs any other check it carries. One with no check left runs as a plain run that reports to no audit.
+A check that tests no statement does not run. It reports nowhere, so running it would only read your systems for nothing. A check ends up like this when an import or a restored config version takes it off its last statement and leaves it on its routine. Its routine still runs any other check it carries. One with no check left runs as a plain run that reports to no audit.
 
 The audit page lists checks under their statements, so a check on none is not shown there. To run it again, link it to a statement in a config import, or restore a config version from before it was taken off. See [Config history](/guides/manage-tenant-settings#config-history).
 

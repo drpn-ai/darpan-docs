@@ -1,40 +1,40 @@
 ---
-title: "Automations and alerts"
-description: "Diagnose scheduled automations that did not run and missing run-completion alerts."
+title: "Routines and alerts"
+description: "Diagnose scheduled routines that did not run and missing run-completion alerts."
 ---
 
-Automations run on schedule, and alerts fire when they finish. When neither happens, the issue is almost always in the setup — a credential, a schedule, a webhook URL, or the active tenant context. These checks walk through both failure modes.
+Routines run on schedule, and alerts fire when they finish. When neither happens, the issue is almost always in the setup — a credential, a schedule, a webhook URL, or the active tenant context. These checks walk through both failure modes.
 
-## Automation did not run
+## Routine did not run
 
-An automation has a saved run, an input mode, and a schedule. If a scheduled run never fired, start by confirming all three are still correct.
+A routine has a saved run, an input mode, and a schedule. If a scheduled run never fired, start by confirming all three are still correct.
 
-**Check the automation record**
+**Check the routine record**
 
-Open **Ask Darpan**, search for **Open Automations**, and open the result. Confirm the row shows the expected input mode, schedule, state, and next run.
+Open **Ask Darpan**, search for **Open Routines**, and open the result. Confirm the row shows the expected input mode, schedule, state, and next run.
 
-If the automation is not on the list, it was deleted with the trash icon. That archives it: an archived automation never fires, scheduled or otherwise. Its history is kept. The app has no restore control, so ask a Darpan admin to bring it back.
+If the routine is not on the list, it was deleted with the trash icon. That archives it: an archived routine never fires, scheduled or otherwise. Its history is kept. The app has no restore control, so ask a Darpan admin to bring it back.
 
 **Check whether an audit owns it**
 
-If **Schedule** shows **Set by audit** *name*, the automation runs one of that audit's checks. It runs when the audit runs, on the audit's schedule, and is not scheduled or paused on its own. Check the audit's settings instead: a new audit's **Daily** schedule is off until you turn it on. See [Audit settings](/guides/audits#audit-settings).
+If **Schedule** shows **Set by audit** *name*, the routine runs one of that audit's checks. It runs when the audit runs, on the audit's schedule, and is not scheduled or paused on its own. Check the audit's settings instead: a new audit's **Daily** schedule is off until you turn it on. See [Audit settings](/guides/audits#audit-settings).
 
 **Check whether it is waiting in the queue**
 
-A scheduled run that fired may be waiting for a free slot: an instance and each tenant run only so many at once. A waiting run has no run record yet, so the automation can look as if it did not fire. It starts when a slot frees up. See [Run queue](/reference/reconciliation-runs#run-queue).
+A scheduled run that fired may be waiting for a free slot: an instance and each tenant run only so many at once. A waiting run has no run record yet, so the routine can look as if it did not fire. It starts when a slot frees up. See [Run queue](/reference/reconciliation-runs#run-queue).
 
 **Check the input sources**
 
-- If the automation uses **SFTP file inputs**: confirm the SFTP server is reachable and the remote file paths are populated. If no SFTP server appears, create or reactivate the required server from **Open SFTP Servers**.
-- If the automation uses **API date-range extraction**: confirm the API source is reachable. If no source appears, confirm the relevant system setup from [Set up Shopify](/guides/setup-shopify) or [Set up HotWax](/guides/setup-hotwax).
+- If the routine uses **SFTP file inputs**: confirm the SFTP server is reachable and the remote file paths are populated. If no SFTP server appears, create or reactivate the required server from **Open SFTP Servers**.
+- If the routine uses **API date-range extraction**: confirm the API source is reachable. If no source appears, confirm the relevant system setup from [Set up Shopify](/guides/setup-shopify) or [Set up HotWax](/guides/setup-hotwax).
 
 **Check the saved run**
 
-When the automation asks **Which saved run should this automation use?**, it points to a specific saved reconciliation run. If that run was deleted or its sources removed, the automation cannot execute. Confirm the saved run still exists and its sources, schemas, and primary IDs are intact. See [Set up a reconciliation run](/guides/setup-reconciliation-run) to recreate it if needed.
+When the routine asks **Which saved run should this routine use?**, it points to a specific saved reconciliation run. If that run was deleted or its sources removed, the routine cannot execute. Confirm the saved run still exists and its sources, schemas, and primary IDs are intact. See [Set up a reconciliation run](/guides/setup-reconciliation-run) to recreate it if needed.
 
-**Check whether the automation gave up**
+**Check whether the routine gave up**
 
-A scheduled execution that fails for a transient reason, such as a source timing out, is retried automatically. When the retries run out, the execution is marked dead-lettered, the Darpan team is alerted with the last error, and no further retries happen for that execution. The automation's chat space gets one line saying it did not run. See [When an automation run does not run](/guides/run-completion-alerts#when-an-automation-run-does-not-run). Fix the cause, then wait for the next scheduled run, or ask a Darpan admin to run that execution again.
+A scheduled execution that fails for a transient reason, such as a source timing out, is retried automatically. When the retries run out, the execution is marked dead-lettered, the Darpan team is alerted with the last error, and no further retries happen for that execution. The routine's chat space gets one line saying it did not run. See [When a routine run does not run](/guides/run-completion-alerts#when-a-routine-run-does-not-run). Fix the cause, then wait for the next scheduled run, or ask a Darpan admin to run that execution again.
 
 **Check whether it started late on purpose**
 
@@ -46,11 +46,11 @@ A side whose filters cannot run fails at once and is not retried, because every 
 
 **Run it now to watch it**
 
-The run button on the automation dashboard starts the automation immediately and opens the live run view, which advances stage by stage. If the run fails, the live view shows the full error text.
+The run button on the routine dashboard starts the routine immediately and opens the live run view, which advances stage by stage. If the run fails, the live view shows the full error text.
 
 **If a run appears permanently stuck**
 
-A server crash or restart mid-run can leave a run result in a running state, which blocks re-triggering. A scheduled sweep marks run results that have been running or pending for more than 120 minutes as failed, with a status message saying why. No action is needed: wait for the next sweep, then trigger the automation again.
+A server crash or restart mid-run can leave a run result in a running state, which blocks re-triggering. A scheduled sweep marks run results that have been running or pending for more than 120 minutes as failed, with a status message saying why. No action is needed: wait for the next sweep, then trigger the routine again.
 
 <Note>
 The sweep has no manual trigger. If a run stays stuck for longer than 120 minutes and is not swept, [report it](/releases/bug-reports) with a link to the run.
@@ -58,7 +58,7 @@ The sweep has no manual trigger. If a run stays stuck for longer than 120 minute
 
 ## Alert never arrived
 
-Run-completion alerts post a message to Google Chat or Slack when any reconciliation run reaches a final state — manual or automated, succeeded or failed. A run reports to the chat space its automation is linked to, plus the space of anyone who subscribed with **Notify me**. Registering a space in Tenant Settings does not by itself route any run to it, which is the most common reason a correctly configured space stays quiet.
+Run-completion alerts post a message to Google Chat or Slack when any reconciliation run reaches a final state — manual or automated, succeeded or failed. A run reports to the chat space its routine is linked to, plus the space of anyone who subscribed with **Notify me**. Registering a space in Tenant Settings does not by itself route any run to it, which is the most common reason a correctly configured space stays quiet.
 
 <Note>
 Notification delivery is best-effort. A run never fails because an alert could not be sent. The run result is always saved and viewable in the app regardless of whether the alert fired.
@@ -66,21 +66,21 @@ Notification delivery is best-effort. A run never fails because an alert could n
 
 | Symptom | What to check |
 | --- | --- |
-| No message arrives after a run | Confirm something routes the run to a space: the automation is linked to one, or you subscribed with **Notify me**. Then confirm the space is active, still has its delivery target (a webhook, or a Slack channel), and belongs to the run's tenant. |
-| The message says only "*name* did not run this morning. Darpan has been alerted and is working on a fix." | The run failed, or one side read or kept no records while the other read some. The error goes to the Darpan team, not to chat, and the line reaches only a **Notify me** space, never the automation's chat space. Open the run from the automation to read a failed run's error. |
+| No message arrives after a run | Confirm something routes the run to a space: the routine is linked to one, or you subscribed with **Notify me**. Then confirm the space is active, still has its delivery target (a webhook, or a Slack channel), and belongs to the run's tenant. |
+| The message says only "*name* did not run this morning. Darpan has been alerted and is working on a fix." | The run failed, or one side read or kept no records while the other read some. The error goes to the Darpan team, not to chat, and the line reaches only a **Notify me** space, never the routine's chat space. Open the run from the routine to read a failed run's error. |
 | The message says only "*name* did not finish. Darpan has been alerted and is working on a fix." | A saved run you started by hand failed, or its rules could not run. The error goes to the Darpan team, not to chat. Open the run to read its error. |
-| One automation's alerts stopped, others still arrive | Its linked space was deactivated or lost its delivery target. Darpan logs a warning naming the dropped space. Relink the automation or reactivate the space. |
+| One routine's alerts stopped, others still arrive | Its linked space was deactivated or lost its delivery target. Darpan logs a warning naming the dropped space. Relink the routine or reactivate the space. |
 | **Notify me** does not subscribe | You have no default chat space set. Set one in **User Settings**, then subscribe again. |
 | Alerts arrived for older runs but not this one | Subscriptions cover a single run and are cleared once it finishes. Subscribe again on the new run. |
 | A Google Chat space save is rejected | The webhook URL must be `https` on `chat.googleapis.com`, target a space messages endpoint, and include `key` and `token` query parameters. |
-| A space cannot be deleted | An automation or an active subscription still references it. Deactivate it instead. |
+| A space cannot be deleted | A routine or an active subscription still references it. Deactivate it instead. |
 | Saving a space is refused with a view-access message | Your active tenant grants you view access only. Connecting chat products and editing spaces need tenant write access. |
 | Slack rejects the bot token | The token must start with `xoxb-`. A `xoxp-` user token is refused by shape. Darpan also reports Slack's own reason when Slack rejects a well-shaped token. |
 | **Connect Slack** is not offered | The Darpan instance has no Slack app credentials. Use **Paste a bot token**. |
 | Slack messages fail for one channel only | The app is not in that channel. Invite it, and check the scope warning shown when the token was saved. |
 | The Slack channel list looks short | Darpan says when a workspace has more channels than it lists at once. Search by name in the picker rather than scrolling. |
 | A Slack workspace cannot be disconnected | Chat spaces still post through it. Darpan names them; repoint or delete them first. |
-| An automation save is refused with **Chat space '…' was not found or is inactive.** | The space is inactive, or belongs to another tenant. An automation can link only a space of its own tenant. |
+| A routine save is refused with **Chat space '…' was not found or is inactive.** | The space is inactive, or belongs to another tenant. A routine can link only a space of its own tenant. |
 | A space's chat product cannot be changed | A space's product is fixed once created. Add a new chat space instead. |
 | A space shows **Slack · webhook** rather than **Slack · bot** | It is an older Slack space that posts through an incoming webhook. It still delivers, and editing it keeps the webhook. New Slack spaces post through a connected workspace. |
 | Message arrives but the link does not open the result | Confirm the run produced a saved result and that the app base URL for the environment is reachable. |
@@ -99,41 +99,41 @@ Choosing your own default space in **User Settings** and using **Notify me** on 
 
 ## Run email never arrived
 
-An automation's **Run email** sends each finished run to the addresses a Tenant admin picked. See [Email each run](/guides/setup-automation#email-each-run).
+A routine's **Run email** sends each finished run to the addresses a Tenant admin picked. See [Email each run](/guides/set-up-a-routine#email-each-run).
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| No email after a run | The run did not run. A run that fails is never emailed; its error goes to the Darpan team. | Open the run from the automation to read its error. |
-| No email after a run you started by hand | A saved run started outside an automation emails nobody. | Use **Run automation now** on the automation, or wait for its schedule. |
+| No email after a run | The run did not run. A run that fails is never emailed; its error goes to the Darpan team. | Open the run from the routine to read its error. |
+| No email after a run you started by hand | A saved run started outside a routine emails nobody. | Use **Run routine now** on the routine, or wait for its schedule. |
 | One person never gets it | Their Darpan account is disabled, so Darpan leaves the address out at every send. | Ask a Darpan admin to enable the account, or use another address. |
 | The **Run email** fact is disabled | Only a Tenant admin changes who gets the run email. | Ask a Tenant admin. |
-| Saving answers "*automation* runs audit *audit*'s checks, so the audit sends its run email: set who gets it in the audit's settings." | The automation runs an audit's checks. Its audit sends one email per audit run, never one per check. | Set the recipients under **After each run** in the audit's settings. See [Audit settings](/guides/audits#audit-settings). |
-| Saving answers "Only a tenant admin can change who gets *automation*'s run email." | You are not a Tenant admin in the active tenant. | Ask a Tenant admin. |
+| Saving answers "*routine* runs audit *audit*'s checks, so the audit sends its run email: set who gets it in the audit's settings." | The routine runs an audit's checks. Its audit sends one email per audit run, never one per check. | Set the recipients under **After each run** in the audit's settings. See [Audit settings](/guides/audits#audit-settings). |
+| Saving answers "Only a tenant admin can change who gets *routine*'s run email." | You are not a Tenant admin in the active tenant. | Ask a Tenant admin. |
 | The popup says "*address* is not an email address." or saving answers "Not an email address: *address*." | A recipient is not `name@domain.tld`. Nothing is saved. | Correct the address and save again. |
 
-## A new automation is refused
+## A new routine is refused
 
-Saving answers "New automations need a rule-set run. Mapping runs are retired; choose or create a rule-set run." The saved run was built on a mapping, which new automations no longer take; the wizard leaves such runs out, so this comes from the CLI or an API call. Build the run on rules instead (see [Set up a reconciliation run](/guides/setup-reconciliation-run)) and automate that. An automation already on a mapping run keeps working, and still saves.
+Saving answers "New routines need a rule-set run. Mapping runs are retired; choose or create a rule-set run." The saved run was built on a mapping, which new routines no longer take; the wizard leaves such runs out, so this comes from the CLI or an API call. Build the run on rules instead (see [Set up a reconciliation run](/guides/setup-reconciliation-run)) and automate that. A routine already on a mapping run keeps working, and still saves.
 
-## Automation no longer matches its saved run
+## Routine no longer matches its saved run
 
-An automation is a snapshot of a saved run taken when the automation was created, not a live pointer at it. Editing the run afterwards leaves the automation as it was.
+A routine is a snapshot of a saved run taken when the routine was created, not a live pointer at it. Editing the run afterwards leaves the routine as it was.
 
 Darpan reports the drift, naming the fields that differ. Use **Sync** to re-derive the snapshot from the run — it overwrites the compare scope, input mode, source definitions and filters, and preserves the name, schedule, window, chat space, active status and SFTP details.
 
-Filters are part of the snapshot. A filter added to or removed from the run reaches the automation's scheduled runs only after **Sync**, and the drift report names the side whose filters differ.
+Filters are part of the snapshot. A filter added to or removed from the run reaches the routine's scheduled runs only after **Sync**, and the drift report names the side whose filters differ.
 
-If **Sync** is refused, the saved run no longer exists and the automation has to be recreated. An automation can never be pointed at a different run; that is fixed for its lifetime.
+If **Sync** is refused, the saved run no longer exists and the routine has to be recreated. A routine can never be pointed at a different run; that is fixed for its lifetime.
 
 ## A schedule fires at the wrong hour, or covers the wrong day
 
-Each automation stores its own timezone. When the automation is created, the timezone defaults to the tenant's, and it stays pinned to that zone afterwards. Changing the tenant timezone later does not move existing automations.
+Each routine stores its own timezone. When the routine is created, the timezone defaults to the tenant's, and it stays pinned to that zone afterwards. Changing the tenant timezone later does not move existing routines.
 
-A pinned zone that does not match the tenant's business day does more than shift the clock: the automation's date window is computed in its own zone, so it reconciles the wrong day.
+A pinned zone that does not match the tenant's business day does more than shift the clock: the routine's date window is computed in its own zone, so it reconciles the wrong day.
 
-The automation's schedule shows the zone it runs in. Check that first, rather than converting the schedule hours to compensate. To correct it, edit the automation and pick the right **Timezone** on the schedule card. See [Set up an automation](/guides/setup-automation#timezone).
+The routine's schedule shows the zone it runs in. Check that first, rather than converting the schedule hours to compensate. To correct it, edit the routine and pick the right **Timezone** on the schedule card. See [Set up a routine](/guides/set-up-a-routine#timezone).
 
-A weekly automation whose window crosses a month boundary fires once. Only a window longer than 28 days is split at month boundaries.
+A weekly routine whose window crosses a month boundary fires once. Only a window longer than 28 days is split at month boundaries.
 
 ## Peak periods and sync pulse
 

@@ -1,11 +1,11 @@
 ---
 title: "Set up HotWax"
-description: "Create the HotWax connection that reconciliation runs, audits, and automations read orders, order lines, returns, and products through."
+description: "Create the HotWax connection that reconciliation runs, audits, and routines read orders, order lines, returns, and products through."
 ---
 
 import ConnectionBin from '/snippets/connection-bin.mdx';
 
-HotWax setup is a one-time task. Save the connection once, and every reconciliation run or automation that reads HotWax can use it from then on. Darpan reads HotWax over GraphQL, so the only things you need are your HotWax URL and a way to sign in.
+HotWax setup is a one-time task. Save the connection once, and every reconciliation run or routine that reads HotWax can use it from then on. Darpan reads HotWax over GraphQL, so the only things you need are your HotWax URL and a way to sign in.
 
 <Note>
 Keep passwords, API tokens, and API keys in secure configuration. These docs describe the sequence, not the credentials.
@@ -74,7 +74,7 @@ One HotWax connection serves every endpoint, because they share the same base UR
 An endpoint that is not enabled under **Available Endpoints** is not offered when you build a run.
 
 <Note>
-HotWax reads are GraphQL only. Runs and automations saved on the older REST endpoints were moved to the matching endpoint above during the upgrade. Transfer orders have no GraphQL endpoint.
+HotWax reads are GraphQL only. Runs and routines saved on the older REST endpoints were moved to the matching endpoint above during the upgrade. Transfer orders have no GraphQL endpoint.
 </Note>
 
 ## Validation

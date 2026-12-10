@@ -1,9 +1,9 @@
 ---
 title: "Tenant Admin quickstart"
-description: "The operating path for managing one Darpan tenant: settings, connections, runs, audits, and automations."
+description: "The operating path for managing one Darpan tenant: settings, connections, runs, audits, and routines."
 ---
 
-Running a tenant sounds like a lot to hold, but the boundary is clear. You manage the tenant's settings, connections, schemas, runs, audits, automations, and results. Users, roles, and platform settings belong to a Darpan admin.
+Running a tenant sounds like a lot to hold, but the boundary is clear. You manage the tenant's settings, connections, schemas, runs, audits, routines, and results. Users, roles, and platform settings belong to a Darpan admin.
 
 The steps below follow the order that matters: confirm the active tenant first, then build setup records, then run, audit, and review.
 
@@ -32,7 +32,7 @@ Search for **Open Tenant Settings** and check:
 | **Time** | **Timezone** | The tenant's time zone. |
 | **API keys** | Each key | Keys that let a script or integration read the tenant's audits and findings. Add, rotate, and disable them here; see [API keys](/guides/manage-tenant-settings#api-keys). |
 
-Queries are not in Tenant Settings: choose **Queries** on the Dashboard to ask questions about your own data and schedule the answers. See [Queries](/guides/queries).
+Insights are not in Tenant Settings: choose **Insights** on the Dashboard to ask questions about your own data and schedule the answers. See [Insights](/guides/insights).
 
 **Config history** is not in Tenant Settings: open it from an audit's settings, the clock beside the back arrow. A version is kept a minute after an audit, check, run, or connection changes. Choose **Keep a version now**, or open a version and choose **Restore**; your current config is kept as a version first. See [Config history](/guides/manage-tenant-settings#config-history).
 
@@ -47,14 +47,14 @@ Create or update the connection records the tenant uses:
 - **Open NetSuite Settings** for NetSuite access.
 - **Open Shopify Settings** and **Open HotWax Settings** for API-backed order reconciliation.
 
-Use active records with clear names so runs and automations stay identifiable later.
+Use active records with clear names so runs and routines stay identifiable later.
 
 </Step>
 <Step title="Maintain schemas and runs">
 
 Use **Create Schema** or **Open Schema Library** when source file structure changes.
 
-To make a new run, choose **Create Run** on Home and answer **What kind of run?** with **Sync**, **Lifecycle**, or **Audit**. **Create Reconciliation Flow** in Ask Darpan goes straight to a new Sync run. Use **Open Runs Settings** when an existing saved run needs source, schema, primary ID, or rule changes.
+To make a new run, choose **Create Run** on Home and answer **What kind of run?** with **Sync**, **Lifecycle**, or **Audit**. **Create Sync Run** in Ask Darpan goes straight to a new Sync run. Use **Open Runs Settings** when an existing saved run needs source, schema, primary ID, or rule changes.
 
 </Step>
 <Step title="Set up audits">
@@ -66,16 +66,16 @@ See [Audits](/guides/audits).
 </Step>
 <Step title="Execute and review">
 
-Use **Run Reconciliation** for a controlled manual run. After the run completes, search by run name or output file name and open **Open Result: ...**.
+Use **Start a Run** for a controlled manual run. After the run completes, search by run name or output file name and open **Open Result: ...**.
 
 Classify differences as source data, schema selection, rule behavior, or expected business variance before changing the setup.
 
 </Step>
-<Step title="Automate stable runs">
+<Step title="Make stable runs routines">
 
-Use **Open Automations** after the saved run and source setup are stable. Create an automation only after a manual run proves the setup returns useful output.
+Use **Open Routines** after the saved run and source setup are stable. Create a routine only after a manual run proves the setup returns useful output.
 
-An automation behind an audit check shows **Set by audit** *name* under **Schedule**. Change its schedule in that audit's settings; it is not scheduled or paused on its own.
+A routine behind an audit check shows **Set by audit** *name* under **Schedule**. Change its schedule in that audit's settings; it is not scheduled or paused on its own.
 
 </Step>
 </Steps>
@@ -89,7 +89,7 @@ An automation behind an audit check shows **Set by audit** *name* under **Schedu
 - Schemas match the current source files or API payloads.
 - Saved run names identify the systems being compared.
 - Each audit's statements have checks, and its schedule is on once a manual run looks right.
-- Automations have a clear schedule, input mode, and history after testing.
+- Routines have a clear schedule, input mode, and history after testing.
 - Result review produces a next action: fix source data, adjust schema, change rules, rerun, or accept the variance.
 
 ## When to ask a Darpan admin

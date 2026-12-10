@@ -1,0 +1,189 @@
+---
+title: "Set up a routine"
+description: "Create a scheduled routine for a saved reconciliation run, or run one on demand."
+---
+
+A routine puts a reconciliation run on a schedule — or makes it available on demand — so you are not manually running the same comparison every day. Set the input source and cadence once; Darpan handles execution and alerts from then on.
+
+## Before you start
+
+Confirm:
+
+- A saved reconciliation run exists, or you are ready to create one.
+- The saved run has the correct source systems, schemas, and primary IDs.
+- Source access is ready: SFTP servers for file inputs, or API sources such as Shopify and HotWax for date-range extraction.
+- The schedule is known: hourly, daily, weekly, or monthly. You can also run a routine on demand, and pause it with its **Active**/**Inactive** status, unless it runs an audit's checks.
+- The remote file paths or API date window are known.
+- The tenant timezone is set. A new routine takes the tenant's zone when it is saved.
+- Your user can edit tenant settings.
+
+## Routine choices
+
+| Choice | Use when |
+| --- | --- |
+| **Make an existing run a routine** | The saved run already exists and only needs input and schedule setup. |
+| **Create a new run and make it a routine** | The saved run needs to be created before the routine can be saved. |
+| **SFTP scheduled file pickup** | Each run should read files from SFTP paths. |
+| **API extraction** | Each run should pull source records from API-backed sources such as Shopify or HotWax for a date window. |
+| **Run now** or the **Active**/**Inactive** status | The routine should be runnable on demand, or paused, instead of relying only on its schedule. |
+| **Daily**, **Hourly**, **Weekly**, or **Monthly** | The routine should run on a recurring schedule. **Daily**, **Weekly**, and **Monthly** also take a **Time** (defaults to 06:00); **Hourly** takes a **Minute**. |
+
+## Steps
+
+<Steps>
+<Step title="Open routines">
+
+Open [**Ask Darpan**](/getting-started/ask-darpan-navigation). Search for **Open Routines** and open the result.
+
+</Step>
+<Step title="Start the routine wizard">
+
+Choose **New routine**. Darpan asks **What is this routine for?**
+
+Choose **Make an existing run a routine** when the saved run already exists. Choose **Create a new run and make it a routine** when the run setup still needs to be created.
+
+</Step>
+<Step title="Choose the saved run">
+
+When Darpan asks **Which saved run should this routine use?**, select the saved reconciliation run.
+
+A new routine runs a saved run built on rules; older saved runs built on a mapping are not offered. A routine already on a mapping run keeps it, and its edit page still shows it.
+
+If the run is missing, go back to [Set up a reconciliation run](/guides/setup-reconciliation-run) and create it first.
+
+</Step>
+<Step title="Choose the input mode">
+
+When Darpan asks **How will Darpan get source data for …?**, choose one input mode:
+
+- **SFTP scheduled file pickup** for two remote file paths.
+- **API extraction** for two API-backed sources and a date window.
+
+If the saved run's sides all read from APIs or databases, Darpan picks **API extraction** for you and skips the question.
+
+</Step>
+<Step title="Configure the sources">
+
+For **SFTP scheduled file pickup**, choose the SFTP server for the first file, enter the first remote path, choose the SFTP server for the second file, and enter the second remote path.
+
+For **API extraction**, choose the API source for each side when there is more than one, then answer **How far back should each scheduled run reconcile?** with a window: **Previous day**, **Previous week**, **Previous month**, **Last N days**, **Last N weeks**, **Last N months**, or **Custom range**. The **Last N** windows also ask for the number. A database side reads its run's saved query over the same window, so Darpan asks no source for it.
+
+</Step>
+<Step title="Choose the schedule">
+
+When Darpan asks **When should Darpan run this routine?**, choose **Daily**, **Hourly**, **Weekly**, or **Monthly**. **Weekly** adds a **Day**, **Monthly** adds a **Date**, and **Daily**, **Weekly**, and **Monthly** take a **Time**, which defaults to 06:00. **Hourly** takes a **Minute**.
+
+A routine whose schedule matches none of the presets, for example one saved from the CLI, shows **Custom schedule** and keeps that schedule until you pick a preset.
+
+The schedule shows the **Timezone** it runs in, and you can pick another. See [Timezone](#timezone) below before relying on a specific hour.
+
+To run a routine on demand, use **Run routine now** on its dashboard. To stop scheduled runs without deleting the routine, switch the **Active**/**Inactive** toggle on its dashboard, so pausing one does not mean opening its edit form.
+
+</Step>
+<Step title="Choose where notifications go">
+
+When Darpan asks **Where should Darpan send notifications for this routine?**, choose **My default space (&lt;name&gt;)**, **Choose another space**, **Set up a new space**, or **No notifications**. **My default space** appears only when you have set one in **User Settings**, and **Choose another space** only when the tenant has other active spaces.
+
+A new space asks for a name, the chat product (**Google Chat** or **Slack**), and a webhook URL or Slack channel. Only the active tenant's own chat spaces are offered, and Darpan refuses a routine pointed at another tenant's space. Alerts name each failed rule that has a name; see [Run-completion alerts](/guides/run-completion-alerts#what-the-alert-says).
+
+</Step>
+<Step title="Name and create the routine">
+
+Answer **What should this routine be called?** with a stable name that includes the compared systems and cadence. Choose **Create Routine**.
+
+</Step>
+<Step title="Validate the routine">
+
+Return to **Open Routines** and open the routine tile to view its dashboard. Confirm the **Schedule**, **Window**, and **Next Run** are as expected.
+
+Use the **Run routine now** action (the play icon) for a controlled test, then check **Previous Runs** for the execution status and differences.
+
+</Step>
+</Steps>
+
+## Timezone
+
+Each routine stores its own timezone, and its schedule and date window run in that zone. The schedule's **Timezone** shows which one.
+
+- A new routine takes the **tenant's timezone** when it is saved (UTC if the tenant has none), and keeps it.
+- Changing the tenant timezone later does **not** move existing routines. They keep running in the zone they were saved with.
+- A zone that does not match the tenant's business day reconciles the wrong day: a daily window of "previous day" ends at midnight in the routine's zone, not the tenant's.
+
+To correct a wrong zone, edit the routine and pick the right one in **Timezone** on the schedule card. An edit you leave untouched saves the zone it loaded, so opening and saving a routine never moves it. Do not work around a wrong zone by shifting the clock hour: the window boundaries stay in the old zone.
+
+## Routines behind an audit
+
+An [audit](/guides/audits) runs each check through a routine, and that routine runs on the audit's schedule. Its dashboard shows **Set by audit &lt;name&gt;** under **Schedule**, linking to the audit's settings.
+
+Such a routine is never scheduled, paused, or resumed on its own. Its **Active**/**Inactive** toggle is disabled, and saving a schedule change is refused with a message that names the audit; change the schedule in the audit's settings instead. **Run routine now** still works.
+
+Its **Run email** shows **Set by audit** *name* too. The audit sends one email per audit run, to the people its settings name under **After each run**, never one per check. See [Audit settings](/guides/audits#audit-settings).
+
+## Email each run
+
+A chat card reaches whoever is watching the room. Some people would rather have each run in their inbox. A routine's **Run email** sends every finished run to the people a Tenant admin picks.
+
+<Steps>
+<Step title="Open the run email">
+
+On the routine's dashboard, choose the **Run email** fact. It shows the first address, with **+** *N* **more** when there are others, or **Off** when nobody gets it.
+
+</Step>
+<Step title="Pick who gets each run">
+
+Darpan asks **Who gets each run?** Under **Send to**, type an address and press Enter, once for each person. Any address works, inside or outside your company. Choose **Save**. To stop the email, remove every address and save.
+
+</Step>
+</Steps>
+
+Each email carries the words of the run's chat card: the verdict, the **Details** counts and the run's link. See [What the alert says](/guides/run-completion-alerts#what-the-alert-says). The email goes out whether or not the routine posts to a chat space.
+
+- A quiet day sends its one line, as chat does.
+- A run that did not run sends no email. Its error goes to the Darpan team.
+- A saved run you start by hand, outside a routine, emails nobody.
+- An address whose Darpan account is disabled is never mailed.
+
+Only a Tenant admin changes who gets the run email. Anyone else sees the **Run email** fact disabled.
+
+## Watch a run, or stop it
+
+A routine's run opens on its result page while it is still going. Each stage appears as it starts, and a stage that is reading a source shows how many records it has read so far, so a long read shows its progress rather than looking stuck.
+
+The cross beside the run's name, **Cancel run**, stops it. Confirm, and it reads **Stopping run…** until the run reaches its next checkpoint, which can be in the middle of a read. The run ends cancelled, not failed.
+
+## Delete a routine
+
+The trash icon on a routine's dashboard, **Delete routine**, archives the routine. It asks for confirmation, leaves the routine list, and never fires again, scheduled or otherwise. Nothing is deleted: its source setup and execution history stay. The app has no control to bring it back. A Darpan admin can restore it for you, with its history intact.
+
+To stop it running for a while and keep it on the list, set it **Inactive** instead.
+
+## Keep a routine in step with its run
+
+A routine is a **snapshot** of a saved run, not a live pointer at one. It copies the compare scope, the input mode, both source definitions and each side's filters at the moment you create it. Editing those on the run afterwards does not change the routine — which is deliberate, since a nightly job silently changing shape because someone edited a run during the day is worse than one that stays put.
+
+The cost of that choice is drift. So Darpan reports it: open a routine whose saved run has moved on and it names the fields that no longer match.
+
+**Sync** re-derives the snapshot from the saved run. It overwrites the compare scope, the input mode, both source definitions and the filters. It preserves everything the run cannot supply — the name, the schedule, the window, the chat space, the active status, and the SFTP server, path and pattern.
+
+Filters are part of the snapshot. A filter you add or remove on the run reaches the routine's scheduled runs only after **Sync**. The routine names the side whose filters differ.
+
+<Note>
+Sync never re-points a routine at a different run. The saved run a routine was built from is fixed for its lifetime: **a routine's saved run cannot be changed — create a new routine for a different run.** If the saved run has been deleted, sync refuses rather than guessing, and the routine has to be recreated.
+</Note>
+
+From the CLI, `darpan automation sync <automationId>` does the same; see [Set up the Darpan CLI](/getting-started/set-up-darpan-cli#change-a-runs-conclusions-and-sync-a-routine).
+
+Sync when the drift report names a field you care about. Ignore it when it names one you deliberately diverged from — the routine is allowed to differ from its run, and Darpan reports the difference rather than correcting it for you.
+
+## Troubleshooting
+
+- If no saved runs appear, finish [Set up a reconciliation run](/guides/setup-reconciliation-run) first.
+- If a routine reports drift, compare the named fields against the saved run and use **Sync** only if you want the run's version to win.
+- If **Sync** is refused, the routine's saved run no longer exists. Recreate the routine against a current run.
+- If a schedule fires at an unexpected hour, or reconciles the wrong day, check the **Timezone** shown on the routine's schedule. It is the zone the routine was saved with, which may no longer match the tenant's. Correct it in the edit form. See [Timezone](#timezone).
+- If a routine's **Active**/**Inactive** toggle is disabled, or a schedule change is refused because it runs an audit's checks, change the schedule in that audit's settings. See [Routines behind an audit](#routines-behind-an-audit).
+- If the **Run email** fact is disabled, you are not a Tenant admin in the active tenant. If it shows **Set by audit** *name*, its audit sends the email; see [Routines behind an audit](#routines-behind-an-audit). For a run email that did not arrive, see [Run email never arrived](/troubleshooting/routines-and-alerts#run-email-never-arrived).
+- If saving or syncing is refused with a view-access message, your active tenant grants you view access only; changes to a routine need write access.
+- If no SFTP source appears, create or reactivate the required SFTP server from **Open SFTP Servers**.
+- If no API source appears, confirm the relevant system setup from [Set up Shopify](/guides/setup-shopify) or [Set up HotWax](/guides/setup-hotwax).
+- If a scheduled routine produces no matches, check source date ranges, remote file paths, schemas, and primary IDs before changing the schedule.

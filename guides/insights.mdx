@@ -1,0 +1,126 @@
+---
+title: "Insights"
+description: "Ask a question about your own data, read the answer as a summary and CSV files, and put it on a schedule that emails it."
+---
+
+Every audit already keeps copies of what it reads. An insight asks your own question of those copies: which orders sat backordered for three days, which findings are older than a week, what a saved run's newest differences add up to. You ask in plain words, the agent writes the insight and runs it before you see it, and a schedule can email the answer every morning.
+
+An insight only reads. It never writes to Darpan or to your systems, and it reads only what your audits keep, never a system live.
+
+## Before you start
+
+Confirm:
+
+- You are a Tenant admin or Company editor in the active tenant to write, run and save insights. Anyone with view access sees the list and each insight.
+- You are a Tenant admin to schedule an insight. A schedule sends the tenant's data out, so only a Tenant admin can set it up, switch it on or send it.
+- For the **Ask** box: the agent is on for your tenant and a Darpan admin has given you AI access, as for the audit agent. Without both the box does not appear. See [AI access](/guides/manage-users-and-access#ai-access).
+- What you want to read is kept. An insight reads a dataset's kept fields, a saved run's newest result, or an audit's findings. A field no audit keeps cannot be read.
+
+## Write an insight
+
+<Steps>
+<Step title="Open insights">
+
+Choose **Insights** on the Dashboard, or type `Insights` in Cmd+K. Choose **New insight**.
+
+</Step>
+<Step title="Ask for it">
+
+Type your question in **Ask** and choose **Ask**. The agent reads what your insights may read, writes the read and the script, and runs them on your data. Its run appears under **Runs** as **Agent's run**, and its reply sits under the box.
+
+When the agent needs to know which dataset, run or audit you mean, it asks one question, often with answers to choose. When the data is not kept by any audit, it says so and proposes nothing.
+
+Ask again to change it: the agent builds on the read and script on the page, your edits included. **Put back my version** restores what its last proposal replaced. Nothing is saved yet.
+
+</Step>
+<Step title="Check the data, the script and the result">
+
+The page reads top to bottom: **1 Data**, **2 Script**, **3 Result**.
+
+**Data** says what the insight reads, one sentence per input, for example "Open findings of" an audit, "The latest result of" a saved run, or "Records of" a dataset, with its window, conditions and fields. Select any part of the sentence to change that input in the **Data** popup, or choose the plus icon (**Add data**) to add one:
+
+| In the popup | What it sets |
+| --- | --- |
+| **Audit findings**, **A run's result** or **Kept records** | What it reads: what an audit found, a saved run's newest differences, or a system's records an audit keeps. |
+| **Audit**, **Saved run** or **Dataset** | Which one, picked by name. |
+| **last days** | Only rows from the last N days. Leave it empty for any time. |
+| **Only** | Conditions a row must meet. |
+| **Closed findings too** | For audit findings: closed ones as well as open. |
+| **Keep** | The fields the script gets. |
+| **The script calls it** | The input's name, as `input.`*name* in the script. |
+
+Choose **Save** to put it in the read. The code icon beside **Data** (**Read as JSON**) shows the read as JSON; an input with or-conditions, groups, measures or an order opens only there. The trash icon on an input removes it.
+
+**Script** holds the JEXL. The functions a script can call are listed under **fn: functions**, which opens [Insight functions](/reference/insight-functions).
+
+Choose the run button in **Result** (or press `Cmd/Ctrl+Enter`) to run the draft. Each run shows its summary, each file with its row count and its first 20 rows, any log lines, and how much work it took.
+
+</Step>
+<Step title="Name and save it">
+
+Select the title to rename **New insight**. Names are unique in a tenant. Choose **Save insight**.
+
+</Step>
+</Steps>
+
+## Schedule it
+
+<Steps>
+<Step title="Set up the schedule">
+
+Choose **Schedule** or **Sends to** on the fact strip. Answer **Set up the schedule.**:
+
+| Field | What it does |
+| --- | --- |
+| **When** | **Daily at** a time, on the tenant's clock (the zone is named beside it); **After an audit**, then the **Audit**; or **After a routine**, then the **Routine**. A routine that runs an audit's checks is not offered: pick its audit instead. |
+| **Email to** | Addresses as pills. Clicking in offers the tenant's members by name; type any other address, inside or outside your company, and press Enter or a comma. Each gets the summary and the files as CSV. Up to 50 addresses with **Cc**. |
+| **Cc** | Addresses copied on the email, picked the same way. |
+| **Chat space** | A switched-on chat space that gets the summary and which files go by email, never the files. **No chat** sends none. |
+| **On schedule** | Whether it runs by itself. |
+
+An address whose Darpan account is disabled is left out at every send. When only **Cc** addresses are left, they become the **Email to**; when none is left, the email is not sent.
+
+A schedule must send somewhere: an email address, a chat space, or a webhook. Choose **Save**.
+
+A webhook posts the result as JSON to a system your tenant connects to, such as your OMS, signed in with that connection. It is set through the API or CLI (`save#TenantQuerySchedule` with `webhook`), not in this popup, and the popup keeps it when you save. See [Deliveries](/reference/insights#deliveries).
+
+A schedule after an audit runs once each time the audit's run is done. A schedule after a routine runs once each time that routine's run ends complete, a run that found no data included; a run that failed or was cancelled does not start it. The **Schedule** fact then reads **After** *name*.
+
+</Step>
+<Step title="Save the insight">
+
+The popup and the **On schedule** switch beside the title change only this page. Choose **Save insight** to keep the insight and its schedule together. Until then the title shows **• edited**.
+
+</Step>
+<Step title="Preview what it would send">
+
+Choose **Preview send** (the eye icon in **Result**). It runs the saved insight now and says what it would send and where, without sending. Each file shows its name and row count, its header and its first 5 rows, then **…** *N* **more rows**, so you can check the columns before anything goes out. Any Tenant admin can preview. Only the schedule's owner sees **Send now**, which sends it once and records the run.
+
+</Step>
+</Steps>
+
+Whoever saves the schedule owns it, and it sends as them: the page says **Sends as** *name*, and lists where it sends in full for everyone who can see the insight. At every run Darpan checks the owner is still a member and a Tenant admin of the tenant. If not, the schedule switches itself off and sends nothing.
+
+Once an insight has a schedule, only a Tenant admin can change or delete it, and saving it makes that admin the schedule's owner. A config restore or import that creates or changes an insight switches its schedules off, for a Tenant admin to switch on again.
+
+A run that returns nothing sends nothing. Every file a schedule emails is logged with the addresses it went to.
+
+## Find and pin insights
+
+The **Insights** page is laid out like the Dashboard. **Pinned Insights** come first: drag an insight's tile there to pin it, or out to unpin it. Pins are your own and kept per tenant, so pins in one tenant leave the others alone.
+
+The other insights follow as tiles grouped by what they read: **Audit findings**, **Run results**, **Kept records**, and **Script only** for an insight that reads nothing. Each heading carries its count, and a long group shows six tiles and **more**. Open an insight to see its schedule, where it sends and how its last scheduled run went, on the fact strip. Runs from the insight's page never count as its last run.
+
+Links to the old **Tenant Settings** scripts pages and the old queries pages still open the same insight.
+
+## Delete an insight
+
+Choose the trash icon beside **Save insight**. The popup asks **Delete** *name*?; choose the trash icon in it to confirm. Its schedule stops with it.
+
+## Expected result
+
+Your questions are on the **Insights** page, the ones you use most pinned at the top. A scheduled one shows when it runs, **Daily at** its time or **After** its audit or routine, and where it sends, and its email arrives with the summary and its files.
+
+## Next step
+
+For statuses, limits and the read format, see [Insights](/reference/insights) in the reference. If a run fails or a schedule stops, see [Insights](/troubleshooting/insights) in troubleshooting.

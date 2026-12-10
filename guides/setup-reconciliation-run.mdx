@@ -14,13 +14,13 @@ Confirm:
 - For file uploads, the file type is known: CSV or JSON. Saved schemas exist for JSON sources, or you are ready to create them from the setup flow.
 - For API sources, the connection exists: see [Set up Shopify](/guides/setup-shopify) or [Set up HotWax](/guides/setup-hotwax).
 - Each source has a stable primary ID field, or a set of fields that together identify a record.
-- The saved run name is clear enough to recognize later from **Open Runs Settings**, **Run Reconciliation**, and automation setup.
+- The saved run name is clear enough to recognize later from **Open Runs Settings**, **Start a Run**, and routine setup.
 
 ## What Darpan saves
 
 | Setup choice | Why it matters |
 | --- | --- |
-| Run name and description | Identifies the saved setup in run history, automation setup, and result review. |
+| Run name and description | Identifies the saved setup in run history, routine setup, and result review. |
 | Source systems | Tells Darpan which systems are being compared. |
 | Source mode | **File upload** or **API** for each side. |
 | Config and endpoint | For API sources, the saved connection and the endpoint to extract from. |
@@ -36,7 +36,7 @@ Confirm:
 
 On Home, choose **Create Run**. Answer **What kind of run?** with **Sync** (do two systems hold the same records?). The other two choices build different kinds of run: **Lifecycle** (see [Lifecycle runs](/guides/lifecycle-runs)) and **Audit** (see [Audits](/guides/audits)).
 
-You can also open [**Ask Darpan**](/getting-started/ask-darpan-navigation), search for **Create Reconciliation Flow**, and open the result. That goes straight to the Sync flow.
+You can also open [**Ask Darpan**](/getting-started/ask-darpan-navigation), search for **Create Sync Run**, and open the result. That goes straight to the Sync flow.
 
 </Step>
 <Step title="Name the saved run">
@@ -68,12 +68,12 @@ Repeat for the second source. The two sides must read from different endpoints; 
 
 The last card, **How should Darpan compare these two systems?**, is the rules board. Draw the field comparisons and add any exclusions, then choose **Save run**. See [Author reconciliation rules](/guides/author-rules) for how the board works.
 
-Darpan saves the run setup so it can be executed manually or reused by an automation.
+Darpan saves the run setup so it can be executed manually or reused by a routine.
 
 </Step>
 <Step title="Confirm the setup">
 
-Open **Ask Darpan**, search for **Open Runs Settings**, and confirm the saved run appears. Use **Run Reconciliation** when you are ready to execute it once with files or connection-backed data.
+Open **Ask Darpan**, search for **Open Runs Settings**, and confirm the saved run appears. Use **Start a Run** when you are ready to execute it once with files or connection-backed data.
 
 </Step>
 </Steps>
@@ -102,7 +102,7 @@ Which endpoints a source offers is controlled per source configuration; see [End
 
 ## Expected result
 
-The saved run can be selected from **Run Reconciliation** and from the automation setup flow. It should clearly show what two systems are compared and which record IDs are used for matching.
+The saved run can be selected from **Start a Run** and from the routine setup flow. It should clearly show what two systems are compared and which record IDs are used for matching.
 
 ## Change rules later
 

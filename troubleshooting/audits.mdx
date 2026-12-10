@@ -10,9 +10,9 @@ For how audits work, see [Set up an audit](/guides/audits) and [Read the audit r
 ## The audit did not run this morning
 
 - **Daily is off.** A new audit's schedule starts off, set to 06:00 in the tenant's time zone. Open the gear (**Audit settings**) and turn **Daily schedule** on.
-- **Its automations were changed one by one.** The audit owns its schedule. The automations behind its checks show **Set by audit** *name* under **Schedule** and follow the audit's **Daily schedule**, time, and timezone. Change the schedule in **Audit settings**, not on an automation.
+- **Its routines were changed one by one.** The audit owns its schedule. The routines behind its checks show **Set by audit** *name* under **Schedule** and follow the audit's **Daily schedule**, time, and timezone. Change the schedule in **Audit settings**, not on a routine.
 - **It is not due yet.** Before the audit's scheduled time, the page shows yesterday's morning, the last one that was due. Today's shows once the scheduled time passes or a check runs today.
-- **A peak period is holding it.** A peak period's sync lag allowance can start the morning's checks up to a day late. Until they run, the page shows the morning the last held run reported, and each automation behind the audit shows its next run "moved for" the peak period.
+- **A peak period is holding it.** A peak period's sync lag allowance can start the morning's checks up to a day late. Until they run, the page shows the morning the last held run reported, and each routine behind the audit shows its next run "moved for" the peak period.
 - **The run is waiting.** Audit runs wait in a queue when the instance is busy. **Run health** shows **Queued**, or **Queued · retry, attempt** *N* when a failed run is trying again. A queued run starts on its own. A play or a re-check that fails is never retried on its own: play it, or re-check, again. See [the run queue](/reference/reconciliation-runs#run-queue).
 
 To run it now, choose the play icon (**Run audit**) beside the audit's name.
@@ -48,7 +48,7 @@ When **Partial** says "Records changed since the last read were not re-read:" an
 
 ## A check stopped running after an import
 
-A check that an import or a restored config version took off its last statement is skipped. Its automation runs any other checks it carries, and nothing is lost: the check had no statement to report a finding to.
+A check that an import or a restored config version took off its last statement is skipped. Its routine runs any other checks it carries, and nothing is lost: the check had no statement to report a finding to.
 
 If the unlink was on purpose, nothing needs doing. If it was not, link the check to a statement again with a config import, or restore the config version from before it. See [A check on no statement](/guides/audits#a-check-on-no-statement).
 
@@ -66,7 +66,7 @@ To check one finding now, open it and choose **Resolve finding**. Darpan reads t
 | --- | --- |
 | **Resolved. The finding is closed.** | The check no longer sees the problem. |
 | **Still open. The cause above is from this check.** | The problem is still there. The cause shown is from this check, so read it again: the fix may be in a different system than you expected. |
-| "Finding *id* cannot be re-checked: its check has no automation yet (play the audit once)." | The check has never run. Choose **Run audit** once, then try again. |
+| "Finding *id* cannot be re-checked: its check has no routine yet (play the audit once)." | The check has never run. Choose **Run audit** once, then try again. |
 
 There is no control that marks a finding fixed by hand. Resolve does not count as a check run, so **Run health** does not change.
 
