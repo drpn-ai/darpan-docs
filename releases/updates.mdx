@@ -32,7 +32,7 @@ Covers 3.8.0. With app `v4.7.0` and CLI `0.8.0`.
 
 ### Automations
 
-- A new automation runs a saved run built on rules; saved runs built on a mapping are no longer offered. An automation already on a mapping run keeps it. See [Set up an automation](/guides/setup-automation).
+- A new automation runs a saved run built on rules; saved runs built on a mapping are no longer offered. An automation already on a mapping run keeps it. See [Set up an automation](/guides/set-up-a-routine).
 
 ### Connections
 
@@ -69,9 +69,9 @@ Covers 3.7.0 to 3.7.2. With app `v4.6.4` and CLI `0.7.3`.
 
 ### Queries
 
-- A schedule's **Email to** and **Cc** take addresses as pills. Clicking in offers your tenant's members by name; any other address can still be typed. Text that is not an email address is refused when you save. See [Schedule it](/guides/queries#schedule-it).
-- A schedule can post its result to a system your tenant connects to, such as your OMS, signed in with that connection. It is set through the API or CLI. See [Deliveries](/reference/queries#deliveries).
-- A query can read an audit's latest morning through the `auditReport` source: the run, each statement with its checks, and the open and just-fixed findings with their records, history, cause and fix. See [What a query may read](/reference/queries#what-a-query-may-read).
+- A schedule's **Email to** and **Cc** take addresses as pills. Clicking in offers your tenant's members by name; any other address can still be typed. Text that is not an email address is refused when you save. See [Schedule it](/guides/insights#schedule-it).
+- A schedule can post its result to a system your tenant connects to, such as your OMS, signed in with that connection. It is set through the API or CLI. See [Deliveries](/reference/insights#deliveries).
+- A query can read an audit's latest morning through the `auditReport` source: the run, each statement with its checks, and the open and just-fixed findings with their records, history, cause and fix. See [What a query may read](/reference/insights#what-an-insight-may-read).
 
 ### Run results
 
@@ -171,7 +171,7 @@ Covers 3.6.0 to 3.6.10. With app `v4.5.16` and CLI `0.7.3`.
 
 ### Notifications
 
-- An automation can email each finished run to the people a Tenant admin picks under **Run email** on its dashboard (3.6.5), in the words of its chat card. A quiet day sends its one line. A run that did not run, or a saved run started by hand, sends none, and a disabled account is never mailed. An automation behind an audit's checks shows **Set by audit** *name*: its audit sends one email per audit run. See [Email each run](/guides/setup-automation#email-each-run).
+- An automation can email each finished run to the people a Tenant admin picks under **Run email** on its dashboard (3.6.5), in the words of its chat card. A quiet day sends its one line. A run that did not run, or a saved run started by hand, sends none, and a disabled account is never mailed. An automation behind an audit's checks shows **Set by audit** *name*: its audit sends one email per audit run. See [Email each run](/guides/set-up-a-routine#email-each-run).
 - A run that is stopped before it finishes posts a neutral line and its run page says why. Raw error text never reaches your chat rooms.
 - A sync pair's **Oldest** names the same order as its past orders table. With none listed, it shows the pulse's last reading and its time, even when nothing is waiting (app 4.5.12).
 - A sync pulse whose upstream data can't be read no longer says it caught up. A new sync pair starts with the pulse off; peak periods still turn it on.
@@ -207,7 +207,7 @@ Covers 3.6.0 to 3.6.10. With app `v4.5.16` and CLI `0.7.3`.
 - The Requests and Roadmap page and the unused AI provider settings are gone. Creating a user needs an email address.
 - A query schedule owned by a Darpan admin is no longer switched off at its first run (3.6.1).
 - A query that reads audit findings can read each finding's order, SKU, location and backordered items (3.6.4). A query schedule can run after an audit, once each time its run is done (3.6.4).
-- A query's schedule runs **Daily at** a time, **After an audit** or **After a run automation**, chosen on the query's page (3.6.5). After an automation, it runs once each time that automation's run ends complete, a run with no data included. Saving a schedule without changing when it runs keeps its audit or automation. See [Queries](/guides/queries#schedule-it).
+- A query's schedule runs **Daily at** a time, **After an audit** or **After a run automation**, chosen on the query's page (3.6.5). After an automation, it runs once each time that automation's run ends complete, a run with no data included. Saving a schedule without changing when it runs keeps its audit or automation. See [Queries](/guides/insights#schedule-it).
 - **Preview send** shows each file's name, row count, header and first 5 rows (app 4.5.6), so the columns can be checked before **Send now**.
 - **Run** on a saved query, and running a query from the CLI, answer again instead of stopping with an error (3.6.4).
 
@@ -265,7 +265,7 @@ Covers 3.4.0 to 3.4.16. With app `v4.4.14` and CLI `0.5.0`.
 - The Darpan CLI can make any change your role allows in the app (3.4.11, CLI `0.3.0`). That covers runs, automations, audits and their statements, peak periods, sync pairs, notification routes, queries and their schedules, finding acknowledgements, **Config history** restores, and the audit agent's proposals. A change is sent only with `--yes`. Connection credentials, sign-in, two-factor, passkeys, CLI access, and Shopify or Slack installs stay in the app. See [Set up the Darpan CLI](/getting-started/set-up-darpan-cli#make-other-changes).
 - Only an editor can switch which endpoints a connection reads (3.4.11). A view-only member could switch them.
 - A run's read options can be changed after it is made (3.4.10, app `v4.4.12`). The run's **Ruleset Manager** lists them in **Read options**, under **Filters**: **Keep exchange orders**, **Order items**, **Order lines** and the returns switches, each with a switch that saves the run at once. Before, you picked them only while creating the run. An automation reads the change after **Sync**. See [Exchanges](/guides/returns-and-exchanges#exchanges).
-- An automation runs on its own copy of its saved run's filters, as it does its sources. A filter edit on the run reaches the automation's scheduled and audit runs only after **Sync**, and the automation names the side whose filters differ (3.4.1; 3.4.0 had automations read the run's filters live). A config bundle or version saved on 3.4.0 carries no automation filters: importing or restoring it gives each automation its run's filters. See [Keep an automation in step with its run](/guides/setup-automation#keep-an-automation-in-step-with-its-run).
+- An automation runs on its own copy of its saved run's filters, as it does its sources. A filter edit on the run reaches the automation's scheduled and audit runs only after **Sync**, and the automation names the side whose filters differ (3.4.1; 3.4.0 had automations read the run's filters live). A config bundle or version saved on 3.4.0 carries no automation filters: importing or restoring it gives each automation its run's filters. See [Keep an automation in step with its run](/guides/set-up-a-routine#keep-a-routine-in-step-with-its-run).
 - **Run now** reads both sides of a run in the tenant you started it in (3.4.2). A run started from a tab or the CLI in one tenant, while your saved tenant was another, could read its second side without the fields its rules need: every order an **Item Sync** mismatch, or half the returns missing. Scheduled runs were not affected.
 - The exchange presence check looks up every unmatched exchange in the window (3.4.2). It stopped at 200 and reported the rest as deferred, so a weekly window left most exchanges unchecked. See [Returns and exchanges](/guides/returns-and-exchanges).
 - Conclusions have their own page. The pencil beside **Conclusions** in the **Ruleset Manager** opens it: each conclusion reads as plain lines and edits one line at a time, and **Save conclusions** saves the list once. A condition can test **is less than**. See [Edit a run's conclusions](/guides/review-results#edit-a-runs-conclusions).
@@ -273,11 +273,11 @@ Covers 3.4.0 to 3.4.16. With app `v4.4.14` and CLI `0.5.0`.
 
 ### Queries
 
-- Tenant scripts are now queries. Type a question in **Ask** and the agent writes a read over what your audits keep (a dataset's kept fields, a saved run's newest result, an audit's findings) and a script, and runs it before you see it. The answer is a summary and up to five CSV files. See [Queries](/guides/queries).
+- Tenant scripts are now queries. Type a question in **Ask** and the agent writes a read over what your audits keep (a dataset's kept fields, a saved run's newest result, an audit's findings) and a script, and runs it before you see it. The answer is a summary and up to five CSV files. See [Queries](/guides/insights).
 - Queries have their own page (3.4.3): **Queries** on the Dashboard, or Cmd+K. Like the Dashboard, it shows your **Pinned Queries** first (drag a query there; pins are yours, per tenant), then the rest grouped by what they read. Tenant Settings no longer lists them, and old links still open the same query.
 - A query reads top to bottom (3.4.3): **Data**, **Script**, **Result**. **Data** says in a sentence what it reads; select it to pick an audit's findings, a run's result or kept records by name in the **Data** popup, with the days, conditions and fields to keep. The read's JSON is one icon away.
 - A Tenant admin can schedule a query daily. It emails the summary and the files to any address, and can post the summary to a chat space. It sends as whoever saved it, and switches off if that person is no longer a Tenant admin of the tenant. Once a query has a schedule, only a Tenant admin can change it, and a config restore or import that changes it switches its schedules off. Every emailed file is logged with its recipients.
-- Your scripts are moved for you. Each becomes a query with the same name and code, and each schedule arrives switched off, still posting to its chat space, until a Tenant admin switches it on. A script that read a run result arrives switched off too: its rows now arrive flat, so check it before switching it on. See [A schedule from before 3.4.0 stopped posting](/troubleshooting/queries#schedules).
+- Your scripts are moved for you. Each becomes a query with the same name and code, and each schedule arrives switched off, still posting to its chat space, until a Tenant admin switches it on. A script that read a run result arrives switched off too: its rows now arrive flat, so check it before switching it on. See [A schedule from before 3.4.0 stopped posting](/troubleshooting/insights#schedules).
 
 ### Audits
 
