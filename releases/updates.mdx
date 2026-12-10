@@ -8,16 +8,17 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
-<Update label="v3.9.2" description="December 10, 2026" tags={["Runs", "Audits", "Connections", "Sign-in", "Settings", "CLI"]}>
+<Update label="v3.9.3" description="December 10, 2026" tags={["Runs", "Audits", "Connections", "Sign-in", "Settings", "CLI"]}>
 
 - Queries are now Insights and automations are now Routines. Old links still open them.
 - An insight's schedule can be held to the weekdays you pick, at a time or after an audit or a routine.
 - An audit finding names its order by its Shopify order name, such as #GOR197395235.
 
-Covers 3.9.0 to 3.9.2. With app `v4.8.0` to `v4.8.4` and CLI `0.8.0`.
+Covers 3.9.0 to 3.9.3. With app `v4.8.0` to `v4.8.5` and CLI `0.8.0`.
 
 ### Insights and routines
 
+- Playing an insight shows every row of each file, not the first 20, and each file has a download button that saves the same CSV a schedule sends. An insight's script can be as long as it needs, and every save that changes it is kept. See [Insights](/guides/insights).
 - An insight's schedule reads in two parts: when it runs, with a square per weekday, and where it sends. The on/off switch sits at the top.
 - Queries are now called Insights, at `/insights`, and automations are now called Routines, at `/routines`. An old address or link opens the new page, and Ask Darpan still finds them by their old names. Emails, chat cards and messages use the new names. See [Insights](/guides/insights) and [Set up a routine](/guides/set-up-a-routine).
 - An insight reads everything an audit keeps about a finding: its statement, check, category and cause codes, its diagnosis, every record with all of its fields, and the finding as its page shows it, with its fix and history. A script can read any field your systems sent, under the name your read gave it. See [Insights reference](/reference/insights).
