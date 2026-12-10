@@ -8,22 +8,27 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
-<Update label="v3.9.0" description="December 10, 2026" tags={["Runs", "Audits", "Connections", "Sign-in", "Settings", "CLI"]}>
+<Update label="v3.9.1" description="December 10, 2026" tags={["Runs", "Audits", "Connections", "Sign-in", "Settings", "CLI"]}>
 
 - Queries are now Insights and automations are now Routines. Old links still open them.
+- An insight's schedule can be held to the weekdays you pick, at a time or after an audit or a routine.
 - An audit finding names its order by its Shopify order name, such as #GOR197395235.
-- Approving a CLI sign-in says how long it lasts, and sign-in emails list their facts in a small table.
 
-Covers 3.9.0. With app `v4.8.0` and CLI `0.8.0`.
+Covers 3.9.0 to 3.9.1. With app `v4.8.0` to `v4.8.1` and CLI `0.8.0`.
 
 ### Insights and routines
 
 - Queries are now called Insights, at `/insights`, and automations are now called Routines, at `/routines`. An old address or link opens the new page, and Ask Darpan still finds them by their old names. Emails, chat cards and messages use the new names. See [Insights](/guides/insights) and [Set up a routine](/guides/set-up-a-routine).
+- An insight's schedule popup asks **When**: **At a time**, **After an audit** or **After a routine**. **Day** holds any of them to the weekdays you pick; left empty, it runs every day. After an audit or a routine, only a run that ends on a picked day starts it. The **Schedule** fact names the days, such as Mondays and Saturdays after Month close, and so do chat messages. See [Schedule it](/guides/insights#schedule-it).
 
 ### Audits
 
 - A findings row names the order by its order name alone, such as #GOR197395235, not by a sentence with its HotWax id. A finding about no order, such as an invoice, keeps its record's short name. The line at the top of an open finding names the order by that name once. See [Audit report](/guides/audit-report).
 - A cause Darpan finds on its own now follows what your conclusions set for it, as one of your own conclusions does: **Expected** or **Hidden** keeps its records out of the findings, and its owner is the finding's owner.
+
+### Runs
+
+- Picking a record or a group on a run's results keeps your place: the list stays on its page of records and where you had scrolled.
 
 ### Connections
 
@@ -33,6 +38,7 @@ Covers 3.9.0. With app `v4.8.0` and CLI `0.8.0`.
 
 - The page where you approve a CLI sign-in says how long the CLI stays signed in: 7 days, or 12 hours for darpan-admin. It has no **Deny**: if the request is not yours, close the page, and it expires in 10 minutes. The link to an authenticator code reads **Use authenticator**. See [Sign in](/getting-started/set-up-darpan-cli#sign-in).
 - The welcome email gives where to sign in, the username, the temporary password and the tenant in a small table, and no longer names the role. The new-browser and CLI sign-in emails show their facts the same way, and the password reset email centres its code. See [Create a user and grant access](/guides/manage-users-and-access#create-a-user-and-grant-access).
+- While Darpan cannot be reached, the sign-in page takes nothing and says so. It opens by itself once Darpan answers, with what you typed still there. See [Login and session](/troubleshooting/login-and-session).
 
 </Update>
 
