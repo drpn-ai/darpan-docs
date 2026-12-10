@@ -8,13 +8,13 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
-<Update label="v3.9.3" description="December 10, 2026" tags={["Runs", "Audits", "Connections", "Sign-in", "Settings", "CLI"]}>
+<Update label="v3.9.4" description="December 10, 2026" tags={["Runs", "Audits", "Connections", "Sign-in", "Settings", "CLI"]}>
 
 - Queries are now Insights and automations are now Routines. Old links still open them.
 - An insight's schedule can be held to the weekdays you pick, at a time or after an audit or a routine.
 - An audit finding names its order by its Shopify order name, such as #GOR197395235.
 
-Covers 3.9.0 to 3.9.3. With app `v4.8.0` to `v4.8.5` and CLI `0.8.0`.
+Covers 3.9.0 to 3.9.4. With app `v4.8.0` to `v4.8.5` and CLI `0.8.0`.
 
 ### Insights and routines
 
@@ -26,6 +26,7 @@ Covers 3.9.0 to 3.9.3. With app `v4.8.0` to `v4.8.5` and CLI `0.8.0`.
 
 ### Audits
 
+- **Re-check all** finishes on a statement with hundreds of open findings: it re-checks them in several short runs, at most 100 orders each, instead of one read that could time out.
 - A findings row names the order by its order name alone, such as #GOR197395235, not by a sentence with its HotWax id. A finding about no order, such as an invoice, keeps its record's short name. The line at the top of an open finding names the order by that name once. See [Audit report](/guides/audit-report).
 - A cause Darpan finds on its own now follows what your conclusions set for it, as one of your own conclusions does: **Expected** or **Hidden** keeps its records out of the findings, and its owner is the finding's owner.
 
