@@ -23,8 +23,29 @@ What we shipped most recently and what we are building next, in order. Shipped w
   <div className="rm-step">
     <div className="rm-step-marker">1</div>
     <div>
-      <p><strong>Fulfillment reconciliation</strong> <span className="rm-pill-next">Next up</span> <span className="rm-pill-surface">Engine · App</span></p>
-      <p className="rm-muted">Check that items completed in Shopify are completed in HotWax OMS, the same way orders are reconciled today.</p>
+      <p><strong>Partly shipped orders, checked line by line</strong> <span className="rm-pill-next">In progress</span> <span className="rm-pill-surface">Engine · Audits</span></p>
+      <p className="rm-muted">Every line HotWax completes must be fulfilled in Shopify. An order that ships in parts is checked as each part ships, not only once the whole order is complete.</p>
+    </div>
+  </div>
+  <div className="rm-step">
+    <div className="rm-step-marker">2</div>
+    <div>
+      <p><strong>Catalog chain</strong> <span className="rm-pill-next">Next up</span> <span className="rm-pill-surface">Engine · Runs</span></p>
+      <p className="rm-muted">Every active Shopify SKU is in HotWax, and on to NetSuite. A ready-made run for every tenant on Shopify, HotWax and NetSuite.</p>
+    </div>
+  </div>
+  <div className="rm-step">
+    <div className="rm-step-marker">3</div>
+    <div>
+      <p><strong>A finding names the item with no NetSuite product id</strong> <span className="rm-pill-surface">App · Audits</span></p>
+      <p className="rm-muted">When an order misses NetSuite because one of its items has no NetSuite product id, the finding shows that line, so you don't have to open the order and check each item. From [feature requests](/releases/feature-requests).</p>
+    </div>
+  </div>
+  <div className="rm-step">
+    <div className="rm-step-marker">4</div>
+    <div>
+      <p><strong>Tenant members in Settings</strong> <span className="rm-pill-surface">App</span></p>
+      <p className="rm-muted">A tenant admin adds and removes members, and every member can see who is in the tenant.</p>
     </div>
   </div>
 </div>
