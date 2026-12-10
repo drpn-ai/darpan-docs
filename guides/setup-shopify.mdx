@@ -20,7 +20,7 @@ Confirm:
 - The Shopify shop or Admin API URL is known.
 - The Shopify API version, if not the default `2026-10`. See [API version](#api-version).
 - The timezone for Shopify date windows is known.
-- The Shopify access token can read orders, and returns if you will reconcile returns. Without `read_all_orders`, Shopify only serves orders from the last 60 days.
+- The Shopify access token can read orders, returns if you will reconcile returns, and products if you will read product variants. Without `read_all_orders`, Shopify only serves orders from the last 60 days.
 
 ## Steps
 
@@ -69,6 +69,7 @@ From `2026-10`, Shopify calls some orders it used to call unfulfilled **Fulfillm
 | **Orders** | Orders, for order reconciliation. Turn on the side's **Order lines** option to also read each order's lines, so an audit finding lists them; it is off by default. You can switch it later in **Read options** on the run's **Ruleset Manager**. |
 | **Order lines** | One record per order-line unit, so a quantity shortfall on a line is visible. No point lookup. |
 | **Returns** | One record per refund or return, for [returns reconciliation](/guides/returns-and-exchanges). |
+| **Product variants** | Every variant in the shop's catalogue, with its SKU, product status, and gift-card and shipping flags. It reads the whole catalogue, with no date window, and leaves out variants of draft and archived products. |
 
 Run pickers and results name these by source, for example **Shopify returns** and **Shopify order lines**.
 
