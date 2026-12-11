@@ -8,13 +8,13 @@ What we shipped most recently and what we are building next, in order. Shipped w
 ## Recently shipped
 
 <div className="rm-card">
-  <p><strong>v3.9.5 — Insights and Routines, insights that read every finding whole and give every row, schedules held to the days you pick, and findings named by their order</strong> <span className="rm-pill">Shipped · Dec 2026</span></p>
-  <p className="rm-muted">Queries are now Insights and automations are now Routines, and old links still open them. An insight reads everything an audit keeps about a finding, every record and field included, and its schedule can run only on the weekdays you pick, at a time or after an audit or a routine. Playing an insight shows every row, each file downloads as CSV, and a script has no length cap. An audit finding names its order by its Shopify order name, and a cause Darpan finds on its own follows what your conclusions set for it. A new Shopify endpoint reads the whole product catalogue. The CLI approve page says how long a sign-in lasts, and the welcome and sign-in emails list their facts in a small table. A run's list keeps its page and scroll when you pick a record, and sign-in waits for Darpan to answer, then opens by itself. Re-check all finishes on statements with hundreds of open findings. See [Release updates](/releases/updates).</p>
+  <p><strong>v3.10.0 — Darpan's own agents on watch, a tenant per tab, and findings that name the product with no NetSuite id</strong> <span className="rm-pill">Shipped · Dec 2026</span></p>
+  <p className="rm-muted">Darpan's own agents now watch production on a schedule: they sort Unexplained findings, turn log errors into fixes, look for cheaper reads, and write a morning digest and replies. For a dry week they propose and draft, and only the sorting on one tenant applies changes, at most 2 a day. Each browser tab keeps its own tenant. A finding held up by a product with no NetSuite id names every such product and lists the order's lines. Turning a statement off stops its check reading, a stalled check no longer holds back the morning update, and an insight webhook posts only over https. See [Release updates](/releases/updates).</p>
 </div>
 
 <div className="rm-card">
-  <p><strong>v3.8.0 — runs that say when records were left unchecked, Expected rows that count in nothing, and old Shopify returns read whole</strong> <span className="rm-pill">Shipped · Dec 2026</span></p>
-  <p className="rm-muted">A run that left records unchecked reads Partial, with the records and the reason, and the CLI's run wait says so. Records a conclusion shows as Expected are listed on their own and count in no total. A return on a Shopify order past the 60-day read limit is read whole through the order's own event. A finding closes only on its own statement's clean verdict and shows its audit's hints. New routines run saved runs built on rules. Sums over repeated keys add decimals exactly. See [Release updates](/releases/updates).</p>
+  <p><strong>v3.9.5 — Insights and Routines, insights that read every finding whole and give every row, schedules held to the days you pick, and findings named by their order</strong> <span className="rm-pill">Shipped · Dec 2026</span></p>
+  <p className="rm-muted">Queries are now Insights and automations are now Routines, and old links still open them. An insight reads everything an audit keeps about a finding, every record and field included, and its schedule can run only on the weekdays you pick, at a time or after an audit or a routine. Playing an insight shows every row, each file downloads as CSV, and a script has no length cap. An audit finding names its order by its Shopify order name, and a cause Darpan finds on its own follows what your conclusions set for it. A new Shopify endpoint reads the whole product catalogue. The CLI approve page says how long a sign-in lasts, and the welcome and sign-in emails list their facts in a small table. A run's list keeps its page and scroll when you pick a record, and sign-in waits for Darpan to answer, then opens by itself. Re-check all finishes on statements with hundreds of open findings. See [Release updates](/releases/updates).</p>
 </div>
 
 ## Up next, in order
@@ -36,13 +36,6 @@ What we shipped most recently and what we are building next, in order. Shipped w
   </div>
   <div className="rm-step">
     <div className="rm-step-marker">3</div>
-    <div>
-      <p><strong>A finding names the item with no NetSuite product id</strong> <span className="rm-pill-surface">App · Audits</span></p>
-      <p className="rm-muted">When an order misses NetSuite because one of its items has no NetSuite product id, the finding shows that line, so you don't have to open the order and check each item. From [feature requests](/releases/feature-requests).</p>
-    </div>
-  </div>
-  <div className="rm-step">
-    <div className="rm-step-marker">4</div>
     <div>
       <p><strong>Tenant members in Settings</strong> <span className="rm-pill-surface">App</span></p>
       <p className="rm-muted">A tenant admin adds and removes members, and every member can see who is in the tenant.</p>

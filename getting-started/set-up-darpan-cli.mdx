@@ -99,7 +99,7 @@ The choice is saved on this machine. To use a different tenant for one command, 
 | `darpan runs` | The saved runs you can start. |
 | `darpan run start <id>` then `darpan run wait <id>` | Start a saved run and wait for it to finish. A run that finished but left some records unchecked (**Partial** in the app) ends the wait as a success, with the note `The run finished, but some records were not checked.` |
 | `darpan result <id>` | A run's result, or only its differences. |
-| `darpan audits` and `darpan report` | Your tenant's audits, and one morning's audit report as the audit page shows it. |
+| `darpan audits` and `darpan report` | Your tenant's audits, and one morning's audit report as the audit page shows it. With no `--audit`, `report` and the other audit commands use your tenant's only audit; with several, name one with `--audit <code>` from `darpan audits`. |
 | `darpan findings list` and `darpan findings show <id>` | Audit findings, filtered and paged; one finding in full. |
 | `darpan findings by-order` | Every open finding, past the report's 50: one row per order, with its lines folded in, and one per return or credit memo. Add `--state acknowledged` or `--state all` for the others. |
 | `darpan guide` | The usual path, limits, and what each role can do. |
@@ -202,6 +202,7 @@ The CLI keeps its key in `~/.config/darpan`. Signing out removes it.
 | **Your CLI session has expired.** | The sign-in reached its 7 days, or your access ended. Run `darpan login`; if it fails, ask for access again. |
 | "&lt;method&gt; changes something; nothing was sent." | That method changes your tenant's data. Check the change, then run the same command with `--yes`. |
 | "&lt;method&gt; is not available to the Darpan CLI." | Connection credentials, sign-in and installs stay in the app. Make that change there. |
+| "This tenant has several audits (…); pick one with --audit." or "This tenant has no audit." | An audit command was run with no `--audit`, and the tenant does not have exactly one audit. Run `darpan audits`, then add `--audit <code>`. Needs CLI `0.8.1` or later; an older CLI used `month-close` when you left it out. |
 | "Two-factor is required for this account. Set it up in the Darpan app, then run darpan login again." | Your role requires two-factor. Set it up in the app (see [Two-factor sign-in](/guides/two-factor)), then run `darpan login`. |
 
 ## Next step

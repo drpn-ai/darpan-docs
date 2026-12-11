@@ -92,9 +92,7 @@ When a command has nothing to offer, Ask Darpan answers rather than showing an e
 
 Changes the active tenant. Type `/switch-tenant` followed by the tenant name.
 
-<Warning>
-The active tenant is a **server-side account preference, not a per-tab setting**. Switching it re-points every other tab you have open, including ones you believe you left untouched. Darpan says so when the switch succeeds — it is the part that cannot be guessed from the screen in front of you.
-</Warning>
+The switch moves only the tab you are in; other open tabs keep their own tenant. When it succeeds, the notice pill says **Now on** *tenant*. A new tab opens on the tenant you last switched to.
 
 Darpan distinguishes a switch the server refused from one that never reached a verdict, and reports the outcome in the notice pill at the top of the screen.
 
@@ -110,6 +108,6 @@ These run as soon as you choose them; they take no argument. There is no user me
 
 ## Tenant-scoped links
 
-Opening a link that belongs to another tenant switches the active tenant to match, so the link resolves to the record it names rather than failing.
+Opening a link that belongs to another tenant switches that tab to the link's tenant, so the link resolves to the record it names rather than failing. Other open tabs keep their own tenant.
 
-Because that changes a setting shared by every tab, Darpan says which tenant you were moved into, in the notice pill at the top of the screen. The notice shows once, for a few seconds, and does not come back on later pages. Ask Darpan's tenant row shows the active tenant at any time.
+Darpan says which tenant the tab moved into, **Now on** *tenant*, in the notice pill at the top of the screen. The notice shows once, for a few seconds, and does not come back on later pages. Ask Darpan's tenant row shows the tab's active tenant at any time.

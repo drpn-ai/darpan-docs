@@ -8,6 +8,44 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
+<Update label="v3.10.0" description="December 11, 2026" tags={["Audits", "Runs", "Alerts", "Connections", "Sign-in", "CLI"]}>
+
+- Darpan's own agents now watch production on a schedule: one sorts Unexplained findings, one turns errors in the logs into fixes, one looks for cheaper reads, and others write a morning digest and draft replies. For a dry week from 11 December they propose and draft but change nothing. The one exception is sorting on Gorjana, which applies at most 2 changes of cause a day. Other tenants go live one by one after the dry week.
+- Each browser tab keeps its own tenant. Opening another tenant's link in a new tab no longer moves the tabs you already have open.
+- A "Product not in NetSuite" cause names every product of the order that has no NetSuite id, and the finding lists the order's lines.
+
+Covers 3.10.0. With app `v4.8.8` and CLI `0.8.1`.
+
+### Audits
+
+- A finding caused by a product with no NetSuite id names each such product of the order, in SKU order, as SKU *sku*, HotWax product *id*, and lists the order's lines, so you don't have to open the order and check each item. See [Audit report](/guides/audit-report#read-the-audit-page).
+- Turning a statement off now stops its check from reading: a check no switched-on statement uses is paused, and turning a statement back on puts it on the audit's schedule again. See [Audit settings](/guides/audits#audit-settings).
+- A check that stalls and is stopped no longer holds back the morning's update. The update goes out with the checks that ran, and the Darpan team is told which check stopped. See [Audit settings](/guides/audits#audit-settings).
+
+### Runs
+
+- A conclusion's **When** line can test a field that holds a list, such as a NetSuite line's fulfillments: **is empty** holds when the list has none, and **is not empty** when it has some. The value a finding shows reads `IF1, IF2`, or nothing, never `[]`. See [Review results](/guides/review-results).
+
+### Insights
+
+- An insight schedule's webhook posts only to an `https` address that Darpan's outbound rules allow. Saving a schedule, and every post, refuse a connection with an `http://` address. See [Insights](/troubleshooting/insights).
+- An insight's **Data** sentence reads as one sentence: **Keeps** stays on the line with the first field it keeps, the sentence ends with a full stop, and a condition on a finding's statement reads **statement**, with its codes in number order (R1, R2, R10).
+
+### Connections
+
+- HotWax: each return carries the facility it comes back to, so a finding about a return names it. See [Endpoints](/guides/setup-hotwax#endpoints).
+
+### Sign-in
+
+- Each browser tab keeps its own tenant. Switching tenant, or opening a link that belongs to another tenant, moves only that tab, and the notice reads **Now on** *tenant*. A new tab opens on the tenant you last switched to, and a reload keeps the tab's tenant. See [Login and session](/troubleshooting/login-and-session#each-tab-keeps-its-own-tenant).
+
+### CLI
+
+- With no `--audit`, `darpan report`, `darpan findings by-order` and the other audit commands use your tenant's only audit, whatever its name. A tenant with several audits, or none, gets a message naming them; pick one with `--audit`. See [First commands](/getting-started/set-up-darpan-cli#first-commands).
+- `darpan help` says insight and routine.
+
+</Update>
+
 <Update label="v3.9.5" description="December 11, 2026" tags={["Runs", "Audits", "Connections", "Sign-in", "Settings", "CLI"]}>
 
 - Queries are now Insights and automations are now Routines. Old links still open them.

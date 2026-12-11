@@ -109,13 +109,13 @@ A password reset does not turn two-factor off: after the new password, the sign-
 
 If you sign in without a recovery email on file, Darpan asks **Where should password reset codes go?** after sign-in, every time until one is saved. **Not now** skips it for that sign-in. Saving can be refused with "Enter a valid email address." or "That email is already in use by another account." Details: [Auth and access](/reference/auth-and-access#forgot-password).
 
-## Records changed after you switched tenant in another tab
+## Each tab keeps its own tenant
 
-The active tenant is stored on your user account on the server, not in the browser tab. Switching tenant in one tab re-points every other tab signed in as the same user, including tabs in other browsers. The next call from those tabs reads and writes the newly selected tenant, even though the page may still show the old one.
+Each browser tab keeps its own active tenant. Switching tenant, or opening a link that belongs to another tenant, moves only that tab; the others go on reading and writing their own tenant. A new tab opens on the tenant you last switched to, a reload keeps the tab's tenant, and a duplicated tab starts on the tenant of the tab it came from.
 
-- Reload any other open tabs after switching tenant, and confirm the tenant shown before saving.
-- To work in two tenants side by side, use two different user accounts.
-- Never share a login between a person and an integration. An integration that switches tenant moves the person's session too, and the reverse.
+- To work in two tenants side by side, open each in its own tab.
+- Before saving, check the tenant the tab shows. Ask Darpan's tenant row shows it at any time.
+- Never share a login between a person and an integration. An integration that does not name its tenant on each call follows the tenant the person last switched to, and the reverse.
 
 ## Sign-in is slow rather than failing
 

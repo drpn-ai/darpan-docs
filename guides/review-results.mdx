@@ -105,9 +105,11 @@ A **When** line picks a side and a field (**Pick what to check**, or **Type a pa
 | **is less than** | Is less than the number given. A date read as a number (epoch milliseconds) is less when it is earlier, so a return dated before go-live matches. |
 | **is more than 0** | Is above zero. |
 | **is within … hours** | Holds a time within the given number of hours before the run. |
-| **is empty** / **is not empty** | Is empty, or has a value. |
+| **is empty** / **is not empty** | Is empty, or has a value. A field that holds a list, such as a NetSuite line's fulfillments, is empty when the list has no items. |
 
 A conclusion can also test whether a field starts with one of several prefixes, or with none of them, case ignored: for example an exchange order's lines, whose order name starts with `EXC-`, apart from the rest. This page does not offer that test yet; a conclusion that uses it is set up by Darpan, and its line shows the field without the test.
+
+A field that holds a list is read as its items, as a field inside a list is, and an empty list reads as one blank value. A finding shows the items as `IF1, IF2`, or nothing, never `[]`.
 
 A line can also test whether the side's record **is there**, **is missing**, or **was set aside** by the side's filters, alone or before a field test. On a field inside a list, such as an order's lines, the line says whether **any**, **every**, or **no** item must pass.
 

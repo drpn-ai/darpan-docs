@@ -87,7 +87,7 @@ When many findings were fixed after the morning check, choose **Re-check all fin
 - **It is listed under an earlier statement.** An order with findings under several statements counts once, under its earliest statement. Open that finding and look under **Also on this order**. The later statement's counts say how many sit **under an earlier step**.
 - **The board is filtered.** **open** lists only statements with open findings no one has acknowledged, **acknowledged** only those someone has, and **not checked** only statements whose checks did not run. Choose **all** to list every statement.
 - **Someone acknowledged it.** An acknowledged finding leaves **open** and is listed under **acknowledged**, with who acknowledged it and the note. Choose **Reopen** on its card to put it back. See [Acknowledge a finding](/guides/audit-report#acknowledge-a-finding).
-- **The statement is turned off.** A statement turned off in **Audit settings** is left out of runs. Its earlier findings stay on record.
+- **The statement is turned off.** A statement turned off in **Audit settings** is left out of runs, and a check no switched-on statement uses is paused. Its earlier findings stay on record.
 - **The check has not run for that day.** See [A check did not run](#a-check-did-not-run).
 
 A new finding is **Open** from the run that finds it. Findings are either **Open** or **Fixed**; there is no waiting period before one is listed. **Acknowledged** is not a third state: an acknowledged finding is still open, set aside with a note.
@@ -120,11 +120,12 @@ A finding's record key is compared exactly: case and a trailing space count. `SO
 
 - **After each run is off.** Open **Audit settings**, choose **After each run**, and turn it on. Only a Tenant Admin can change it; for everyone else it does not open.
 - **No chat message.** The chat space must still exist, belong to this tenant, be active, and have a webhook or Slack channel. Otherwise the run sends no chat message, and **Audit settings** says why under the audit's name: **This chat space no longer exists, so no card is sent.**, **This chat space is turned off, so no card is sent.**, or **This chat space has no webhook or Slack channel, so no card is sent.** Choose **Posts to** and pick a space again, or fix the space in **Tenant Settings** under **Notifications**.
+- **A check has not finished.** The update waits for every due check, up to 12 hours. A check that stalls is stopped, and the update then goes out with the checks that ran; the Darpan team is alerted about the stopped one.
 - **No email.** The update goes to the people with access to the tenant, plus any address under **Also send to**. Email needs the Darpan instance to be able to send mail. If **Forgot password?** does not appear on the sign-in page, the instance cannot send email; ask a Darpan admin.
 
 ## A report link opens a different tenant
 
-A link in the update after a run names the tenant it belongs to, and opening it switches the app into that tenant. If you then work in another tab, check the tenant shown there: the active tenant is shared by every tab. See [Login and session](/troubleshooting/login-and-session#records-changed-after-you-switched-tenant-in-another-tab).
+A link in the update after a run names the tenant it belongs to, and opening it switches that tab into the tenant. Other tabs you have open keep their own tenant. See [Each tab keeps its own tenant](/troubleshooting/login-and-session#each-tab-keeps-its-own-tenant).
 
 ## The Agent tab is missing
 

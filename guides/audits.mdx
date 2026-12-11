@@ -91,14 +91,14 @@ A new audit's schedule is off, set to 06:00 in the tenant's time zone. The audit
 
 The audit owns its schedule. The routines behind its checks show **Set by audit** *name* under **Schedule**, linking back to these settings, and are not scheduled or paused on their own. When the checks' times differ, the page says **Checks run at different times; a change here sets them all.** Turning the **Daily schedule** off stops every check; their findings stay.
 
-A statement turned off is left out of the next run, and its findings so far stay on record.
+A statement turned off is left out of the next run, and its findings so far stay on record. A check that no switched-on statement uses stops reading: its routine is paused. Turning a statement back on puts its checks on the audit's schedule again, at the audit's time and in its time zone.
 
 The update after each run is an email with a CSV per rule, plus a short message in the chosen chat space.
 
-- **When it goes:** once a morning, after every due check has run. A check that is due but has not started holds it up to 12 hours, and the update does not go again as late checks finish. A check that a peak period's sync lag allowance holds past the day the run reads belongs to the next run and does not hold this one.
+- **When it goes:** once a morning, after every due check has run. A check that is due but has not started holds it up to 12 hours, and the update does not go again as late checks finish. A check that stalls and is stopped does not hold it: the update goes out with the checks that ran, and only the Darpan team's alerts name the stopped check. A check that a peak period's sync lag allowance holds past the day the run reads belongs to the next run and does not hold this one.
 - **No cause named yet:** in the email, findings no cause names yet are listed under **No cause named yet**, with **Know why? Explain them to the agent**. It opens the statement on the audit page with the **Agent** tab, for people who have the agent (see [The audit agent](#the-audit-agent)).
 - **Checks that did not run:** a rule whose checks did not run reads **Not checked this morning.** in the email, or how many of its checks were not checked, so it never reads clean. The Darpan team is alerted on its own channel. The chat message never carries a warning.
-- **Links:** links to the report name the tenant, so opening one switches the app into that tenant first.
+- **Links:** links to the report name the tenant, so opening one switches that tab into the tenant first. Other open tabs keep theirs.
 
 Only a Tenant Admin can change **After each run** and **Posts to**; for everyone else they read as plain text and do not open. For chat spaces, see [Run completion alerts](/guides/run-completion-alerts).
 

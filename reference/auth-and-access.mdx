@@ -35,7 +35,7 @@ An action your role cannot take is shown disabled, never hidden. Rest on it, and
 - Passkey alone: where passkeys are offered, the sign-in page asks for the username first and its field's autofill offers saved passkeys, which need no password; **Use a passkey or security key** on the password step scopes the prompt to the typed username. A security key needs the username typed first; a passkey kept on the device needs none. Password plus code stays as the fallback, and an account that must change its password is asked to sign in with the password once.
 - Sign-out: signing out ends only the session in that browser.
 - Password: a new password needs at least 12 characters, one number and one symbol, and cannot repeat one of the last five. Changing your password signs out every other session, CLI sign-ins included; the one you changed it from stays. An expired password, or one that must be changed, is changed on the sign-in page; then sign in again.
-- Active tenant: the active tenant is stored on your user, not on the browser tab. Switching tenant changes it for every session of that user, including other browser tabs. Give integrations their own user rather than sharing a login with a browser user.
+- Active tenant: each browser tab keeps its own active tenant and names it on every call, so switching tenant in one tab leaves the others where they are. The tenant you last switched to is saved on your user, and a new tab or sign-in opens on it. A tab keeps its tenant through a reload; signing out forgets it. An integration that does not name its tenant on each call follows that saved tenant, so give integrations their own user rather than sharing a login with a browser user.
 
 ## Forgot password
 
