@@ -148,6 +148,15 @@ Your note joins the list, and the Darpan team gets it with the finding attached.
 
 A fix counts when a check sees it, not when someone says so. Each morning run re-checks open findings by key and reads the month so far, through the end of yesterday, so a finding fixed in its own system closes on the next run. To close fixed findings before then, see [Re-check all findings](#re-check-all-findings). There is no control that marks a finding fixed by hand, and acknowledging one does not close it.
 
+A morning run reads only the period it reports, so the findings of a month that has ended stay open until something checks them. Pick that month in the period picker and choose **Re-check all findings** to close its fixed findings now. An audit can also do this every morning: switched on, each morning, after its own check, it re-checks by key every open finding of the months before, at most 100 orders a run, as far back as set. That is every month since the audit's first findings, or only the most recent 1 to 120. These re-checks do not count as check runs, and a re-check that fails never undoes the morning's own report. It is off until switched on, from the CLI for now:
+
+```bash
+darpan call facade.AuditFacadeServices.save#AuditSettings --yes \
+  --params '{"audit":"<audit code>","recheckEndedPeriods":{"active":true,"periodsBack":3}}'
+```
+
+Leave out `periodsBack`, or send it empty, for every month; `{"active":false}` turns it off. `get#AuditSettings` returns the setting as `recheckEndedPeriods`.
+
 A finding closes only when a check of its own statement judged its record clean that morning: the record was in the check's period, and neither broken nor missing for that statement. Another statement's check passing the same record closes nothing, and a check that read only part of its records closes nothing that morning.
 
 A check that reads HotWax orders by order date also reads, each morning, the orders whose items were approved, completed or cancelled since its last read, when they were placed in the period. So an order completed days after it was placed is seen completed, and its other systems are read for it by key. An order placed before the period stays out.
