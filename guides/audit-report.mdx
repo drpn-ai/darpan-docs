@@ -171,6 +171,8 @@ The same day of grace covers a check that looks for Shopify orders missing from 
 
 Past that day, an exchange whose return already has its RMA and credit memo in NetSuite is named **Exchange not sent, return credited**. Nothing on the return holds the exchange back; it was never sent.
 
+An exchange Shopify left unfulfilled, such as an in-store exchange handed over at the till, is named **Exchange unfulfilled in Shopify**. HotWax places such an exchange at no facility and never sends it to NetSuite, so this cause comes before **Exchange not sent, return credited**.
+
 ## Read audits from code or the CLI
 
 The `darpan` CLI shows an audit as fully as the audit page: its report, findings, progress, and settings. See [Set up the Darpan CLI](/getting-started/set-up-darpan-cli).

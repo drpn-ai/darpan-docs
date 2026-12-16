@@ -8,6 +8,36 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
+<Update label="v3.11.0" description="December 16, 2026" tags={["Audits", "Runs", "Connections", "Sign-in"]}>
+
+- A new cause, **Exchange unfulfilled in Shopify**, names an in-store exchange that Shopify left unfulfilled. HotWax never sends such an exchange to NetSuite.
+- The agent that sorts an audit's Unexplained findings now reads how old each record is, so a record still on its way between systems is no longer proposed as missing.
+- Saving a routine whose run reads a database keeps the run's database query.
+
+Covers 3.11.0. Backend only: the app stays at `v4.8.15` and the CLI at `0.8.1`.
+
+### Audits
+
+- An exchange NetSuite lacks, which HotWax placed at no facility because Shopify left it unfulfilled, is named **Exchange unfulfilled in Shopify**, ahead of **Exchange not sent, return credited**. See [Orders on their way to NetSuite](/guides/audit-report#orders-on-their-way-to-netsuite).
+- The agent that sorts Unexplained findings reads each record's age, when the run read and over what window, what Darpan knows about how long your systems take to sync, and where each existing cause is used. A record younger than its sync stays unexplained, likely still syncing, and a cause from another run is reused only when this run reads the same records the same way.
+- A condition the agent proposes can use a value from the findings it sorted, such as the start of an order name, and the proposal names the finding and field the value came from. Before 3.11.0 such a proposal was blocked.
+
+### Runs
+
+- Saving a routine whose run reads a database keeps the run's database query. Before 3.11.0 the save left it out. See [Set up a routine](/guides/set-up-a-routine).
+- A condition that tests a field against a pattern, and a lookup key's pattern, is decided by the pattern alone. A busy server no longer reads an ordinary value as no match.
+
+### Connections
+
+- Shopify: an exchange record says when every item its exchange gave is a gift card, as when a store return is paid out as store credit. NetSuite gets no exchange order for such a return, so a cause can show it as expected. See [Exchanges](/guides/returns-and-exchanges#exchanges).
+- NetSuite: a query that reads sales order lines can read the order's ship method by its name. See [Write a SuiteQL query](/guides/connect-netsuite#write-a-suiteql-query).
+
+### Sign-in
+
+- A request sent while signed out gets one answer, **Sign in first.**, whatever it asked for. The app and the CLI still send you to sign in.
+
+</Update>
+
 <Update label="v3.10.1" description="December 14, 2026" tags={["Audits", "Runs", "Alerts", "Connections", "Sign-in", "CLI"]}>
 
 - Darpan's own agents now watch production on a schedule: one sorts an audit's Unexplained findings, one turns errors in the logs into fixes, one looks for cheaper reads, and others write a morning digest and draft replies. For a dry week from 11 December they propose and draft but change nothing. The one exception is sorting on one tenant, which applies at most 2 changes of cause a day. Other tenants go live one by one after the dry week.

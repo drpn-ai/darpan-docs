@@ -87,6 +87,8 @@ Each run looks up every exchange left over, 100 order IDs per HotWax request.
 
 An exchange made online adds its new line to the original Shopify order, and Shopify holds that line until the return arrives; HotWax makes the exchange order only then. HotWax completes the original order on its own, so a completed HotWax order's **Completed** field reads `Y` only once each of its exchange orders is completed or cancelled too. Until then it reads `N`, as the Shopify order still waiting on the exchange line does. A Shopify order carries **Return Status** (Shopify's return state for the whole order), so a cause can treat an order held for a return still on its way as expected instead of as not fulfilled.
 
+A store return paid out as store credit is an exchange whose only new item is a gift card, and NetSuite gets no exchange order for it. A Shopify exchange record carries `exchangeGiftCardOnly` for this: `Y` when every item its exchange gave is a gift card, `N` when any is not, and nothing when Shopify gave no exchange item. A cause can test it to show such a return as expected.
+
 ## Reading the result
 
 Each check records its counts on the run, in a note that starts **Return presence check:** or **Exchange presence check:**. The notes say what each rule removed and how many exchanges were matched, pending, or in transit, so a count that moved between runs can be traced rather than guessed at.
