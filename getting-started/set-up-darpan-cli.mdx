@@ -152,6 +152,8 @@ A Tenant admin or Company editor can tell Claude why a finding happened ("the or
 
 `--words` is what you said, as you said it. Any value in a proposal that is not already in the finding or the audit's setup is listed in `change show`; you see each one, and Claude names it back with `--confirm` before the change is made. If the setup changed since the proposal was planned, run `darpan change plan <id>` and look at it again.
 
+From Darpan 3.12.0 a cause the run does not have yet must say what the audit does with its findings: expected, hidden, or to fix. A `cause add` that adds such a cause without saying so ends invalid, with "A new node needs its outcome: EXPECTED, HIDE or FIX.", and changes nothing. A `cause add` for a cause the run already has is unchanged. To add a new cause meanwhile, put it in the run's conclusions with its outcome and save them with `darpan conclusions save`.
+
 ### Make other changes
 
 Any other change goes through `darpan call`. `darpan api` lists every method, and `writes: true` marks the ones that change something. `darpan call` sends those only with `--yes`. Without it, the CLI sends nothing and lists the method's inputs.

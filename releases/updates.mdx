@@ -8,6 +8,34 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
+<Update label="v3.12.0" description="December 17, 2026" tags={["Audits", "Alerts", "Sign-in", "CLI"]}>
+
+- When the agent that sorts Unexplained findings proposes a change to a cause your run already has, the change is never applied on its own: a person with edit access applies it.
+- A cause proposed from the CLI that is new to the run must say what the audit does with its findings: expected, hidden, or to fix.
+- Every account follows the same two-factor sign-in rules. No account is left out of them.
+
+Covers 3.12.0. Backend only: the app stays at `v4.8.15`.
+
+### Audits
+
+- The agent that sorts an audit's Unexplained findings can run as a service of its own, one tenant at a time. It reads the same facts, and its proposals go through the same review.
+- Where the agent may apply changes on its own, it never applies one that changes a cause the run already has, its conditions or its outcome, or removes it. Such a change waits for a person with edit access. Adding a cause to a run is applied as before.
+- When the agent proposes a cause new to a run, it gives it the outcome your other runs give that cause: expected, hidden or to fix. When your runs disagree, or none uses the cause, it leaves that finding unexplained.
+
+### Alerts
+
+- Darpan's team hears the same morning when a check finds far more new findings than on its normal day, so a sudden flood is looked at that day. Your findings and your run updates do not change.
+
+### Sign-in
+
+- Every account follows the two-factor rules set for its role, with no exceptions, and can change its own password, recovery email and sign-in methods.
+
+### CLI
+
+- A `cause add` that adds a cause the run does not have yet must say what the audit does with its findings. Without it the proposal ends invalid and changes nothing. Add such a cause with `darpan conclusions save`, giving it its outcome. See [Explain a finding, or mark a cause expected](/getting-started/set-up-darpan-cli#explain-a-finding-or-mark-a-cause-expected).
+
+</Update>
+
 <Update label="v3.11.0" description="December 16, 2026" tags={["Audits", "Runs", "Connections", "Sign-in"]}>
 
 - A new cause, **Exchange unfulfilled in Shopify**, names an in-store exchange that Shopify left unfulfilled. HotWax never sends such an exchange to NetSuite.
