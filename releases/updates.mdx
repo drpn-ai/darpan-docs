@@ -8,11 +8,10 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
-<Update label="v3.12.0" description="December 17, 2026" tags={["Audits", "Alerts", "Sign-in", "CLI"]}>
+<Update label="v3.12.0" description="December 17, 2026" tags={["Audits", "Alerts", "CLI"]}>
 
 - When the agent that sorts Unexplained findings proposes a change to a cause your run already has, the change is never applied on its own: a person with edit access applies it.
 - A cause proposed from the CLI that is new to the run must say what the audit does with its findings: expected, hidden, or to fix.
-- Every account follows the same two-factor sign-in rules. No account is left out of them.
 
 Covers 3.12.0. Backend only: the app stays at `v4.8.15`.
 
@@ -25,10 +24,6 @@ Covers 3.12.0. Backend only: the app stays at `v4.8.15`.
 ### Alerts
 
 - Darpan's team hears the same morning when a check finds far more new findings than on its normal day, so a sudden flood is looked at that day. Your findings and your run updates do not change.
-
-### Sign-in
-
-- Every account follows the two-factor rules set for its role, with no exceptions, and can change its own password, recovery email and sign-in methods.
 
 ### CLI
 
