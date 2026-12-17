@@ -8,18 +8,20 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
-<Update label="v3.12.0" description="December 17, 2026" tags={["Audits", "Alerts", "CLI"]}>
+<Update label="v3.12.1" description="December 17, 2026" tags={["Audits", "Alerts", "CLI"]}>
 
 - When the agent that sorts Unexplained findings proposes a change to a cause your run already has, the change is never applied on its own: a person with edit access applies it.
 - A cause proposed from the CLI that is new to the run must say what the audit does with its findings: expected, hidden, or to fix.
+- A return's credit memo that is short because its exchange into a pricier item was never charged the difference can now be named by its own cause.
 
-Covers 3.12.0. Backend only: the app stays at `v4.8.15`.
+Covers 3.12.0 and 3.12.1. Backend only: the app stays at `v4.8.15`.
 
 ### Audits
 
 - The agent that sorts an audit's Unexplained findings can run as a service of its own, one tenant at a time. It reads the same facts, and its proposals go through the same review.
 - Where the agent may apply changes on its own, it never applies one that changes a cause the run already has, its conditions or its outcome, or removes it. Such a change waits for a person with edit access. Adding a cause to a run is applied as before.
 - When the agent proposes a cause new to a run, it gives it the outcome your other runs give that cause: expected, hidden or to fix. When your runs disagree, or none uses the cause, it leaves that finding unexplained.
+- A HotWax return now says how much of its exchange order was never charged: the exchange order's total less what was paid on it. A customer who exchanges into an item whose price has gone up is not charged the rise, so the credit memo for the later return carries only what was paid. A cause can use the new field, "Exchange order not charged", to name these findings while they stay open.
 
 ### Alerts
 
