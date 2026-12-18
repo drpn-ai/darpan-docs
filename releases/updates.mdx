@@ -8,13 +8,13 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
-<Update label="v3.13.0" description="December 18, 2026" tags={["Sign-in", "Audits"]}>
+<Update label="v3.13.1" description="December 18, 2026" tags={["Sign-in", "Audits"]}>
 
 - Darpan emails you when your account signs in from a country it has not seen you sign in from, even on a browser it knows. Every sign-in email now shows roughly where the sign-in came from.
 - A return's **Channel** on a finding can show your tenant's own words for the channel, such as "Shopify POS", in place of the HotWax code.
 - The agent that sorts Unexplained findings no longer rewrites a cause's conditions. It may only add values to a condition that lists them, and it proposes a change only when it is sure.
 
-Covers 3.13.0. Backend only: the app and the CLI are unchanged.
+Covers 3.13.0 and 3.13.1. Backend only: the app and the CLI are unchanged.
 
 ### Sign-in
 
@@ -25,6 +25,10 @@ Covers 3.13.0. Backend only: the app and the CLI are unchanged.
 
 - A finding's **Channel** row shows your tenant's description of a HotWax return channel when Darpan has one for your tenant, such as "Shopify POS" for `POS_RTN_CHANNEL`, and the code itself when it has none. The descriptions are your tenant's own, and existing findings show them at once. See [Read the audit page](/guides/audit-report#read-the-audit-page).
 - The agent that sorts Unexplained findings may change a cause your run already has only by adding values to one of its conditions that lists values. It no longer replaces or drops a condition, so a cause keeps every check you approved. It proposes such a change only when it is sure the finding belongs to that cause.
+
+### Insights
+
+- An insight that runs past its time limit now stops at its next step without disturbing anything else running in Darpan. Until it stops, it shows as **Stuck** and your tenant's next insight waits. See [Run statuses](/reference/insights#run-statuses).
 
 </Update>
 

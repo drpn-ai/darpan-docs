@@ -90,7 +90,7 @@ Each delivery succeeds or fails on its own. Notifications lists an insight sched
 | `RESULT_INVALID` | Result not usable | The result did not have the shape above. |
 | `DELIVERY_PARTIAL` | Partly delivered | One delivery failed and another went out. |
 | `DELIVERY_FAILED` | Not delivered | Every delivery failed. |
-| `STUCK` | Stuck | A run did not stop at its time limit. |
+| `STUCK` | Stuck | A run did not stop at its time limit. It stops at its next step; until then the tenant's next insight waits. |
 | `SCRIPT_MISSING` | Insight missing | The schedule's insight is gone. |
 | `NO_INPUT` | No input | The insight had no input to run on. |
 
