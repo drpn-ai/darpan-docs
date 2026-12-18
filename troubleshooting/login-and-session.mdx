@@ -85,10 +85,18 @@ Lost the phone or key and have no recovery code left? Ask a Darpan admin to rese
 
 ## An email says your account signed in
 
-Darpan emails you **New sign-in to your Darpan account** when your account signs in from a browser it has not seen before, or has not seen for a year, and **A CLI sign-in to your Darpan account was approved** every time a CLI sign-in is approved. Each names the time, the address the sign-in came from, and the browser or the name the computer gave.
+Darpan emails you about these sign-ins:
 
-- If it was you, there is nothing to do. Clearing the browser's data or using a private window counts as a new browser.
+- **New sign-in to your Darpan account**: your account signed in from a browser Darpan has not seen before, or has not seen for a year.
+- **Sign-in to your Darpan account from a new country**: your account signed in from a country it has not signed in from, or not for a year, even on a browser Darpan knows. It replaces the new-browser email, so one sign-in sends at most one email.
+- **A CLI sign-in to your Darpan account was approved**: every time a CLI sign-in is approved.
+
+Each names the time, the address the sign-in came from, its approximate **Location** (city, region and country, or **Not known**), and the browser or the name the computer gave. The location is read from the address and can be off by a city or more; only the country decides whether the new-country email is sent.
+
+- If it was you, there is nothing to do. Clearing the browser's data or using a private window counts as a new browser. A VPN or a trip abroad counts as a new country, and Darpan knows that country from then on.
 - If it was not you, change your password in Darpan now. That signs you out everywhere, CLI sign-ins included. Then tell your Darpan administrator.
+
+<sub>IP Geolocation by [DB-IP](https://db-ip.com)</sub>
 
 ## Forgot password
 

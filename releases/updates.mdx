@@ -8,6 +8,26 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
+<Update label="v3.13.0" description="December 18, 2026" tags={["Sign-in", "Audits"]}>
+
+- Darpan emails you when your account signs in from a country it has not seen you sign in from, even on a browser it knows. Every sign-in email now shows roughly where the sign-in came from.
+- A return's **Channel** on a finding can show your tenant's own words for the channel, such as "Shopify POS", in place of the HotWax code.
+- The agent that sorts Unexplained findings no longer rewrites a cause's conditions. It may only add values to a condition that lists them, and it proposes a change only when it is sure.
+
+Covers 3.13.0. Backend only: the app and the CLI are unchanged.
+
+### Sign-in
+
+- A completed browser sign-in from a country your account has not signed in from, or not for a year, sends **Sign-in to your Darpan account from a new country**. It takes the place of the new-browser email, so one sign-in sends at most one email. Your first sign-in after the upgrade learns your countries from the browsers Darpan already knows for you. See [An email says your account signed in](/troubleshooting/login-and-session#an-email-says-your-account-signed-in).
+- The new-country, new-browser and CLI sign-in emails gain a **Location** row: the approximate city, region and country of the address the sign-in came from, or **Not known**. The country alone decides whether the email is sent.
+
+### Audits
+
+- A finding's **Channel** row shows your tenant's description of a HotWax return channel when Darpan has one for your tenant, such as "Shopify POS" for `POS_RTN_CHANNEL`, and the code itself when it has none. The descriptions are your tenant's own, and existing findings show them at once. See [Read the audit page](/guides/audit-report#read-the-audit-page).
+- The agent that sorts Unexplained findings may change a cause your run already has only by adding values to one of its conditions that lists values. It no longer replaces or drops a condition, so a cause keeps every check you approved. It proposes such a change only when it is sure the finding belongs to that cause.
+
+</Update>
+
 <Update label="v3.12.1" description="December 17, 2026" tags={["Audits", "Alerts", "CLI"]}>
 
 - When the agent that sorts Unexplained findings proposes a change to a cause your run already has, the change is never applied on its own: a person with edit access applies it.
