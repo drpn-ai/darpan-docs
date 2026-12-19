@@ -3,7 +3,7 @@ title: "Peak periods and sync pulse"
 description: "Name your busy days so Darpan reads lighter and runs at better times, and watch orders reach NetSuite every few hours instead of once a day."
 ---
 
-A sale week is the worst time for a daily check to lean on HotWax and NetSuite, and the worst time to learn the next morning that orders stopped syncing. Two Tenant Settings rows handle both. A peak period tells Darpan when your systems are busy, so it moves runs and reads more lightly. A sync pulse watches one daily check's orders every few hours and names the ones still waiting past the time you allow.
+A sale week is the worst time for a daily check to lean on HotWax and NetSuite, and the worst time to learn the next morning that orders stopped syncing. Two Tenant Settings rows handle both. A peak period tells Darpan when your systems are busy, so it moves runs and reads more lightly. A sync pulse watches one daily check's orders every few hours and names the ones still waiting past the time you allow. A third, the job pulse, watches one HotWax job and says when its runs keep finding nothing to do.
 
 Darpan never decides on its own that a day is busy. Nothing changes until you save a period or a pair.
 
@@ -121,10 +121,60 @@ In the daily check's result, an order the pulse had already flagged reads **flag
 
 When a tenant has sync pairs, a peak period's page adds **Sync lag allowance** and **Sync pulse**, one row per pair with its **Normal** value and **This period**. Choose a row to answer **How long can an order wait in this period?** or **How often should the pulse check in this period?**. **Normal** keeps the pair's own value.
 
+## Watch a HotWax job with a job pulse
+
+A job pulse reads one HotWax service job's newest runs, such as `generate_CreateOrderFeed_pos`, and checks what they say. When the newest runs all say the same thing, for example **No eligible orders**, the job is likely stuck, and the pulse says so in chat until a run says something else.
+
+<Steps>
+<Step title="Add a job pulse">
+
+Open **Tenant Settings** and choose **Set up** (or **Open**) on **Job pulse**. Choose the plus (**Add job pulse**).
+
+</Step>
+<Step title="Name the job and its message">
+
+Select the title and type the job's name as HotWax shows it. Choose **Message** and answer **What do the runs say when the job has nothing to do?** with words from that run message, such as `No eligible orders`. Case does not matter.
+
+</Step>
+<Step title="Set how it watches">
+
+| Fact | Question | Choices |
+| --- | --- | --- |
+| **Connection** | **Which HotWax runs the job?** | One of the tenant's HotWax connections. With one, it is already picked. |
+| **Runs** | **How many runs in a row before it alerts?** | 2 to 20, 4 to start. |
+| **Check every** | **How often should it check?** | 5 minutes to 24 hours, 15 minutes to start. |
+| **Alert every** | **How often should it say so again?** | At least the check interval and at most 24 hours, 1 hour to start. |
+| **Active hours** | **When should it watch?** | **From** and **To** on the tenant's clock, or **All day**. |
+| **Posts to** | **Where should it post?** | A chat space, **Alerts room too**, or both. |
+
+Choose **Save job pulse**. **Job pulse on** beside the name switches it off without deleting it.
+
+</Step>
+</Steps>
+
+Active hours keep a job quiet when it is expected to find nothing, such as an order feed overnight while stores are closed. Outside them the pulse does not check, and inside them it counts only runs that started after they began.
+
+### Read a job pulse
+
+| Part | Shows |
+| --- | --- |
+| **Status** | **Working**, **Stalled** with the time it started, **Waiting for runs** when the job has fewer finished runs than **Runs**, **Could not read**, or **Not checked yet**, and when it last checked. |
+| **Today** | Each check: **Checked**, **Found**, **Newest run** and what it **Said**. |
+
+The **Pulses** page shows a card for each job pulse that is on. A stalled one is outlined.
+
+A run that ended in an error never counts toward a match. The pulse posts:
+
+- **Stalled:** the job, how many runs found nothing to do and what each said, and the times of the first and last.
+- **Still stalled:** the same again every **Alert every**, counting the runs since it started. When HotWax has paused the job, both say **The job is paused.**
+- **Working again:** one line naming the run that said something else and how long the job had stalled.
+
+When two checks in a row cannot read the job's runs, the Darpan team hears of it, never your chat space.
+
 ## Expected result
 
-Your busy days are on the **Peak periods** list, with **On now** or **Starts in** *N* **days** beside each. Each watched daily check has a pair on the **Sync pulse** list, and its chat space hears about orders past the allowance within one pulse.
+Your busy days are on the **Peak periods** list, with **On now** or **Starts in** *N* **days** beside each. Each watched daily check has a pair on the **Sync pulse** list, and its chat space hears about orders past the allowance within one pulse. Each watched HotWax job has a pulse on the **Job pulse** list, and its chat space hears when the job stalls and when it works again.
 
 ## Next step
 
-If a save is refused or a run started later than its time, see [Peak periods and sync pulse](/troubleshooting/routines-and-alerts#peak-periods-and-sync-pulse) in troubleshooting.
+If a save is refused or a run started later than its time, see [Peak periods and sync pulse](/troubleshooting/routines-and-alerts#peak-periods-and-sync-pulse) in troubleshooting. For a job pulse, see [Job pulse](/troubleshooting/routines-and-alerts#job-pulse).

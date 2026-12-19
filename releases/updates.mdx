@@ -8,6 +8,26 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
+<Update label="v3.14.0" description="December 19, 2026" tags={["Alerts", "Settings"]}>
+
+- A job pulse watches one HotWax job and tells your chat space when its newest runs all keep finding nothing to do, such as an order feed whose runs say **No eligible orders**, again every hour while it lasts and once when the job works again.
+- **Tenant Settings** gains **Value labels**, where you see and edit your tenant's own words for a source system's codes on findings.
+- The Pulses page shows each job pulse beside your sync pairs.
+
+Backend 3.14.0 with app 4.9.0. The CLI is unchanged.
+
+### Alerts
+
+- Add a job pulse from **Tenant Settings** > **Job pulse**: the job's name, words from the message its runs give when they find nothing, and how many runs in a row must say it (4 to start). It checks every 15 minutes and re-alerts every hour to start, only within the active hours you set, and posts to a chat space, the alerts room, or both. A run that ended in an error never counts. When HotWax has paused the job, the alert says so. See [Watch a HotWax job with a job pulse](/guides/peak-periods-and-sync-pulse#watch-a-hotwax-job-with-a-job-pulse).
+- A job pulse's page shows its status, when it stalled, and each of today's checks with the newest run and what it said. A stalled job's card on the **Pulses** page is outlined.
+
+### Settings
+
+- **Value labels** lists your tenant's words for source values by **Type**, **Value** and **Reads as**. Add one with the plus, or choose a row to change or remove it. Findings show the words at once. See [Manage tenant settings](/guides/manage-tenant-settings#what-tenant-settings-controls).
+- A record page with many facts puts them in two rows when the page is narrow, so no word splits across a line.
+
+</Update>
+
 <Update label="v3.13.1" description="December 18, 2026" tags={["Sign-in", "Audits"]}>
 
 - Darpan emails you when your account signs in from a country it has not seen you sign in from, even on a browser it knows. Every sign-in email now shows roughly where the sign-in came from.

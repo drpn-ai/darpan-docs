@@ -20,7 +20,7 @@ Confirm:
 
 ## What Tenant Settings controls
 
-The page opens with the tenant's name and two facts; choose a fact to change it. Below them, **Schedule** holds two rows; choose a row to open its page.
+The page opens with the tenant's name and two facts; choose a fact to change it. Below them, **Schedule** holds three rows and **Findings** one; choose a row to open its page.
 
 | Where | Setting | Use it for | Tenant Admin access |
 | --- | --- | --- | --- |
@@ -28,6 +28,8 @@ The page opens with the tenant's name and two facts; choose a fact to change it.
 | Header | **Notifications** | The named Google Chat or Slack spaces runs report to, and what posts to each, including streaks. | View and edit |
 | **Schedule** | **Peak periods** | Busy days that move runs, hold them out of peak hours, and limit Darpan's HotWax and NetSuite reads. The row names the period on now, or the next one and when it starts. See [Peak periods and sync pulse](/guides/peak-periods-and-sync-pulse). | View and edit |
 | **Schedule** | **Sync pulse** | Daily checks whose HotWax orders are watched every few hours, with a time an order may wait. The row counts the pairs that pulse. See [Peak periods and sync pulse](/guides/peak-periods-and-sync-pulse#watch-orders-with-a-sync-pulse). | View and edit |
+| **Schedule** | **Job pulse** | HotWax jobs whose newest runs are checked for a message that means they found nothing to do. The row counts the jobs, and how many are stalled. See [Watch a HotWax job with a job pulse](/guides/peak-periods-and-sync-pulse#watch-a-hotwax-job-with-a-job-pulse). | View and edit |
+| **Findings** | **Value labels** | Your own words for a source system's codes on findings, such as "Shopify POS" for the return channel `POS_RTN_CHANNEL`. Choose a row to change it, or the plus to add one: pick the **Type**, the **Value**, and how it **Reads as**. | View and edit |
 | **API keys** | Each key | Keys that let a script or integration read the tenant's audits, findings and run results. Only Tenant Admins see this section. See [API keys](#api-keys). | Add, rotate and disable |
 
 ## Steps

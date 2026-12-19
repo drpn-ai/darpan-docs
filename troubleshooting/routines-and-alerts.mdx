@@ -157,6 +157,24 @@ When a pair's facts say **last pulse failed** *time*, the pulse could not read o
 
 When a new peak date's first pulse runs, orders still late from an earlier date leave the pulse without a caught-up card. That is by design: the pulse reports on its own day, and the daily check reports those orders. Consecutive dates, such as Dec 24 and 25, count as one stretch.
 
+## Job pulse
+
+A job pulse refuses a save that would not work, and says why.
+
+| Darpan says | What to do |
+| --- | --- |
+| "Name the job: letters, digits, _ . and - only." | Type the job's name as HotWax shows it, such as `generate_CreateOrderFeed_pos`. |
+| "Give the text the runs say, up to 255 characters." | Choose **Message** and type words from the run message. |
+| "Choose a HotWax connection of this tenant." | Choose **Connection**. A tenant with no HotWax connection needs one first. |
+| "Choose where alerts post: a chat space, the alerts room, or both." | Choose **Posts to** and pick a chat space, or turn on **Alerts room too**. |
+| "Alert every must be at least the check interval, and at most 24 hours." | Pick an **Alert every** no shorter than **Check every**. |
+
+When a job pulse says **Waiting for runs**, the job has fewer finished runs than **Runs** since its active hours began. It judges once enough runs finish.
+
+When it says **Could not read**, the check could not read the job's runs from HotWax. The next check tries again on its own; after two in a row the Darpan team hears of it. If it keeps failing, check the connection in [Connections](/troubleshooting/connections) and the job's name.
+
+A job that stalls only overnight, while stores are closed, is expected to find nothing then. Set **Active hours** so the pulse watches only while it should be working.
+
 ## Slack alerts specifically
 
 | Symptom | What to check |
