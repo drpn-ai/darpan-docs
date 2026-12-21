@@ -76,6 +76,7 @@ HotWax is read over GraphQL. A page that times out, cannot connect, or answers H
 | Symptom | What to check |
 | --- | --- |
 | A run fails: "OMS GraphQL … failed N attempts; last: …" | HotWax kept failing for every attempt. Check that HotWax is up, then run again or use a shorter window. |
+| A run fails: "OMS refused the connection's credentials (HTTP 401): …; update them in Settings." | HotWax refused the sign-in, so Darpan asked once and stopped. Enter current credentials for this OMS, save, and run again. With HTTP 403, the OMS user cannot read what the run asks for: ask HotWax to grant that user API access. |
 | **Base URL reachable** fails: "The base URL could not be reached." | The base URL, and whether HotWax is up. |
 | **Credentials accepted** fails: "The stored credentials were rejected (HTTP 401): invalid, expired, or issued by another OMS." | Enter current credentials for this OMS and save. |
 | **Orders readable** fails with HTTP 403 | The OMS user behind these credentials cannot read orders through GraphQL. Ask HotWax to grant that user API access. |
