@@ -45,6 +45,8 @@ Under **Statements**, choose **New statement**. Under **What must be true?**, ty
 
 Choose **Save**, or press Enter. The statement is saved at once and gets the next code. It raises nothing until a check is added to it.
 
+A long statement can have a short name. Open the statement in **Audit settings** and type it under **Short name**, up to 60 characters. The audit page's **Statements** list shows the short name in place of the sentence. The full sentence shows on hover and in the detail. Clear the box to show the sentence again.
+
 ## Add a check
 
 Open a statement and choose **Add check**:
@@ -81,7 +83,7 @@ Choose the gear (**Audit settings**) beside the audit's name. The page shows the
 | **Schedule** | **Daily schedule** on or off beside the name, and **Daily at** a time and **Timezone** in the **Schedule** popup. One schedule covers every check. |
 | **After each run** | The update sent when a run ends, on or off. The line under the switch says how many people with access to the tenant get it. **Also send to** adds email addresses. |
 | **Posts to** | The **Chat space** that gets a summary card, or **None**. |
-| **Statements** | Each statement's wording, its priority (**P0 today** to **Known owned**; choose it to change how soon a broken statement must be fixed), and a switch that turns it off. Open a statement to change it or choose **Add check**; its causes are listed there, each with its own priority or **Same as** the statement. **New statement** is here too. |
+| **Statements** | Each statement's wording (its short name first, when it has one), its priority (**P0 today** to **Known owned**; choose it to change how soon a broken statement must be fixed), and a switch that turns it off. Open a statement to change it or choose **Add check**; its causes are listed there, each with its own priority or **Same as** the statement. **New statement** is here too. |
 
 A statement lists only the causes its checks can reach. A check that looks for missing records reaches the run's causes for missing records, and a check of field mismatches reaches its rule causes. So when several statements' checks share one run, each statement shows its own causes, and a priority set on a cause takes effect. Two checks of field mismatches on one run still list the same rule causes.
 

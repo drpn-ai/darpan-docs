@@ -145,6 +145,7 @@ Running an audit, retrying a check, **Resolve finding** and **Re-check all findi
 | "Name the audit with a letter or a digit." | The name needs at least one letter or digit. |
 | "Call the audit something other than new." | `new` is reserved. Choose another name. |
 | "Say what must be true." | A statement cannot be empty. Write what must hold, such as "every shipped order is invoiced". |
+| "Statement *code*'s short name is *n* characters; keep it to 60." | A short name holds at most 60 characters. Shorten it. The app's **Short name** box stops at 60, so this comes from the CLI or the API. Nothing in the save was written. |
 | "Audit *code* was not found" | No audit with that code exists in the active tenant. Check the active tenant in **User Settings**. |
 | "Finding *id* was not found" | The finding belongs to another tenant, or the link is out of date. Check the active tenant. |
 

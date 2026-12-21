@@ -8,13 +8,13 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
-<Update label="v3.15.0" description="December 21, 2026" tags={["Runs", "Audits", "Connections"]}>
+<Update label="v3.15.1" description="December 21, 2026" tags={["Runs", "Audits", "Connections"]}>
 
-- Home lists only your standalone runs. An audit's check runs stay inside the audit, and you can pin an audit on Home beside your runs.
+- Home lists only your standalone runs, and you can pin an audit beside them. Cmd+K finds an audit by its name.
 - A record on the run page shows its context: how much was paid on a part-paid order, its HotWax facility, and NetSuite's word for each line. The record list scrolls on, with no pages.
-- Cmd+K finds an audit by its name.
+- Audit statements read whole, and each can have a short name for the audit page's list.
 
-Backend 3.15.0, up from 3.14.0, with app 4.10.0.
+Covers 3.15.0 and 3.15.1, up from 3.14.0. With app 4.10.0 to 4.10.2.
 
 ### Runs
 
@@ -23,10 +23,13 @@ Backend 3.15.0, up from 3.14.0, with app 4.10.0.
 - A record's card shows how much was paid when an order is only part paid, and the HotWax facility. Each line carries NetSuite's word for its SKU: Shipped, Shipped n of m, On backorder or Not shipped. A kit's parts show under the kit's line, and a part on backorder is named by its kit. See [Read the run page](/guides/review-results).
 - The record list loads more as you scroll, in place of pages. Acknowledging a record under open no longer skips the record after it.
 - Each id on a record's card names the system whose read holds it. A Shopify refund or return reads as "Refund …" or "Return …".
+- When the agent has sorted a run's findings that no cause names, the run page's Agent tab shows its reading beside the drafts. Each finding is sorted as a new cause, a known cause, needing a lookup, or unclear. The agent gives its reason for each. See [Ask the agent](/guides/review-results#ask-the-agent).
 
 ### Audits
 
 - Type an audit's name in Cmd+K, such as "month close", and choose Open Audit: Month close to open its report. Every audit can be found this way. See [Ask Darpan navigation](/getting-started/ask-darpan-navigation).
+- A statement on the audit page reads whole, one size larger. It is no longer cut after two lines.
+- A statement can have a short name of up to 60 characters. The audit page's Statements list shows it in place of the sentence. The full sentence shows on hover and in the detail. To set one, open the statement in Audit settings and fill in Short name. See [Add statements](/guides/audits#add-statements).
 - A replacement is never sorted as approved and paid, held in HotWax. A partial payment that was given back now has a cause of its own.
 - The audit run email offers the agent only to the readers who can open it. Everyone else is asked to open a finding and tell us why, since each finding takes feedback.
 
