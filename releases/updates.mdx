@@ -8,13 +8,13 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
-<Update label="v3.17.0" description="December 22, 2026" tags={["Alerts", "Runs", "Audits"]}>
+<Update label="v3.17.1" description="December 22, 2026" tags={["Alerts", "Runs", "Audits"]}>
 
 - You choose what each run's chat message says, and when it sends, on the run's settings page.
 - A message can say how many records synced, why the rest differ, and what was ignored.
 - A Global-E order shows its GE Order ID, and an order paid in full in another currency no longer reads as part paid.
 
-Covers 3.16.0 and 3.17.0, up from 3.15.1. With app 4.11.0 and 4.12.0.
+Covers 3.16.0 to 3.17.1, up from 3.15.1. With app 4.11.0 and 4.12.0.
 
 ### Alerts
 
@@ -28,6 +28,7 @@ Covers 3.16.0 and 3.17.0, up from 3.15.1. With app 4.11.0 and 4.12.0.
 - The run page shows each rule on its own, with its records grouped by cause, and the list loads in full.
 - The base comparison can have a name, such as "Order Sync". See [Author rules](/guides/author-rules).
 - A run can read the Shopify orders created, shipped or cancelled on its days, not only those created on them.
+- It can also read each Shopify order's facility: where it shipped from, or the store that sold it.
 - A run started by hand reads more than 1,000 of the other system's records by key.
 - An order Shopify lists twice is no longer reported as a duplicate.
 - Opening a record that is not in your tenant takes you to its list, in place of a "not found" box.
