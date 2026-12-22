@@ -71,6 +71,26 @@ These lines count only the rows the run reports: rows a conclusion hides or show
 
 Mismatch lines appear only when there are mismatches. No alert prints a rule's formula.
 
+### Choose what a run's message says
+
+Each saved run has its own message. Open the run's settings from the gear on its page, find **Message**, and choose the pencil. It takes someone who can edit the tenant.
+
+- **Headline** replaces Darpan's own opening line. The buttons under it add a count, such as how many a named rule found synced, and each message fills in that run's number.
+- The switches choose what follows the headline:
+
+| Part | What it adds |
+| --- | --- |
+| **How many synced** | Records in both systems, then each named rule, as "Fulfillment Sync: 1,237 of 1,276". The second number is what synced plus the differences the message reports. |
+| **Differences** | The **Details** block above. |
+| **Causes** | Why the reported records differ, one count per cause, busiest first. Past eight causes, the rest share one line. |
+| **Ignored** | What a conclusion hid or marked expected, one count per cause. These rows are in no other count. |
+| **Remark** | Darpan's comment under the headline. |
+| **Streaks and badges** | Clean streaks and badges, when there are any. |
+
+- **Sends** is after every run, only with differences, or only when something did not sync. A run that failed or finished with warnings always sends, in Darpan's own words.
+
+A run nobody has changed shows **Differences**, **Remark** and **Streaks and badges**, after every run.
+
 The verdict names the situation:
 
 | Situation | What the message leads with |

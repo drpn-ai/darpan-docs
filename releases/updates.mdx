@@ -8,6 +8,39 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
+<Update label="v3.17.0" description="December 22, 2026" tags={["Alerts", "Runs", "Audits"]}>
+
+- You choose what each run's chat message says, and when it sends, on the run's settings page.
+- A message can say how many records synced, why the rest differ, and what was ignored.
+- A Global-E order shows its GE Order ID, and an order paid in full in another currency no longer reads as part paid.
+
+Covers 3.16.0 and 3.17.0, up from 3.15.1. With app 4.11.0 and 4.12.0.
+
+### Alerts
+
+- **Message** on a run's settings sets its headline, its parts and when it sends. A run you leave alone sends the message it always did. See [Choose what a run's message says](/guides/run-completion-alerts#choose-what-a-runs-message-says).
+- **How many synced** reads "Fulfillment Sync: 1,237 of 1,276", for the pair and for each named rule.
+- **Causes** counts why the reported records differ. **Ignored** counts what your conclusions hide or expect.
+- A rule's **Mismatch** line no longer counts rows a conclusion ignores. On some runs it was higher than the total above it.
+
+### Runs
+
+- The run page shows each rule on its own, with its records grouped by cause, and the list loads in full.
+- The base comparison can have a name, such as "Order Sync". See [Author rules](/guides/author-rules).
+- A run can read the Shopify orders created, shipped or cancelled on its days, not only those created on them.
+- A run started by hand reads more than 1,000 of the other system's records by key.
+- An order Shopify lists twice is no longer reported as a duplicate.
+- Opening a record that is not in your tenant takes you to its list, in place of a "not found" box.
+- A popup taller than the window scrolls, so its buttons stay in reach.
+
+### Audits
+
+- A finding on a Global-E order shows its **GE Order ID**.
+- An order paid in full in the customer's own currency is no longer called part paid. Its card says how much the conversion moved.
+- The audit page opens faster, including the first time after an update.
+
+</Update>
+
 <Update label="v3.15.1" description="December 21, 2026" tags={["Runs", "Audits", "Connections"]}>
 
 - Home lists only your standalone runs, and you can pin an audit beside them. Cmd+K finds an audit by its name.
