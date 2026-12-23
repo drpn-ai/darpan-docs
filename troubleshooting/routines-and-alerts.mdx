@@ -169,6 +169,8 @@ A job pulse refuses a save that would not work, and says why.
 | "Choose where alerts post: a chat space, the alerts room, or both." | Choose **Posts to** and pick a chat space, or turn on **Alerts room too**. |
 | "Alert every must be at least the check interval, and at most 24 hours." | Pick an **Alert every** no shorter than **Check every**. |
 
+When a job pulse says **Stalled** and the job did run, look at what its newest run **Said** on the pulse's page. From 3.19.0 a failed run counts too, and its error is shown there: fix that error in HotWax, and the pulse closes at the next run that works.
+
 When a job pulse says **Waiting for runs**, the job has fewer finished runs than **Runs** since its active hours began. It judges once enough runs finish.
 
 When it says **Could not read**, the check could not read the job's runs from HotWax. The next check tries again on its own; after two in a row the Darpan team hears of it. If it keeps failing, check the connection in [Connections](/troubleshooting/connections) and the job's name.

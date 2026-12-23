@@ -67,7 +67,7 @@ A sync pair attaches a pulse to one daily check. Every few hours the pulse reads
 <Steps>
 <Step title="Add a sync pair">
 
-Open **Tenant Settings** and choose **Set up** (or **Open**) on **Sync pulse**. Choose the plus (**Add sync pair**).
+Open **Tenant Settings** and choose **Pulses**. Beside **Sync pulse**, choose the plus (**Add sync pair**).
 
 </Step>
 <Step title="Pick the check and its upstream side">
@@ -123,12 +123,12 @@ When a tenant has sync pairs, a peak period's page adds **Sync lag allowance** a
 
 ## Watch a HotWax job with a job pulse
 
-A job pulse reads one HotWax service job's newest runs, such as `generate_CreateOrderFeed_pos`, and checks what they say. When the newest runs all say the same thing, for example **No eligible orders**, the job is likely stuck, and the pulse says so in chat until a run says something else.
+A job pulse reads one HotWax service job's newest runs, such as `generate_CreateOrderFeed_pos`, and checks how they went. When the newest runs all failed or found nothing to do, for example **No eligible orders**, the job is likely stuck, and the pulse says so in chat until a run works.
 
 <Steps>
 <Step title="Add a job pulse">
 
-Open **Tenant Settings** and choose **Set up** (or **Open**) on **Job pulse**. Choose the plus (**Add job pulse**).
+Open **Tenant Settings** and choose **Pulses**. Beside **Job pulse**, choose the plus (**Add job pulse**).
 
 </Step>
 <Step title="Name the job and its message">
@@ -163,17 +163,17 @@ Active hours keep a job quiet when it is expected to find nothing, such as an or
 
 The **Pulses** page shows a card for each job pulse that is on. A stalled one is outlined.
 
-A run that ended in an error never counts toward a match. The pulse posts:
+A run that failed counts like one that found nothing to do, whatever it said. The pulse posts:
 
-- **Stalled:** the job, how many runs found nothing to do and what each said, and the times of the first and last.
+- **Stalled:** the job, how many of its runs failed or found nothing to do, what the newest one said (its error when it failed), and the times of the first and last.
 - **Still stalled:** the same again every **Alert every**, counting the runs since it started. When HotWax has paused the job, both say **The job is paused.**
-- **Working again:** one line naming the run that said something else and how long the job had stalled.
+- **Working again:** one line naming the run that worked and how long the job had stalled.
 
 When two checks in a row cannot read the job's runs, the Darpan team hears of it, never your chat space.
 
 ## Expected result
 
-Your busy days are on the **Peak periods** list, with **On now** or **Starts in** *N* **days** beside each. Each watched daily check has a pair on the **Sync pulse** list, and its chat space hears about orders past the allowance within one pulse. Each watched HotWax job has a pulse on the **Job pulse** list, and its chat space hears when the job stalls and when it works again.
+Your busy days are on the **Peak periods** list, with **On now** or **Starts in** *N* **days** beside each. On **Pulses**, each watched daily check has a pair under **Sync pulse**, and its chat space hears about orders past the allowance within one pulse. Each watched HotWax job has a pulse under **Job pulse**, and its chat space hears when the job stalls and when it works again.
 
 ## Next step
 

@@ -21,7 +21,7 @@ Confirm:
 <Steps>
 <Step title="Open insights">
 
-Choose **Insights** on the Dashboard, or type `Insights` in Cmd+K. Choose **New insight**.
+Open `app.drpn.ai/insights`, the **Insights** page. Choose **New insight**.
 
 </Step>
 <Step title="Ask for it">
@@ -76,6 +76,7 @@ Choose **Schedule** or **Sends to** on the fact strip. Answer **Set up the sched
 | **Day** | The weekdays it runs on. Leave it empty (**Every day**) to run every day, or pick one or more days. At a time, it runs at that time on those days. After an audit or a routine, it runs only after a run that ends on one of those days, on the tenant's clock; a run on another day does not start it. |
 | **Email to** | Addresses as pills. Clicking in offers the tenant's members by name; type any other address, inside or outside your company, and press Enter or a comma. Each gets the summary and the files as CSV. Up to 50 addresses with **Cc**. |
 | **Cc** | Addresses copied on the email, picked the same way. |
+| **Email template** | How the email shows the result. **Summary** is the insight's own words. **Breakdown** counts the rows by one column, picked under **Group by**. **Table** shows the first five rows. The files go with every one. |
 | **Chat space** | A switched-on chat space that gets the summary and which files go by email, never the files. **No chat** sends none. |
 | **On schedule** | Whether it runs by itself. |
 
@@ -102,7 +103,7 @@ Choose **Preview send** (the eye icon in **Result**). It runs the saved insight 
 </Step>
 </Steps>
 
-Whoever saves the schedule owns it, and it sends as them: the page says **Sends as** *name*, and lists where it sends in full for everyone who can see the insight. At every run Darpan checks the owner is still a member and a Tenant admin of the tenant. If not, the schedule switches itself off and sends nothing.
+Whoever saves the schedule owns it, and it sends as them. The page lists where it sends, and its **Email template**, for everyone who can see the insight. At every run Darpan checks the owner is still a member and a Tenant admin of the tenant. If not, the schedule switches itself off and sends nothing.
 
 Once an insight has a schedule, only a Tenant admin can change or delete it, and saving it makes that admin the schedule's owner. A config restore or import that creates or changes an insight switches its schedules off, for a Tenant admin to switch on again.
 

@@ -8,6 +8,23 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
+<Update label="v3.19.0" description="December 24, 2026" tags={["Alerts", "Settings"]}>
+
+- A job pulse now tells you when a HotWax job keeps failing, not only when it finds nothing to do, and shows the error.
+- Sync pulses and job pulses are on one list, **Pulses**, in Tenant Settings.
+- A scheduled insight's email can show a breakdown or a table, not only a summary.
+
+Covers 3.19.0, up from 3.18.0. With app 4.14.0.
+
+### Alerts
+
+- A job pulse alerts when each of the job's newest runs failed or found nothing to do. The alert and the pulse's page give the newest run's error. See [Watch a HotWax job with a job pulse](/guides/peak-periods-and-sync-pulse#watch-a-hotwax-job-with-a-job-pulse).
+
+### Settings
+
+- **Pulses** in Tenant Settings holds both kinds, each under its own heading. Old links to the two lists still work.
+- A scheduled insight has an **Email template**: **Summary**, **Breakdown** by one column, or **Table**. Schedules you already have stay on **Summary**. See [Insights](/guides/insights).
+- **Insights** is no longer on the Dashboard or in Cmd+K. The page is at `app.drpn.ai/insights`, with every saved insight.
 <Update label="v3.18.1" description="December 23, 2026" tags={["Runs", "Audits"]}>
 
 - A check that reads a long period from NetSuite finishes sooner when some of the changed records are old.

@@ -27,8 +27,7 @@ The page opens with the tenant's name and two facts; choose a fact to change it.
 | Header | **Timezone** | The tenant's default date and time interpretation for workflows, schedules, and date windows. | View and edit |
 | Header | **Notifications** | The named Google Chat or Slack spaces runs report to, and what posts to each, including streaks. | View and edit |
 | **Schedule** | **Peak periods** | Busy days that move runs, hold them out of peak hours, and limit Darpan's HotWax and NetSuite reads. The row names the period on now, or the next one and when it starts. See [Peak periods and sync pulse](/guides/peak-periods-and-sync-pulse). | View and edit |
-| **Schedule** | **Sync pulse** | Daily checks whose HotWax orders are watched every few hours, with a time an order may wait. The row counts the pairs that pulse. See [Peak periods and sync pulse](/guides/peak-periods-and-sync-pulse#watch-orders-with-a-sync-pulse). | View and edit |
-| **Schedule** | **Job pulse** | HotWax jobs whose newest runs are checked for a message that means they found nothing to do. The row counts the jobs, and how many are stalled. See [Watch a HotWax job with a job pulse](/guides/peak-periods-and-sync-pulse#watch-a-hotwax-job-with-a-job-pulse). | View and edit |
+| **Schedule** | **Pulses** | Two kinds of watch, one list. A sync pulse checks a daily check's HotWax orders every few hours, with a time an order may wait. A job pulse checks a HotWax job whose newest runs fail or find nothing to do. The row counts them, and how many jobs are stalled. See [Watch orders with a sync pulse](/guides/peak-periods-and-sync-pulse#watch-orders-with-a-sync-pulse) and [Watch a HotWax job with a job pulse](/guides/peak-periods-and-sync-pulse#watch-a-hotwax-job-with-a-job-pulse). | View and edit |
 | **Findings** | **Value labels** | Your own words for a source system's codes on findings, such as "Shopify POS" for the return channel `POS_RTN_CHANNEL`. Choose a row to change it, or the plus to add one: pick the **Type**, the **Value**, and how it **Reads as**. | View and edit |
 | **API keys** | Each key | Keys that let a script or integration read the tenant's audits, findings and run results. Only Tenant Admins see this section. See [API keys](#api-keys). | Add, rotate and disable |
 
@@ -164,7 +163,7 @@ Choose an older version to **Restore** it. Restoring and keeping a version need 
 
 ## Insights
 
-Insights have their own page: **Insights** on the Dashboard, or in Cmd+K. An insight is a read over what the tenant's audits keep and a JEXL script that answers a question, which a schedule can email every day. See [Insights](/guides/insights).
+Insights have their own page, `app.drpn.ai/insights`. An insight is a read over what the tenant's audits keep and a JEXL script that answers a question, which a schedule can email every day. See [Insights](/guides/insights).
 
 ## Share a source configuration with another tenant
 
