@@ -33,7 +33,7 @@ While a record is open, **Result** folds to a narrow rail so the record has room
 
 ### Expected records
 
-**Expected** holds the records a cause explains as normal; they are not findings. When a run reads a single system, most of them are only counted: **Records** shows each cause with its number, and nothing opens under it. Search and the downloaded result leave these records out. An expected record stays listed when it needs the full check, for example when it still has an open audit finding.
+A cause can explain a record as normal. Such a record is **Expected**: it is not a finding, so the run page does not list it or count it. When a run reads a single system, most expected records are left out of the downloaded result too.
 
 ### Run health
 
@@ -81,7 +81,7 @@ When a run's scope has conclusion rules, the result names what each finding most
 - A record's label names its conclusion. Each system's state comes from the conclusion that judged it, and **Evidence** lists the fields the deciding rule tested. A HotWax order or return, or a Shopify return, that was found shows its status and its ids, such as the order name or the return's order.
 - To change what a conclusion reports, edit the run's conclusions or filters from **Run settings**. The run page asks no question about a conclusion for now.
 
-When a conclusion shows records as **Expected**, the result lists them in a quiet **Expected** group of their own (**Expected, so not counted.**), after the findings. No other group, tile or count includes them, and a run whose records are all expected opens on **Run health** and reads **No findings**.
+When a conclusion shows records as **Expected**, they are not on the run page, and no group, tile or count includes them. A run whose records are all expected opens on **Run health** and reads **No findings**.
 
 A run whose scope has no conclusion rules shows the difference groups as before.
 
@@ -97,7 +97,7 @@ The page lists the conclusions in the order they are tried; the first match wins
 | **Explains** | Which rows it is tried on: **any check**, a side's missing rows, the rules, or every finding. |
 | **When** | The conditions, one per line, joined by "and". All must hold. The plus (**Add a line**) adds one; the trash icon on a line removes it. |
 | **Asks** | The question it answers. |
-| **Shows as** | **Shown** (a finding you see), **Expected** (not a finding; listed under **Expected** on the result and left out of every count), or **Hidden** (not a finding; left out of counts). |
+| **Shows as** | **Shown** (a finding you see), **Expected** (normal, not a finding; not on the run page and left out of every count), or **Hidden** (not a finding; left out of counts). |
 | **Fix** | How you fix it, in your own words. Darpan never writes it. |
 
 The arrows move the open conclusion up or down, and the trash icon deletes it. The plus at the end of the list (**Add conclusion**) adds one. **Unexplained** can show as **Shown** or **Expected**, never **Hidden**; its findings still count when it shows as **Expected**.
