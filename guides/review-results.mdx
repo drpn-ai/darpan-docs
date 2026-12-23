@@ -31,6 +31,10 @@ The run page reads like one check of an audit: the run's result on the left, the
 
 While a record is open, **Result** folds to a narrow rail so the record has room. The page opens on **Run health** when a run ended short of a clean finish (cancelled, no data or skipped), else on **Unexplained** when the run has conclusions, else on the first group with records.
 
+### Expected records
+
+**Expected** holds the records a cause explains as normal; they are not findings. When a run reads a single system, most of them are only counted: **Records** shows each cause with its number, and nothing opens under it. Search and the downloaded result leave these records out. An expected record stays listed when it needs the full check, for example when it still has an open audit finding.
+
 ### Run health
 
 **Run health** says how the run ended, how many steps it took and how long, for example "done · 8 steps · 1m 16s", or the step a failed run stopped at. Choose it to list the run's **Steps**, then pick a step to see its status, how long it **Took**, the **Records** it handled, its full error, and the file its read wrote, with a download while the file is kept. Extracts read from a source system are deleted 7 days after the run. A failed run offers **Retry from** *step* on the step it stopped at; see [Retrying a failed run](/guides/run-reconciliation#retrying-a-failed-run).
