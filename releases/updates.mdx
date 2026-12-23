@@ -8,6 +8,22 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
+<Update label="v3.18.1" description="December 23, 2026" tags={["Runs", "Audits"]}>
+
+- A check that reads a long period from NetSuite finishes sooner when some of the changed records are old.
+
+Covers 3.18.1, up from 3.18.0. The app stays at 4.13.0.
+
+### Runs
+
+- NetSuite reads over a period are split into smaller steps when the records are far apart, so NetSuite answers each one faster.
+
+### Audits
+
+- An audit that reads HotWax order lines uses much less memory while it runs.
+
+</Update>
+
 <Update label="v3.18.0" description="December 23, 2026" tags={["Runs", "Audits"]}>
 
 - A run that looks its orders up in NetSuite one by one finishes much sooner on a busy store.
