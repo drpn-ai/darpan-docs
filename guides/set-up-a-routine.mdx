@@ -66,7 +66,7 @@ If the saved run's sides all read from APIs or databases, Darpan picks **API ext
 
 For **SFTP scheduled file pickup**, choose the SFTP server for the first file, enter the first remote path, choose the SFTP server for the second file, and enter the second remote path.
 
-For **API extraction**, choose the API source for each side when there is more than one, then answer **How far back should each scheduled run reconcile?** with a window: **Previous day**, **Previous week**, **Previous month**, **Last N days**, **Last N weeks**, **Last N months**, or **Custom range**. The **Last N** windows also ask for the number. A database side reads its run's saved query over the same window, so Darpan asks no source for it.
+For **API extraction**, choose the API source for each side when there is more than one, then answer **How far back should each scheduled run reconcile?** with a window: **Previous day**, **Previous week**, **Previous month**, **Last N days**, **Last N weeks**, **Last N months**, or **Custom range**. The **Last N** windows also ask for the number. A routine can also read an earlier day, for work that takes a few days to finish, such as shipping: its page then says **Last 1 day, 3 days back**, the one day four days ago. That setting is made through the API, and editing the routine in the app keeps it. A database side reads its run's saved query over the same window, so Darpan asks no source for it.
 
 </Step>
 <Step title="Choose the schedule">

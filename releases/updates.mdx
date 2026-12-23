@@ -8,6 +8,24 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
+<Update label="v3.18.0" description="December 23, 2026" tags={["Runs", "Audits"]}>
+
+- A run that looks its orders up in NetSuite one by one finishes much sooner on a busy store.
+- A routine can check an earlier day, such as the one four days ago, once orders have had time to ship.
+
+Covers 3.18.0, up from 3.17.1. With app 4.13.0.
+
+### Runs
+
+- NetSuite lookups by order id are sent in smaller groups, which NetSuite answers much faster. In our test, 17,349 orders took under two minutes.
+- A routine's page says when it reads an earlier day: "Last 1 day, 3 days back". See [Set up a routine](/guides/set-up-a-routine).
+
+### Audits
+
+- A return that was only refunded, and that HotWax credited for less than its total, is now compared by what was refunded.
+
+</Update>
+
 <Update label="v3.17.1" description="December 22, 2026" tags={["Alerts", "Runs", "Audits"]}>
 
 - You choose what each run's chat message says, and when it sends, on the run's settings page.
