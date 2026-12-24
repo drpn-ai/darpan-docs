@@ -143,6 +143,7 @@ A Tenant admin or Company editor can tell Claude why a finding happened ("the or
 | Command | What it does |
 | --- | --- |
 | `darpan findings lookalikes <id>` | How many of the check's other findings share this one's cause, with a few examples. |
+| `darpan triage sorts <runResultId>` | From CLI `0.10.0`: what Darpan's agent made of each row the run could not explain, and why. Add `--sort NEW_CAUSE` (or another sort) for only those rows. The agent must be on for your tenant. |
 | `darpan cause add --run <savedRunId> --code <code> --when "<field> <OPERATOR> [value]" --words "..."` | Proposes a cause: findings that meet the conditions get it. Make a new code first with `darpan conclusions code --label`. |
 | `darpan cause expect --audit <auditId> --check <checkCode> --codes <codes> --words "..."` | Proposes marking causes as expected, so their findings leave the list. |
 | `darpan change show <id>` | The proposal: before and after, how many findings it would move, and any values to confirm. |
