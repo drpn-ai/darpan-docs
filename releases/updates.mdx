@@ -8,13 +8,13 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
-<Update label="v3.19.0" description="December 24, 2026" tags={["Alerts", "Runs", "Settings"]}>
+<Update label="v3.19.1" description="December 27, 2026" tags={["Alerts", "Runs", "Audits", "Settings"]}>
 
 - A job pulse now tells you when a HotWax job keeps failing, not only when it finds nothing to do, and shows the error.
 - Sync pulses and job pulses are on one list, **Pulses**, in Tenant Settings.
-- A scheduled insight's email can show a breakdown or a table, not only a summary.
+- An audit with many findings has more time to build its run update, and its scheduled insights read faster. Some had stopped arriving.
 
-Covers 3.19.0, up from 3.18.1. With app 4.14.0.
+Covers 3.19.0 and 3.19.1, up from 3.18.1. With app 4.14.0.
 
 ### Alerts
 
@@ -25,6 +25,13 @@ Covers 3.19.0, up from 3.18.1. With app 4.14.0.
 - For a run that reads a single system, Darpan sorts the rows it cannot explain again. Since December 8 it had been skipping them.
 - The run page no longer shows expected records, because they are not findings. When a run reads a single system, most of them are left out of the download too. Findings are unchanged.
 - The raw files a run reads are deleted 7 days after the run for every audit too. Some of the files audits read were being kept. Result files and findings stay.
+
+### Audits
+
+- An audit with thousands of findings has more time to build its run update, and Darpan tries a second time if the first one fails.
+- Running a check by hand no longer uses up the update of that day's scheduled run.
+- A scheduled insight on an audit's report lists as fixed only the findings fixed that morning, as the report does.
+- Saving an audit's or a routine's settings no longer cancels a run that is waiting to start.
 
 ### Settings
 
