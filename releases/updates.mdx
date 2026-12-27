@@ -8,13 +8,13 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
-<Update label="v3.19.1" description="December 27, 2026" tags={["Alerts", "Runs", "Audits", "Settings"]}>
+<Update label="v3.19.2" description="December 27, 2026" tags={["Alerts", "Runs", "Audits", "Settings"]}>
 
 - A job pulse now tells you when a HotWax job keeps failing, not only when it finds nothing to do, and shows the error.
-- Sync pulses and job pulses are on one list, **Pulses**, in Tenant Settings.
-- An audit with many findings has more time to build its run update, and its scheduled insights read faster. Some had stopped arriving.
+- With the agent on, a finding can open with the few facts that explain it, such as when its order was cancelled.
+- An audit's checks no longer wait for each other to save, and an audit with many findings has more time to build its run update. Some results and updates had gone missing.
 
-Covers 3.19.0 and 3.19.1, up from 3.18.1. With app 4.14.0.
+Covers 3.19.0 to 3.19.2, up from 3.18.1. With app 4.14.1.
 
 ### Alerts
 
@@ -23,12 +23,19 @@ Covers 3.19.0 and 3.19.1, up from 3.18.1. With app 4.14.0.
 ### Runs
 
 - For a run that reads a single system, Darpan sorts the rows it cannot explain again. Since December 8 it had been skipping them.
+- A record says when its order was cancelled and how long after it was placed. A record a rule found has a sentence for its title, such as "Cancelled in Shopify, not closed in NetSuite".
+- The agent can pick up to four facts for a record's card, and draft a cause's **Do this**. The facts come from the record itself. A **Do this** shows only once someone approves it. See [Ask the agent](/guides/review-results#ask-the-agent).
+- When the agent drafts a change to causes, the draft names each cause it changes.
+- The agent's work no longer fails now and then because it could not sign in.
 - The run page no longer shows expected records, because they are not findings. When a run reads a single system, most of them are left out of the download too. Findings are unchanged.
 - The raw files a run reads are deleted 7 days after the run for every audit too. Some of the files audits read were being kept. Result files and findings stay.
 
 ### Audits
 
 - An audit with thousands of findings has more time to build its run update, and Darpan tries a second time if the first one fails.
+- Checks that finish at the same time no longer wait for each other, so a check no longer loses its result behind a longer one.
+- A finding shows the facts the agent picked for it, as the run page does.
+- An invoice's own date and total no longer show as its order's.
 - Running a check by hand no longer uses up the update of that day's scheduled run.
 - A scheduled insight on an audit's report lists as fixed only the findings fixed that morning, as the report does.
 - Saving an audit's or a routine's settings no longer cancels a run that is waiting to start.

@@ -54,7 +54,7 @@ A finding opens on one line that names its statement and its order, by its order
 
 A cause can carry its own words for the findings it explains: a headline, **Fixed when**, the system the fix is made in, and the owner. While a finding shows its cause's fix, it takes the cause's **Fixed when** alone (none when the cause has none, never the check's), and the cause's system and owner where it sets them, else the check's. The cause's headline replaces the check's. They are set from the CLI or by an approved agent change; the conclusions page keeps them when you save it.
 
-**Rows.** Every finding of a kind lists the same rows, with a dash where that morning's reads gave none, then any deposits:
+**Rows.** When the agent has picked facts for a finding or for its cause, they come first, at most four; see [Ask the agent](/guides/review-results#ask-the-agent). Then every finding of a kind lists the same rows, with a dash where that morning's reads gave none, then any deposits:
 
 - An order: **Customer**, **Sales channel** and **Ship method**.
 - A return: **Customer**, **Sales channel** and **Channel**. A HotWax return takes its sales channel from the order it came from. **Channel** shows your tenant's own description of a HotWax return channel when Darpan has one for your tenant, such as "Shopify POS" for `POS_RTN_CHANNEL`, and the code when it has none.
