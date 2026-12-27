@@ -65,10 +65,12 @@ A cause can carry its own words for the findings it explains: a headline, **Fixe
 - The difference in words.
 - **NetSuite total**, **Paid** and **Left to pay**.
 - A receipt that puts each item on the invoice beside the same item on the order, then the discount, shipping and tax, and the **Total**. The rows add up to the total on each side. What is zero on both sides has no row. **Gap** shows only where the two sides differ, and a row that differs is shaded. When every amount matches, the amounts show once, under **Same on both**.
-- What was paid in each system.
+- What was paid in each system. A payment NetSuite knows by name is listed by it, such as "Credit Memo CM1002003".
 - **Do this**, then the order's basics and its rows.
 
 An order can be billed on several invoices. The Shopify side then covers only the items on this invoice, and the card says so and lists the other items under **Not on this invoice**. A list of more than three starts closed. A dash means Darpan cannot tell that amount, such as shipping that may be on another invoice. Amounts in two currencies are never compared.
+
+When another invoice of the same order holds the extra amount and took the payment first, the finding names that invoice, and **Other invoices of this order** lists each one with its own gap. An item taken off the Shopify order before it was paid is not counted on the Shopify side. When it is still on the invoice, its row reads **Taken off in Shopify**.
 
 An order lists its **Lines**. The order name and its HotWax order id name the order; a line is named by its SKU or its HotWax item. An order opens on the line that holds it up, or else on its first open line, so an order listed as **Open** opens as **Open** even when another of its lines was fixed that day.
 
