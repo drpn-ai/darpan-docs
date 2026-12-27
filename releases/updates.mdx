@@ -11,14 +11,14 @@ Running Darpan yourself? Migrations, component versions and upgrade steps for ea
 <Update label="v3.20.0" description="December 27, 2026" tags={["Audits"]}>
 
 - A finding on a NetSuite invoice can say exactly what differs from its Shopify order, such as "Tax is $12.90 higher in NetSuite".
-- It opens on what the invoice bills, what is paid and what is left to pay, then puts each item beside the same item on the order.
+- It shows what the invoice bills, what is paid and what is left to pay, then a receipt with each item beside the same item on the order.
 
-Covers 3.20.0, up from 3.19.2. With app 4.15.0 to 4.15.1.
+Covers 3.20.0, up from 3.19.2. With app 4.15.0 to 4.15.2.
 
 ### Audits
 
 - The amounts show on a check that reads both the invoice and the order. See [Findings](/guides/audit-report#read-the-audit-page).
-- One table lists the items, then the parts that differ, the total and the payments. What matches is on one line, and what to do comes right after.
+- The receipt adds up to the total on each side. A gap shows only where the two sides differ, that row is shaded, and what to do comes right after.
 - An order billed on several invoices is compared by the items this invoice bills, and the card names the items that are not on it.
 - An invoice and an order in different currencies are not compared, and the card says so.
 - A finding on an invoice shows the Shopify order's status at the top when the check read that order.
