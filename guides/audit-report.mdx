@@ -60,6 +60,14 @@ A cause can carry its own words for the findings it explains: a headline, **Fixe
 - A return: **Customer**, **Sales channel** and **Channel**. A HotWax return takes its sales channel from the order it came from. **Channel** shows your tenant's own description of a HotWax return channel when Darpan has one for your tenant, such as "Shopify POS" for `POS_RTN_CHANNEL`, and the code when it has none.
 - An exchange: **Customer**, **Sales channel** and **Warranty ID**.
 
+**Amounts.** When a check reads what a NetSuite invoice bills and what its Shopify order charged, a finding on that invoice says exactly what differs, such as "Tax is $12.90 higher in NetSuite: $68.80 against $55.90 in Shopify." Under it:
+
+- A table lists **Items**, **Discount**, **Shipping**, **Tax** and **Total** on each side, with the **Gap**. The parts that differ are outlined.
+- **Items** puts each item on the invoice beside the same item on the order.
+- **Payments** lists what was paid on the invoice and what is left to pay, and what Shopify received.
+
+An order can be billed on several invoices. The Shopify side then covers only the items on this invoice, and the card says so and names the items that are not on it. A dash means Darpan cannot tell that amount, such as shipping that may be on another invoice. Amounts in two currencies are never compared.
+
 An order lists its **Lines**. The order name and its HotWax order id name the order; a line is named by its SKU or its HotWax item. An order opens on the line that holds it up, or else on its first open line, so an order listed as **Open** opens as **Open** even when another of its lines was fixed that day.
 
 **Hints.** When the statement has hints, the finding lists them before its verdict: plain yes-or-no facts about its records, such as whether an order has a payment preference, each read **Yes**, **No** or **Unknown**. **Unknown** means no record held the field, never no. Rest on a hint that has a reason, or choose it, to read why it matters. A hint never changes the finding's cause or priority. To add or change a statement's hints, ask the audit agent; **Audit settings** does not edit them.

@@ -8,6 +8,22 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
+<Update label="v3.20.0" description="December 27, 2026" tags={["Audits"]}>
+
+- A finding on a NetSuite invoice can say exactly what differs from its Shopify order, such as "Tax is $12.90 higher in NetSuite".
+- It puts the invoice and the order side by side: items, discount, shipping, tax and total, then item by item, then payments.
+
+Covers 3.20.0, up from 3.19.2. With app 4.15.0.
+
+### Audits
+
+- The amounts show on a check that reads both the invoice and the order. See [Findings](/guides/audit-report#read-the-audit-page).
+- An order billed on several invoices is compared by the items this invoice bills, and the card names the items that are not on it.
+- An invoice and an order in different currencies are not compared, and the card says so.
+- A finding on an invoice shows the Shopify order's status at the top when the check read that order.
+
+</Update>
+
 <Update label="v3.19.2" description="December 27, 2026" tags={["Alerts", "Runs", "Audits", "Settings"]}>
 
 - A job pulse now tells you when a HotWax job keeps failing, not only when it finds nothing to do, and shows the error.
