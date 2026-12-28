@@ -58,7 +58,7 @@ The page reads top to bottom: **1 Data**, **2 Script**, **3 Result**.
 The popup cannot list every field of a saved run's result, or of a dataset that keeps whole records. To find a field's name:
 
 - For a run's result, open it, choose a record and open its **Raw record**.
-- For a dataset, open the [report](/guides/audit-report) of an audit that reads the same records. Choose a statement, and in its check choose the download icon beside the system (**Export** *system* **extract**). In the file, each entry under `records` shows its fields by name.
+- For a dataset, open the [report](/guides/audit-report) of an audit that reads the same records. Choose a statement, and in its check choose the download icon beside the system (**Export** *system* **extract**). In the file, each entry under `records` shows its fields by name. It has only the fields that check read, maybe fewer than the dataset holds, and is there for 7 days after the check ran.
 - For both, `darpan data` on the command line lists the names. See [Ask your own data](/getting-started/set-up-darpan-cli#ask-your-own-data).
 
 Add the field under **Keep** first, and you can pick it under **Only** too.
