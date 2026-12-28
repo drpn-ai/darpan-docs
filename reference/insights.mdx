@@ -70,6 +70,8 @@ One person can make 60 runs an hour in a tenant. The app and the command line sh
 
 Past the limit, the message says in how many minutes you can run again.
 
+Every attempt counts towards a second limit, even one that is refused or turned away: after 180 attempts in an hour, Darpan neither runs nor records more until the message's minutes have passed. You would only reach it with a script that keeps trying.
+
 ## Insight log
 
 The **Insight log** (`app.drpn.ai/insights/log`) lists every run a person made by hand in the tenant, and the requests people sent straight to NetSuite, HotWax and Shopify from the command line. They are grouped by day, newest first. Only a Tenant admin sees the log. Each row shows:
@@ -87,7 +89,7 @@ A run ends in one of these ways:
 | --- | --- |
 | **Answered** | The run gave its answer, or found nothing. |
 | **Refused** | The data could not be used as asked, or the person's role cannot run insights. Nothing was read. |
-| **Over the hour's limit** | The person had used up the hour's runs. Nothing was read. |
+| **Over the hour's limit** | The person had used up the hour's runs. Nothing was read. After [180 attempts](#runs-an-hour) in the hour, further ones are not in the log. |
 | **Too many at once** | A request to NetSuite, HotWax or Shopify was turned away, because too many were already running: at most two in a tenant, and four on the server. Nothing was read. |
 | **Server busy** | The server was busy, so the run did not start. |
 | **Failed** | The read or the script failed or passed a limit, or the script's result could not be used. |
