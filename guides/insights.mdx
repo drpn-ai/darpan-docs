@@ -52,10 +52,16 @@ The page reads top to bottom: **1 Data**, **2 Script**, **3 Result**.
 | **last days** | Only rows from the last N days. Leave it empty for any time. |
 | **Only** | Conditions a row must meet. |
 | **Closed findings too** | For audit findings: closed ones as well as open. |
-| **Keep** | The fields to read. The script gets these, and without a script they are the file's columns. Choose them from the list. When the one you want is not listed, type its name and press Enter. |
+| **Keep** | The fields to read. The script gets these, and without a script they are the file's columns. Choose them from the list. For a run's result, or a dataset that keeps whole records, you can also type a field's name and press Enter. |
 | **The script calls it** | The input's name, as `input.`*name* in the script. With no script it names the input's file. It cannot be `run`, which holds the run's date. |
 
-The popup cannot list every field of a saved run's result, or of a dataset that keeps whole records. To find a field's name in a run's result, open the result, choose a record and open its **Raw record**. For both, `darpan data` on the command line lists the names: see [Ask your own data](/getting-started/set-up-darpan-cli#ask-your-own-data). Add the field under **Keep** first, and you can pick it under **Only** too.
+The popup cannot list every field of a saved run's result, or of a dataset that keeps whole records. To find a field's name:
+
+- For a run's result, open it, choose a record and open its **Raw record**.
+- For a dataset, open the [report](/guides/audit-report) of an audit that reads the same records. Choose a statement, and in its check choose the download icon beside the system (**Export** *system* **extract**). In the file, each entry under `records` shows its fields by name.
+- For both, `darpan data` on the command line lists the names. See [Ask your own data](/getting-started/set-up-darpan-cli#ask-your-own-data).
+
+Add the field under **Keep** first, and you can pick it under **Only** too.
 
 Choose **Save** to put it in the read. The code icon beside **Data** (**Read as JSON**) shows the read as JSON; an input with or-conditions, groups, measures or an order opens only there. The trash icon on an input removes it.
 
@@ -87,14 +93,14 @@ Choose **Schedule** or **Sends to** on the fact strip. Answer **Set up the sched
 | Field | What it does |
 | --- | --- |
 | **When** | **At a time**, then the **Time**, on the tenant's clock (the zone is named beside it); **After an audit**, then the **Audit**; or **After a routine**, then the **Routine**. A routine that runs an audit's checks is not offered: pick its audit instead. |
-| **Day** | The weekdays it runs on. Leave it empty (**Every day**) to run every day, or pick one or more days. At a time, it runs at that time on those days. After an audit or a routine, it runs only after a run that ends on one of those days, on the tenant's clock; a run on another day does not start it. |
-| **Email to** | Addresses as pills. Clicking in offers the tenant's members by name; type any other address, inside or outside your company, and press Enter or a comma. Each gets the summary and the files as CSV. Up to 50 addresses with **Cc**. |
+| The weekday squares under **When** | The days it runs on. Pick one or more, or none to run every day. At a time, it runs at that time on those days. After an audit or a routine, it runs only after a run that ends on one of those days, on the tenant's clock; a run on another day does not start it. |
+| **Send** | The switched-on chat space that gets the summary and which files go by email, never the files. **No chat** sends none. |
+| **To** | Addresses as pills. Clicking in offers the tenant's members by name; type any other address, inside or outside your company, and press Enter or a comma. Each gets the summary and the files as CSV. Up to 50 addresses with **Cc**. |
 | **Cc** | Addresses copied on the email, picked the same way. |
 | **Email template** | How the email shows the result. **Summary** is the insight's own words. **Breakdown** counts the rows by one column, picked under **Group by**. **Table** shows the first five rows. The files go with every one. When the insight has not run since you opened the page, choosing **Breakdown** runs it once to find its columns, and that counts as one of your 60 runs an hour. |
-| **Chat space** | A switched-on chat space that gets the summary and which files go by email, never the files. **No chat** sends none. |
 | **On schedule** | Whether it runs by itself. |
 
-An address whose Darpan account is disabled is left out at every send. When only **Cc** addresses are left, they become the **Email to**; when none is left, the email is not sent.
+An address whose Darpan account is disabled is left out at every send. When only **Cc** addresses are left, the email goes to them as **To**; when none is left, the email is not sent.
 
 A schedule must send somewhere: an email address, a chat space, or a webhook. Choose **Save**.
 
@@ -127,7 +133,7 @@ When the script returns nothing, nothing is sent. An insight without a script se
 
 The **Insights** page is laid out like the Dashboard. **Pinned Insights** come first: drag an insight's tile there to pin it, or out to unpin it. Pins are your own and kept per tenant, so pins in one tenant leave the others alone.
 
-The other insights follow as tiles grouped by what they read: **Audit insights**, **Run results**, **Kept records**, and **Script only** for an insight that reads nothing. Each heading carries its count, and a long group shows six tiles and **more**. Open an insight to see its schedule, where it sends and how its last scheduled run went, on the fact strip. Runs from the insight's page never count as its last run.
+The other insights follow as tiles grouped by what they read: **Audit insights**, **Run results**, **Kept records**, and **Script only** for an insight that reads nothing. Each heading carries its count, and a long group shows six tiles and **more**. Open an insight to see its schedule, where it sends and how its last scheduled run went, on the fact strip. A run you start with the run button, or a **Preview send**, never shows under **Last run**.
 
 Links to the old **Tenant Settings** scripts pages and the old queries pages still open the same insight.
 

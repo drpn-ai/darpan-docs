@@ -235,13 +235,13 @@ Read the current record first and check what will change before you pass `--yes`
 
 This is for Claude Code, not for the Claude app or website.
 
-First sign in and choose a tenant in your terminal, with `darpan login` and `darpan tenant use <tenant-id>`. Then add the CLI to Claude Code as an MCP server. Every command except signing in, signing out and `tenant use` becomes a tool it can call:
+First sign in and choose a tenant in your terminal, with `darpan login` and `darpan tenant use <tenant-id>`. Then add the CLI to Claude Code as an MCP server. With `--scope user` it works in every folder:
 
 ```bash
-claude mcp add darpan -- darpan mcp
+claude mcp add --scope user darpan -- darpan mcp
 ```
 
-Claude Code then works with the same access you have: your tenants, your role, and the same list of allowed methods.
+Every command that reads or changes something in Darpan is now a tool Claude Code can call; `darpan login`, `darpan logout` and `darpan tenant use` stay in your terminal. It works with the same access you have: your tenants, your role, and the same list of allowed methods.
 
 Then ask in your own words. Claude finds the right source and fields and reads the answer back to you. To ask questions of the data, you need to be a Tenant admin or Company editor in the tenant. For example:
 

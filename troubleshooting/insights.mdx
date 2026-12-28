@@ -60,7 +60,7 @@ A schedule checks the ids and fields as it reads. There, the message starts with
 | --- | --- | --- |
 | Saving answers `Scheduling an insight sends the tenant's data out, so it needs tenant-admin access.` | Only a Tenant admin schedules an insight. | Ask a Tenant admin. |
 | The schedule popup says `Send it somewhere: an email address or a chat space.`, or saving answers `Send it somewhere: an email address, a chat space or a webhook.` | A schedule needs a recipient. | Add an address, a chat space, or both. |
-| Saving answers `A schedule sends to at most 50 addresses; this one names` *N* | **Email to** and **Cc** together name more than 50. | Send to a group address instead. |
+| Saving answers `A schedule sends to at most 50 addresses; this one names` *N* | **To** and **Cc** together name more than 50. | Send to a group address instead. |
 | Saving answers `Chat space '`*name*`' is switched off.` | The chat space is deactivated. | Switch it on in **Notifications**, or pick another. |
 | Saving or deleting an insight answers `This insight has a schedule that sends its answer out, so changing or deleting it needs tenant-admin access.` | An insight with a schedule is a Tenant admin's to change. | Ask a Tenant admin. Saving it makes them the schedule's owner. |
 | Schedules switched off after a config restore or import | A restore or import that creates or changes an insight switches its schedules off, because it needs only edit access and a schedule needs a Tenant admin. | A Tenant admin switches each back on and saves it. |
