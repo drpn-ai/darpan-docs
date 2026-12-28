@@ -93,11 +93,13 @@ The allowance also moves the daily check. A check with a sync pair never starts 
 
 ### Read a sync pair
 
+Each pair in a list shows the two systems, then its daily check's name and the pair's number, such as **Daily Order Reconciliation · 100102**. Quote the number when you ask about a pair.
+
 | Part | Shows |
 | --- | --- |
 | **Waiting**, **Oldest**, **Past allowance** | How many orders the last pulse found waiting, how long the oldest has waited, and how many are past the allowance. |
 | **Today** | Two charts by hour on the tenant's clock: **Oldest waiting, hours** and **Waiting, orders**. A gap means no pulse ran then. A pulse never waits behind your audit's runs; the next pulse reads far enough back to see every order a missed one would have. |
-| **Past allowance** | Each order past the allowance: **Order**, **Created**, **Waiting**, and its id in the other system. **in run** *id* opens the daily check run that reported it. |
+| **Past allowance** | Each order past the allowance: **Order**, **Created**, **Waiting**, and its id in the other system. **in run** *id* opens the daily check run that reported it. On a day with no pulse, the list reads **Last known · as of** and the time its orders were last checked, and each wait stops there. |
 
 **in run** opens the daily check whose window read the order, not simply the latest run. When the last open order closes, the caught-up post counts every order the episode flagged, not only the last pulse's.
 
@@ -110,6 +112,8 @@ The pulse posts to the pair's chat space as orders cross the allowance and as th
 Each card has **Open the pulse**, which opens the pulse's page in the right tenant; a Slack space gets the same words with the link. A pulse that does not finish never posts there; the Darpan team hears of it, and the facts say **last pulse failed** *time*.
 
 An order closes when it reaches the other system. It also closes, without counting as synced, when it is cancelled or grows older than the allowance plus a day.
+
+The pair's daily check closes late orders too: when it compares one in both systems, the order comes off the list. An order the check did not read, or found on one side only, stays.
 
 A pulse reports on its own day only. The first pulse of a new peak date closes what an earlier date left open, without a post: those orders are left to the daily check, so the new day's caught-up card counts only that day's findings. Back-to-back peak dates, such as Dec 24 and 25, pulse through midnight and count as one stretch.
 

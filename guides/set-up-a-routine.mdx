@@ -66,7 +66,7 @@ If the saved run's sides all read from APIs or databases, Darpan picks **API ext
 
 For **SFTP scheduled file pickup**, choose the SFTP server for the first file, enter the first remote path, choose the SFTP server for the second file, and enter the second remote path.
 
-For **API extraction**, choose the API source for each side when there is more than one, then answer **How far back should each scheduled run reconcile?** with a window: **Previous day**, **Previous week**, **Previous month**, **Last N days**, **Last N weeks**, **Last N months**, or **Custom range**. The **Last N** windows also ask for the number. A routine can also read an earlier day, for work that takes a few days to finish, such as shipping: its page then says **Last 1 day, 3 days back**, the one day four days ago. That setting is made through the API, and editing the routine in the app keeps it. A database side reads its run's saved query over the same window, so Darpan asks no source for it.
+For **API extraction**, choose the API source for each side when there is more than one. A side whose run already names its source, such as a NetSuite query or one Shopify store of several, asks for none. Then answer **How far back should each scheduled run reconcile?** with a window: **Previous day**, **Previous week**, **Previous month**, **Last N days**, **Last N weeks**, **Last N months**, or **Custom range**. The **Last N** windows also ask for the number. A routine can also read an earlier day, for work that takes a few days to finish, such as shipping: its page then says **Last 1 day, 3 days back**, the one day four days ago. That setting is made through the API, and editing the routine in the app keeps it. A database side reads its run's saved query over the same window, so Darpan asks no source for it.
 
 </Step>
 <Step title="Choose the schedule">
@@ -185,5 +185,5 @@ Sync when the drift report names a field you care about. Ignore it when it names
 - If the **Run email** fact is disabled, you are not a Tenant admin in the active tenant. If it shows **Set by audit** *name*, its audit sends the email; see [Routines behind an audit](#routines-behind-an-audit). For a run email that did not arrive, see [Run email never arrived](/troubleshooting/routines-and-alerts#run-email-never-arrived).
 - If saving or syncing is refused with a view-access message, your active tenant grants you view access only; changes to a routine need write access.
 - If no SFTP source appears, create or reactivate the required SFTP server from **Open SFTP Servers**.
-- If no API source appears, confirm the relevant system setup from [Set up Shopify](/guides/setup-shopify) or [Set up HotWax](/guides/setup-hotwax).
+- If no API source appears, confirm the relevant system setup from [Set up Shopify](/guides/setup-shopify) or [Set up HotWax](/guides/setup-hotwax). A side that reads a NetSuite query needs none: its run names the query.
 - If a scheduled routine produces no matches, check source date ranges, remote file paths, schemas, and primary IDs before changing the schedule.

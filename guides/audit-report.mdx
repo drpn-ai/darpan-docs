@@ -56,7 +56,7 @@ A cause can carry its own words for the findings it explains: a headline, **Fixe
 
 **Rows.** When the agent has picked facts for a finding or for its cause, they come first, at most four; see [Ask the agent](/guides/review-results#ask-the-agent). Then every finding of a kind lists the same rows, with a dash where that morning's reads gave none, then any deposits:
 
-- An order: **Customer**, **Sales channel** and **Ship method**.
+- An order: **Customer**, **Sales channel** and **Ship method**. An order cancelled in Shopify adds **Cancelled**: when, and how long after it was placed.
 - A return: **Customer**, **Sales channel** and **Channel**. A HotWax return takes its sales channel from the order it came from. **Channel** shows your tenant's own description of a HotWax return channel when Darpan has one for your tenant, such as "Shopify POS" for `POS_RTN_CHANNEL`, and the code when it has none.
 - An exchange: **Customer**, **Sales channel** and **Warranty ID**.
 
@@ -76,6 +76,8 @@ An order lists its **Lines**. The order name and its HotWax order id name the or
 
 **Hints.** When the statement has hints, the finding lists them before its verdict: plain yes-or-no facts about its records, such as whether an order has a payment preference, each read **Yes**, **No** or **Unknown**. **Unknown** means no record held the field, never no. Rest on a hint that has a reason, or choose it, to read why it matters. A hint never changes the finding's cause or priority. To add or change a statement's hints, ask the audit agent; **Audit settings** does not edit them.
 
+When no cause explains a finding and the agent has looked at it, editors and tenant admins see one more hint, **A known cause fits, as the agent read it**. Its reason says in one line why the agent found no cause that fits, or was not sure of one. Read it as a lead, not as a verdict.
+
 **Evidence** shows only when no conclusion explains the finding. **History** lists when it was found, still open, fixed, or reopened.
 
 On an order finding whose check reads the order's lines, **Lines** under **Order** lists each line. A row shows the line's SKU, or its name when it has no SKU, then the word for it in each system the check compares, such as Shopify Unfulfilled · HotWax Completed, then its quantity, such as × 2. Shopify's word is Unfulfilled, Fulfilled, Removed, or how many are still unfulfilled, such as 1 of 3 unfulfilled. A Shopify line and the HotWax item made from it are one row.
@@ -92,6 +94,8 @@ Two read options on the check's run turn lines on, and both are off by default: 
 ## Resolve a finding
 
 You fixed the record and would rather not wait for the next run. **Resolve finding** re-checks one open finding's record now, read from each system by key. The finding then closes (**Resolved. The finding is closed.**) or stays open with today's cause (**Still open. The cause above is from this check.**). Resolve does not count as a check run, so **Run health** does not change.
+
+**The check did not read this record. The finding stays as it was.** means the check asked and did not get the record back to compare, most often because its filters leave the record out.
 
 If Darpan says the check has no routine yet, run the audit once first.
 
@@ -110,11 +114,20 @@ Darpan reads each check's open findings again by key, once per check, from each 
 | --- | --- |
 | **Re-checked 26. 20 closed, 6 still open.** | Every finding was read again. 20 are fixed and closed; 6 still have a problem. |
 | **Re-checked 26. All 26 closed.** | Every finding was fixed. |
+| **Re-checked 24. 20 closed, 4 still open. 2 not read again.** | 24 findings were read again. The check could not read 2, so they stay as they were: its filters leave the record out, the finding has no key to read it by, or its check could not start. |
 | **Nothing open to re-check.** | The audit, or the statement, has no open finding in this period. |
 | **Nothing to re-check until the audit has run once.** | The checks behind these findings have never run. Choose **Run audit** once, then try again. |
 | ***N* closed so far. The rest are still being checked.** | The reads took longer than 5 minutes. The rest close on their own when their reads finish; reload the page later. |
 
-Like **Resolve finding**, a re-check does not count as a check run: **Run health** does not change, and the next morning's check reads as it would have. Findings whose check has never run are skipped. One finding at a time stays available from the CLI as `darpan findings recheck`; re-checking all findings is in the app only.
+Like **Resolve finding**, a re-check does not count as a check run: **Run health** does not change, and the next morning's check reads as it would have. Findings whose check has never run are counted under **not read again**.
+
+From the CLI, `darpan findings recheck` does the same. It waits for the result, up to 15 minutes, and names the findings it could not read:
+
+```bash
+darpan findings recheck <finding id>
+darpan findings recheck --audit <audit code> --period 2026-12
+darpan findings recheck --audit <audit code> --period 2026-12 --statement <statement code>
+```
 
 ## Acknowledge a finding
 
@@ -158,7 +171,7 @@ Your note joins the list, and the Darpan team gets it with the finding attached.
 
 ## How findings close
 
-A fix counts when a check sees it, not when someone says so. Each morning run re-checks open findings by key and reads the month so far, through the end of yesterday, so a finding fixed in its own system closes on the next run. To close fixed findings before then, see [Re-check all findings](#re-check-all-findings). There is no control that marks a finding fixed by hand, and acknowledging one does not close it.
+A fix counts when a check sees it, not when someone says so. Each morning run reads what is new or changed in your systems, through the end of yesterday, and reads every open finding again by key, so a finding fixed in its own system closes on the next run. To close fixed findings before then, see [Re-check all findings](#re-check-all-findings). There is no control that marks a finding fixed by hand, and acknowledging one does not close it.
 
 A morning run reads only the period it reports, so the findings of a month that has ended stay open until something checks them. Pick that month in the period picker and choose **Re-check all findings** to close its fixed findings now. An audit can also do this every morning: switched on, each morning, after its own check, it re-checks by key every open finding of the months before, at most 100 orders a run, as far back as set. That is every month since the audit's first findings, or only the most recent 1 to 120. These re-checks do not count as check runs, and a re-check that fails never undoes the morning's own report. It is off until switched on, from the CLI for now:
 
@@ -171,9 +184,15 @@ Leave out `periodsBack`, or send it empty, for every month; `{"active":false}` t
 
 A finding closes only when a check of its own statement judged its record clean that morning: the record was in the check's period, and neither broken nor missing for that statement. Another statement's check passing the same record closes nothing, and a check that read only part of its records closes nothing that morning.
 
-A check that reads HotWax orders by order date also reads, each morning, the orders whose items were approved, completed or cancelled since its last read, when they were placed in the period. So an order completed days after it was placed is seen completed, and its other systems are read for it by key. An order placed before the period stays out.
+A check reads its whole period once, on its first run of that period. After that, each morning it reads from each system:
 
-A daily NetSuite check that reads only NetSuite, and whose query Darpan can read by change, reads what could have moved since its last complete read instead of the month to date: the records changed or dated since then, plus its open findings by key. The checks of one morning that read the same thing share one read. A check whose query also asks HotWax stays on the whole month until it is set up for reading by change. A query that reads linked records, such as a sales order's deposits or fulfillments, is read by change too, through the changes to those linked records. On Thursdays such a check reads the whole month instead, so nothing a change read could miss stays missed for more than a week.
+- The days since its last complete read.
+- The period's older records that changed since then, such as an order completed days after it was placed, or a sales order whose deposit or fulfillment changed.
+- By key, every open finding, every record a system says changed, and every record that only one system holds.
+
+A record placed before the period stays out. The checks of one morning that read the same thing share one read.
+
+A record the check did not look up neither opens nor closes a finding. When a system cannot be asked for a record by its key, the check says how many it could not look up and names up to five, for example "1 record could not be looked up by its key, so it was not judged".
 
 ## Orders on their way to NetSuite
 

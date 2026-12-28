@@ -149,7 +149,7 @@ A Tenant admin or Company editor can tell Claude why a finding happened ("the or
 | `darpan change show <id>` | The proposal: before and after, how many findings it would move, and any values to confirm. |
 | `darpan change apply <id> --yes --plan <hash> [--confirm ...]` | Makes the change exactly as shown. It is kept in **Config history**, credited to you. |
 | `darpan change revert <id>` | Proposes putting back what an applied change did; show it and apply it the same way. |
-| `darpan findings recheck --audit <auditId> --period <period> --statement <code>` | Re-checks every open finding of a statement, so the findings move under the new cause. |
+| `darpan findings recheck --audit <auditId> --period <period> --statement <code>` | Re-checks every open finding of a statement, so the findings move under the new cause. It waits for the result, up to 15 minutes (`--timeout <seconds>` changes that), then names the findings that were not read again. |
 
 `--words` is what you said, as you said it. Any value in a proposal that is not already in the finding or the audit's setup is listed in `change show`; you see each one, and Claude names it back with `--confirm` before the change is made. If the setup changed since the proposal was planned, run `darpan change plan <id>` and look at it again.
 

@@ -34,9 +34,11 @@ A check is **Not run** when one side of its run read no records, or kept none af
 A check for one store often reads the other system for every store and keeps that store's records with its filters. On a day the store sells nothing, that check runs with nothing to compare instead:
 
 - One side read no records and the other kept none after its filters.
-- A side kept none the morning after it kept some. On the second morning in a row it is **Not run**.
+- A side kept none the morning after it kept some, and the other side kept 50 records or fewer. On the second morning in a row it is **Not run**.
 
 Nothing closes on such a morning.
+
+When the other side kept more than 50, Darpan has already asked the empty side for those records by key and got none of them. The check is **Not run** the first morning, and the next run reads from the last one that did run, so nothing in between is missed.
 
 A check marked **Partial** ran over a read that was not complete, so it may have missed records. Play the audit again once the system is reachable.
 
@@ -45,6 +47,8 @@ When **Partial** says "Older findings were not re-checked:" and a reason, the ch
 When **Partial** names a check that could not look up records, for example "The return presence check could not look up 3 order(s) in HotWax.", Darpan asked once more and still could not reach them. Nothing closes that morning; the next run checks them again.
 
 When **Partial** says "Records changed since the last read were not re-read:" and a reason, the check could not read the HotWax orders that changed since its last read. Orders completed after they were placed may not show as completed until a later run reads them.
+
+When a check says "2 records could not be looked up by their keys, so they were not judged:" and names them, the other system does not take a key of that form. Those records neither open nor close a finding. Compare them by hand.
 
 ## A check stopped running after an import
 
@@ -77,10 +81,11 @@ When many findings were fixed after the morning check, choose **Re-check all fin
 | **Re-checked** *N*. *X* **closed,** *Y* **still open.** | Every finding was read again. The ones still open still have the problem; read each one's cause. |
 | **Nothing open to re-check.** | No finding is open in this period, or under this statement. |
 | **Nothing to re-check until the audit has run once.** | The checks behind these findings have never run. Choose **Run audit** once, then try again. |
+| **Re-checked 24. … 2 not read again.** | The check could not read 2 findings, so they stay as they were. Its filters leave the record out, the finding has no key to read it by, or its check could not start. A note on the page says when a check could not start. |
 | *N* **closed so far. The rest are still being checked.** | The reads took longer than the 5 minutes the page waits. They finish on their own; reload the page later. |
 | **The re-check did not start. Try again.** | Choose the icon again. If it keeps failing, use **Resolve finding** on the findings that matter most. |
 
-**Re-check all findings** is in the app only. From the CLI, re-check one finding at a time with `darpan findings recheck`.
+From the CLI, `darpan findings recheck` re-checks one finding, or every open one with `--audit` and `--period`, and names the findings it could not read. See [Re-check all findings](/guides/audit-report#re-check-all-findings).
 
 **A cause proposed from the CLI ends invalid with "A new node needs its outcome: EXPECTED, HIDE or FIX."** From Darpan 3.12.0 a cause new to the run must say what the audit does with its findings. Add it with `darpan conclusions save`, giving it its outcome. See [Explain a finding, or mark a cause expected](/getting-started/set-up-darpan-cli#explain-a-finding-or-mark-a-cause-expected).
 
