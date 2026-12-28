@@ -8,7 +8,7 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
-<Update label="v3.21.0" description="December 29, 2026" tags={["Audits", "Runs", "Alerts", "CLI"]}>
+<Update label="v3.21.0" description="December 28, 2026" tags={["Audits", "Runs", "Alerts", "CLI"]}>
 
 - A record that stays open now counts once, on the day it was first found. It closes by itself when a later run no longer reports it.
 - An audit's daily checks read what is new or changed, then read every open finding again. They no longer read the whole month.
@@ -34,6 +34,14 @@ Covers 3.21.0, up from 3.20.2. With app 4.16.0.
 - With the agent on, editors and admins see its one-line reason on a finding it could not explain.
 - On a phone, a finding's buttons and a check's bars stay inside the card.
 
+### Insights
+
+- **New one-off** on the Insights page asks one question of the data Darpan already holds, and saves nothing. It needs no script: without one, the answer is the rows themselves. See [Insights](/guides/insights).
+- An insight can sort by a field it does not show. When you name a field that none of the records has, the result says so.
+- Sorting follows one order: numbers, then dates, then text, and blank values last. A saved insight that sorts mixed or blank values can show another order.
+- One person can make 60 runs by hand an hour in a tenant. Runs on a schedule do not count.
+- Tenant admins have an **Insight log**: who ran what by hand, from the app or the command line, and how it ended. It never keeps the answers.
+
 ### Alerts
 
 - A chat message that Google Chat turns away for arriving too fast is sent again.
@@ -42,6 +50,7 @@ Covers 3.21.0, up from 3.20.2. With app 4.16.0.
 
 ### CLI
 
+- `darpan data` lists what Darpan already holds for the tenant, and `darpan data query` asks one question of it. It never asks NetSuite, HotWax or Shopify. See [Set up the CLI](/getting-started/set-up-darpan-cli).
 - `darpan findings recheck` waits for its result, up to 15 minutes, and names the findings it could not read. It takes a whole audit for a period, or one statement. See [Findings](/guides/audit-report#re-check-all-findings).
 
 </Update>
