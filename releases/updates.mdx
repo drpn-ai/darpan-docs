@@ -8,13 +8,13 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
-<Update label="v3.20.1" description="December 27, 2026" tags={["Audits"]}>
+<Update label="v3.20.2" description="December 28, 2026" tags={["Audits"]}>
 
 - A finding on a NetSuite invoice can say exactly what differs from its Shopify order, such as "Tax is $12.90 higher in NetSuite".
 - It shows what the invoice bills, what is paid and what is left to pay, then a receipt with each item beside the same item on the order.
 - It names what paid the invoice, and says when the extra amount is on another invoice of the same order.
 
-Covers 3.20.0 to 3.20.1, up from 3.19.2. With app 4.15.0 to 4.15.2.
+Covers 3.20.0 to 3.20.2, up from 3.19.2. With app 4.15.0 to 4.15.2.
 
 ### Audits
 
@@ -23,6 +23,7 @@ Covers 3.20.0 to 3.20.1, up from 3.19.2. With app 4.15.0 to 4.15.2.
 - An order billed on several invoices is compared by the items this invoice bills, and the card names the items that are not on it.
 - Tax that NetSuite keeps as an item line counts as tax.
 - An item taken off the Shopify order before it was paid is not counted as charged. When it is still on the invoice, the finding says so.
+- When a later payment on the Shopify order, such as the extra a customer paid for an exchange, is exactly what is left to pay, the finding says it is not on the invoice.
 - An amount in a **Do this** always has two decimals.
 - An invoice and an order in different currencies are not compared, and the card says so.
 - A finding on an invoice shows the Shopify order's status at the top when the check read that order.
