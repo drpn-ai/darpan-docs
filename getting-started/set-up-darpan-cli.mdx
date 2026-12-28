@@ -125,6 +125,8 @@ Start a save from `conclusions show`, edit the file, then save it: a save replac
 
 `darpan data query` asks one question of the data Darpan already holds, such as the findings of an audit or the newest result of a saved run. It never asks NetSuite, HotWax or Shopify, and it saves nothing. It is the command line's [one-off](/guides/insights#ask-once), so you need to be a Tenant admin or Company editor.
 
+Replace the ids and field names in these examples with your own, as `darpan data` lists them.
+
 See what there is to read first:
 
 ```bash
@@ -143,7 +145,7 @@ darpan data query --from kept:100200 --fields orderName,status,total --last-days
 # The newest result of a saved run
 darpan data query --from run:100300 --fields key,bucket
 
-# The open findings of an audit
+# Open findings first found in the last 7 days
 darpan data query --from findings:100010 --fields recordKey,headline,firstFoundDate --last-days 7
 
 # The latest morning's report of an audit
@@ -154,10 +156,10 @@ darpan data query --from report:100010/statements --fields text,status,priority
 | --- | --- |
 | `--from <source>` | What to read, as `darpan data` writes it. |
 | `--fields <a,b>` | The fields to show, with commas between them. |
-| `--where "<field> <operator> [value]"` | Only the rows that match. Put `;` between conditions; a row must meet them all. The operators are `equals`, `not-equals`, `less`, `greater`, `less-equals`, `greater-equals`, `in`, `not-in`, `between`, `like`, `not-like`, `is-null` and `is-not-null`. `in`, `not-in` and `between` take values with commas between them. `like` takes `%` for any text, and capital letters matter. Write values without quotes. |
+| `--where "<field> <operator> [value]"` | Only the rows that match. Put `;` between conditions; a row must meet them all. The operators are `equals`, `not-equals`, `less`, `greater`, `less-equals`, `greater-equals`, `in`, `not-in`, `between`, `like`, `not-like`, `is-null` and `is-not-null`. `in`, `not-in` and `between` take values with commas between them. `like` takes `%` for any text and `_` for any one character, and capital letters matter. Write values without quotes. |
 | `--last-days <N>` | Only the last N days. For `kept:` and `findings:` sources. |
-| `--group-by <a,b>` with `--measures <list>` | Totals in place of `--fields`. A measure is `count`, or `sum:`, `min:`, `max:` or `avg:` with a field. Add `=name` to name it. |
-| `--order-by <a,-b>` | The order of the rows. A `-` in front puts the largest first. Totals can be sorted only by what they are grouped by and by their measures. |
+| `--group-by <a,b>` with `--measures <list>` | Totals in place of `--fields`. A measure is `count`, or `sum:`, `min:`, `max:` or `avg:` with a field. Add `=name` to name it. Without one, `sum:total` is named `sum_total`, and `count` is named `count`. |
+| `--order-by <a,-b>` | The order of the rows. A `-` in front puts the largest first. Totals can be sorted only by what they are grouped by and by the names of their measures, such as `-sum_total`. |
 | `--limit <N>` | How many rows to show: 200 when you leave it out, 2,000 at most. It shortens the answer, not the run, so it does not help a run that is too large. |
 | `--script <text>` or `--script-file <path>` | A script that makes the answer. The rows are in `input.rows`. See [Insight functions](/reference/insight-functions). |
 | `--read <json>` | The whole read as JSON, in place of the flags above `--limit`. It can do more: several inputs, "or" conditions, closed findings. See [The read](/reference/insights#the-read). |
@@ -176,7 +178,7 @@ darpan data query --from findings:100010 --fields recordKey --script "{ 'summary
 darpan data query --read '{"inputs":[{"name":"rows","source":"auditFindings","auditId":"100010","includeClosed":true,"fields":["recordKey","state"]}]}'
 ```
 
-The answer has the rows under `files`, with `rowCount` for how many there were in all. Read its `notes` too. They say when rows were left out, when nothing came back, and when no record has a field you named. A read of 20,000 rows fits with up to 18 fields.
+The answer has the rows under `files`, with `rowCount` for how many there were in all. A `rowCount` of 0 means nothing matched. Read its `notes` too. They say when rows were left out, when your script returned nothing, and when no record has a field you named. 20,000 rows fit with at most 18 fields, fewer when the values are long.
 
 Each run counts towards your [60 runs an hour](/reference/insights#runs-an-hour) and is in the tenant's [insight log](/reference/insights#insight-log). When the server is busy or the hour is used up, the command says how many seconds to wait. For the other messages, see [Runs that did not start](/troubleshooting/insights#runs-that-did-not-start).
 
@@ -231,7 +233,9 @@ Read the current record first and check what will change before you pass `--yes`
 
 ## Use it from Claude Code
 
-Add the CLI as an MCP server and every command becomes a tool Claude Code can call:
+This is for Claude Code, not for the Claude app or website.
+
+First sign in and choose a tenant in your terminal, with `darpan login` and `darpan tenant use <tenant-id>`. Then add the CLI to Claude Code as an MCP server. Every command except signing in, signing out and `tenant use` becomes a tool it can call:
 
 ```bash
 claude mcp add darpan -- darpan mcp
@@ -239,7 +243,7 @@ claude mcp add darpan -- darpan mcp
 
 Claude Code then works with the same access you have: your tenants, your role, and the same list of allowed methods.
 
-Then ask in your own words. Claude finds the right source and fields and reads the answer back to you. For example:
+Then ask in your own words. Claude finds the right source and fields and reads the answer back to you. To ask questions of the data, you need to be a Tenant admin or Company editor in the tenant. For example:
 
 - "What data does Darpan already hold for this tenant?"
 - "How many open findings does each statement of our audit have?"

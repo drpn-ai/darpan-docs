@@ -13,12 +13,14 @@ Neither changes anything in your systems. Both read only what your audits keep, 
 
 Confirm:
 
-- You are a Tenant admin or Company editor in the active tenant to run a one-off, or to write, run and save insights. Anyone with view access sees the list and each insight.
+- You are a Tenant admin or Company editor in the active tenant to run a one-off, or to write, run and save insights. A Tenant user, or someone with Company view only, sees the list and each insight but cannot run them.
 - You are a Tenant admin to schedule an insight. A schedule sends the tenant's data out, so only a Tenant admin can set it up, switch it on or send it.
 - For the **Ask** box: the agent is on for your tenant and a Darpan admin has given you AI access, as for the audit agent. Without both the box does not appear. See [AI access](/guides/manage-users-and-access#ai-access).
 - What you want to read is kept. An insight reads a dataset's kept fields, a saved run's newest result, or an audit's findings. A field no audit keeps cannot be read.
 
 ## Ask once
+
+These steps are for the app. You can also ask [on the command line](/getting-started/set-up-darpan-cli#ask-your-own-data), or [in your own words through Claude Code](/getting-started/set-up-darpan-cli#use-it-from-claude-code).
 
 <Steps>
 <Step title="Open a one-off">
@@ -27,6 +29,8 @@ Open `app.drpn.ai/insights`, the **Insights** page. Choose **New one-off**. The 
 
 </Step>
 <Step title="Ask for it">
+
+If the page has no **Ask** box, go on to the next step and choose the data yourself.
 
 Type your question in **Ask** and choose **Ask**. The agent reads what your insights may read, writes the read and the script, and runs them on your data. Its run appears in **Result**, and its reply sits under the box.
 
@@ -48,23 +52,25 @@ The page reads top to bottom: **1 Data**, **2 Script**, **3 Result**.
 | **last days** | Only rows from the last N days. Leave it empty for any time. |
 | **Only** | Conditions a row must meet. |
 | **Closed findings too** | For audit findings: closed ones as well as open. |
-| **Keep** | The fields the script gets. |
+| **Keep** | The fields to read. The script gets these, and without a script they are the file's columns. Choose them from the list. When the one you want is not listed, type its name and press Enter. |
 | **The script calls it** | The input's name, as `input.`*name* in the script. With no script it names the input's file. It cannot be `run`, which holds the run's date. |
+
+The popup cannot list every field of a saved run's result, or of a dataset that keeps whole records. To find a field's name in a run's result, open the result, choose a record and open its **Raw record**. For both, `darpan data` on the command line lists the names: see [Ask your own data](/getting-started/set-up-darpan-cli#ask-your-own-data). Add the field under **Keep** first, and you can pick it under **Only** too.
 
 Choose **Save** to put it in the read. The code icon beside **Data** (**Read as JSON**) shows the read as JSON; an input with or-conditions, groups, measures or an order opens only there. The trash icon on an input removes it.
 
 **Script** holds the JEXL, and you can leave it empty. Without one, the result is the data itself: one file for each input, with the fields you kept as its columns, for up to 5 inputs. Write a script when you want a summary in words, or columns of your own. The functions it can call are listed under **fn: functions**, which opens [Insight functions](/reference/insight-functions).
 
-Choose the run button in **Result** (or press `Cmd/Ctrl+Enter`) to run it. Each run shows its summary, each file's table with every row, any log lines, and how much work it took, newest first. A line above the table says when no record has a field you asked for. When a script returns nothing, a one-off says **Nothing returned.** and a saved insight says **Nothing to send.** Choose a file's download icon to save it as the same CSV a schedule sends.
+Choose the run button in **Result** (or press `Cmd/Ctrl+Enter`) to run it. Each run shows its summary, each file's table with every row, any log lines, and how much work it took, newest first. A run without a summary shows how many rows came back instead, such as **42 rows** or **0 rows**. When there are several files, each table has its file's name above it. A line above the table says when no record has a field you asked for. When a script returns nothing, a one-off says **Nothing returned.** and a saved insight says **Nothing to send.** Choose a file's download icon to save it as the same CSV a schedule sends.
 
 You can make up to 60 runs an hour in a tenant. See [Runs an hour](/reference/insights#runs-an-hour).
 
 </Step>
 <Step title="Save it if it is worth keeping">
 
-A one-off and its results are gone once you leave the page. To keep the question, choose **Save as insight**. The popup asks **Name this insight.**, with the agent's name filled in when it suggested one. Names are unique in a tenant: if yours is taken, the popup says so and stays open.
+A one-off and its results are gone once you leave the page. To keep the question, choose the save icon (**Save as insight**). The popup asks **Name this insight.**, with the agent's name filled in when it suggested one. Names are unique in a tenant: if yours is taken, the popup says so and stays open.
 
-The page then becomes that insight's own page. There, select the title to rename it, and choose **Save insight** to keep later changes. An insight saved without a script stays without one, so its columns follow its data.
+The page then becomes that insight's own page. There, select the title to rename it, and choose the save icon (**Save insight**) to keep later changes. An insight saved without a script stays without one, so its columns follow its data.
 
 </Step>
 </Steps>
@@ -84,7 +90,7 @@ Choose **Schedule** or **Sends to** on the fact strip. Answer **Set up the sched
 | **Day** | The weekdays it runs on. Leave it empty (**Every day**) to run every day, or pick one or more days. At a time, it runs at that time on those days. After an audit or a routine, it runs only after a run that ends on one of those days, on the tenant's clock; a run on another day does not start it. |
 | **Email to** | Addresses as pills. Clicking in offers the tenant's members by name; type any other address, inside or outside your company, and press Enter or a comma. Each gets the summary and the files as CSV. Up to 50 addresses with **Cc**. |
 | **Cc** | Addresses copied on the email, picked the same way. |
-| **Email template** | How the email shows the result. **Summary** is the insight's own words. **Breakdown** counts the rows by one column, picked under **Group by**. **Table** shows the first five rows. The files go with every one. |
+| **Email template** | How the email shows the result. **Summary** is the insight's own words. **Breakdown** counts the rows by one column, picked under **Group by**. **Table** shows the first five rows. The files go with every one. When the insight has not run since you opened the page, choosing **Breakdown** runs it once to find its columns, and that counts as one of your 60 runs an hour. |
 | **Chat space** | A switched-on chat space that gets the summary and which files go by email, never the files. **No chat** sends none. |
 | **On schedule** | Whether it runs by itself. |
 
@@ -127,9 +133,9 @@ Links to the old **Tenant Settings** scripts pages and the old queries pages sti
 
 ## See what people ran
 
-Darpan records every run a person makes by hand, one-off or saved: who ran it and when, from the app or the command line, what it read, how many rows it gave, how long it took and how it ended. The answer itself is not kept.
+Darpan records every run a person makes by hand, one-off or saved: who ran it and when, from the app or the command line, what it read, how many rows it gave, how long it took and how it ended. The rows themselves are not kept.
 
-A Tenant admin sees these runs in the **Insight log**: choose its tile on the **Insights** page, or open `app.drpn.ai/insights/log`. The newest run is first. Choose a run to see its data and its script. What a scheduled run did is on its insight's **Last run** instead. See [Insight log](/reference/insights#insight-log).
+A Tenant admin sees these runs in the **Insight log**: choose its tile on the **Insights** page, or open `app.drpn.ai/insights/log`. The newest run is first. Choose a run to see what was asked: its read and its script. Runs on a schedule and **Send now** are not in the log. The latest of them shows under **Last run** on the insight's page. See [Insight log](/reference/insights#insight-log).
 
 ## Delete an insight
 

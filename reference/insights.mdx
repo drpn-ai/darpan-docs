@@ -65,33 +65,36 @@ One person can make 60 runs an hour in a tenant. The app and the command line sh
 | A one-off, or a saved insight run from its page | A run on a schedule, and **Send now** |
 | Each draft that **Ask** tries on your data | A run turned away because the hour is used up |
 | **Preview send** | A run turned away because the server was busy, unless its data had already been read |
+| Choosing the **Breakdown** email template when the insight has not run since you opened its page: Darpan runs it once to find its columns | |
 | A run that is refused, fails or runs out of time | |
 
 Past the limit, the message says in how many minutes you can run again.
 
 ## Insight log
 
-The **Insight log** (`app.drpn.ai/insights/log`) lists every run a person made by hand in the tenant, newest first. Only a Tenant admin sees it. Choose a run to see its data and its script. The log keeps the first 2,000 characters of each, and never the answer.
+The **Insight log** (`app.drpn.ai/insights/log`) lists every run a person made by hand in the tenant, and the requests people sent straight to NetSuite, HotWax and Shopify from the command line. They are grouped by day, newest first. Only a Tenant admin sees the log. Each row shows:
 
-| Column | What it holds |
-| --- | --- |
-| Who and when | The person, and when the run started. |
-| Channel | **App** or **Command line**. |
-| What | The data the run read. |
-| Rows and time | How many rows the answer had, and how long the run took. |
-| Outcome | How it ended, as below. |
+- Who ran it.
+- When it started, and from where: **App** or **Command line**.
+- What was asked, in one line: the data the run read, or **Script only** when it read none. A request to one of your systems says so, such as **Direct request to NetSuite**.
+- The system it read, how it ended, how many rows came back and how long it took, for example `Darpan · Answered · 42 rows · 850 ms`.
+
+Choose a row to see what was asked: a run's **Read**, and its **Script** when it had one, or the **Request** sent to a system. The log keeps the first 2,000 characters of each. It never keeps the rows that came back.
+
+A run ends in one of these ways:
 
 | Outcome | Meaning |
 | --- | --- |
 | **Answered** | The run gave its answer, or found nothing. |
-| **Refused** | The data could not be used as asked, or the person has only view access. Nothing was read. |
+| **Refused** | The data could not be used as asked, or the person's role cannot run insights. Nothing was read. |
 | **Over the hour's limit** | The person had used up the hour's runs. Nothing was read. |
+| **Too many at once** | A request to NetSuite, HotWax or Shopify was turned away, because too many were already running: at most two in a tenant, and four on the server. Nothing was read. |
 | **Server busy** | The server was busy, so the run did not start. |
-| **Failed** | The read or the script failed or passed a limit. |
-| **Timed out** | The script ran past its 10 seconds. |
+| **Failed** | The read or the script failed or passed a limit, or the script's result could not be used. |
+| **Timed out** | The script ran past its 10 seconds, or NetSuite, HotWax or Shopify took too long to answer. |
 | **Not finished** | The run is still going, or the server stopped while it ran. |
 
-The log also lists the questions people asked NetSuite, HotWax and Shopify from the command line. Runs on a schedule are not in it: an insight's page shows its own under **Last run**.
+Runs on a schedule and **Send now** are not in the log: the insight's page shows the latest one under **Last run**.
 
 ## Schedules
 
@@ -139,14 +142,7 @@ Each delivery succeeds or fails on its own. Notifications lists an insight sched
 | `SCRIPT_MISSING` | Insight missing | The schedule's insight is gone. |
 | `NO_INPUT` | No input | The insight had no input to run on. |
 
-A **Preview send** can also answer with one of these. Nothing ran.
-
-| Status | In the app | Meaning |
-| --- | --- | --- |
-| `REFUSED` | Refused | The insight's data cannot be used as asked; the message says why. |
-| `THROTTLED` | Over the hour's limit | You have used up the hour's runs. |
-| `BUSY` | Server busy | The server was busy. Try again in a minute. |
-| `NOT_RECORDED` | Not recorded | Darpan could not record the run, so it did not run it. |
+A **Preview send** can also be turned away before it runs. The popup then shows one of the messages under [Runs that did not start](/troubleshooting/insights#runs-that-did-not-start).
 
 ## Limits
 
@@ -163,7 +159,7 @@ Every insight run has these limits, saved or not. Passing one stops the run with
 | Script length | 64,000 characters. Every save that changes the script is kept as a version. |
 | Text | 65,536 characters |
 | Lists and maps | 20,000 items |
-| The whole result, files included | 8,000,000 characters as JSON, and 400,000 values. 20,000 rows fit with up to 18 columns; for more, keep fewer fields or narrow the data. |
+| The whole result, files included | 8,000,000 characters as JSON, and 400,000 values. 20,000 rows fit with at most 18 columns, fewer when the values are long. For more, keep fewer fields or narrow the data. |
 | Summary | 4,000 characters |
 | Files | 5 per result |
 | Email attachments | 20 MB in all |

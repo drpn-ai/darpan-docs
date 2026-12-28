@@ -16,13 +16,15 @@ Darpan checks a run by hand before it reads anything. When one of these messages
 | `Darpan could not record this run, so it did not run. Try again.` | Darpan writes each run to the insight log before it starts, and could not. | Run it again. If the message comes back, tell a Darpan admin. |
 | *field* `is not kept by any audit for dataset` *id*`, so an insight cannot read it.` | Darpan keeps only the fields your audits need. No audit needs this one, or the audit that did has changed. | Pick a field the **Data** popup offers, or add the field to an audit's check. |
 | *field* `is not a finding field.` | The data is audit findings, and a finding has no such field. | Use a field listed under [What an insight may read](/reference/insights#what-an-insight-may-read). |
-| `Dataset` *id* `is not one of this tenant's kept datasets.`, `Saved run` *id* `is not one of this tenant's.` or `Audit` *id* `is not one of this tenant's.` | It was deleted, or the id belongs to another tenant or was copied from another instance. | Pick it by name in the **Data** popup. |
+| `Dataset` *id* `is not one of this tenant's kept datasets.`, `Saved run` *id* `is not one of this tenant's.` or `Audit` *id* `is not one of this tenant's.` | It was deleted, or the id belongs to another tenant or was copied from another instance. | Pick it by name in the **Data** popup. On the command line, take its value from `darpan data`. |
+| *field* `is not a` *part* `field;` *part* `has` *names*`.` | The data is an audit's report, and that part of the report has no such field. | Use one of the names in the message. |
+| `An auditReport input reads the audit's latest morning; it takes no window.` | The data is an audit's report, and the run asked for its last N days. A report is always the latest morning. | Leave the days out: `--last-days` on the command line, `window` in the JSON. |
 | `A run's result has no date for "last N days": filter on one of its date fields instead.` or `Dataset` *id* `has no date for "last N days": filter on one of its fields instead.` | The data has no date of its own to count the days on. | Clear **last days**, and add a condition on a date field under **Only**. |
 | `Findings count "last N days" on firstFoundDate, not` *field*`: name firstFoundDate, or filter on` *field* `instead.` or `Dataset` *id* `counts "last N days" on` *date*`, not` *field*`: name` *date*`, or filter on` *field* `instead.` | The read's `window` names a field other than the one the data counts on. | Name the date the message gives, or add a condition on your field instead. |
 | `Totals can be sorted by` *names*`, not by` *field*`.` | The data is totals, and a total has only what it is grouped by and its measures. | Sort by one of the names in the message. |
 | `An input cannot be named 'run'; Darpan uses that name for the run's date. Name it something else.` | An input under **Data** is called `run`. | Change **The script calls it** to another name. |
 | `Without a script a run answers at most 5 inputs; this one has` *N*`. Remove some, or add a script.` | With no script each input becomes a file, and a result has at most 5 files. | Remove inputs, or write a script that puts them together. |
-| `Your active tenant only has view access, so it cannot change or run insights.` | Your role in this tenant is view only. | Ask a Tenant admin to make you a Company editor. |
+| `Your active tenant only has view access, so it cannot change or run insights.` | Your role in this tenant is Tenant user or Company view only, and neither can run insights. | Ask a Darpan admin to make you a Company editor. A Tenant admin cannot change roles. See [Roles](/guides/manage-users-and-access#roles). |
 
 A schedule checks the ids and fields as it reads. There, the message starts with **Read failed** or **Read not allowed**.
 
@@ -44,13 +46,13 @@ A schedule checks the ids and fields as it reads. There, the message starts with
 | A run or a proposal says the read's `window needs a field.` | The read's `window` has no `field`. | Add the date the data counts on, for example `"window": {"field": "firstFoundDate", "lastDays": 30}` for audit findings. |
 | **Read too large**: `Input '`*name*`' has more than 20000 rows` | The input passed the row limit. Darpan never cuts a read silently. | Narrow it with `where` or `window`, or group it with `groupBy` and `measures`. |
 | **Script error** with a line number | The script failed on that line. | Fix that line. Map keys need quotes (`{'summary': ...}`), a list you add to starts as `[...]` and grows with `fn:push`, and methods on values (`x.size()`) are refused: use `size(x)` and the `fn:` functions. |
-| **Script error**: `The result is more than 8000000 characters of JSON.` or `The result holds more than 400000 values.` | The whole result, files included, passed its size limit. 20,000 rows fit with up to 18 columns. | Keep fewer fields, narrow the data, group the read, or split it into a smaller question. |
+| **Script error**: `The result is more than 8000000 characters of JSON.` or `The result holds more than 400000 values.` | The whole result, files included, passed its size limit. 20,000 rows fit with at most 18 columns, fewer when the values are long. | Keep fewer fields, narrow the data, group the read, or split it into a smaller question. |
 | `The input holds more than 2000000 values.` | The data handed to the script is too large in all. | Keep fewer fields, or narrow the data. |
 | **Script error** naming units or time | The script did too much work or ran past 10 seconds. | Read fewer rows, or let the read group them instead of the script. |
 | **Result not usable** | The script returned something other than a summary, files and data. | Return `{'summary': ..., 'files': [...]}`, a text, or nothing. |
 | **Result not usable**: *file*`: row` *N* `has a value longer than 32767 characters.` | One value is too long for a cell of the file. Without a script the message adds `Leave that field out.` | Leave that field out, or shorten it in a script. |
 | Saving answers `An insight named '`*name*`' already exists.` | Names are unique in a tenant. | Give it another name. |
-| There is no **Insight log** tile on the **Insights** page | Only a Tenant admin sees the log. | Ask a Tenant admin. |
+| The **Insight log** tile on the **Insights** page is disabled | Only a Tenant admin sees the log. | Ask a Tenant admin. |
 
 ## Schedules
 

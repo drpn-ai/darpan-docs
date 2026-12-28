@@ -63,7 +63,7 @@ Nothing (nothing is sent), a text or number (the summary), or:
   'files': [ { 'name': 'late.csv', 'columns': ['order', 'days'], 'rows': [['SO-1', 3]] } ] }
 ```
 
-At most 5 files, sent as CSV (UTF-8 with a byte order mark; a text cell that could start a spreadsheet formula gets a leading `'`). The summary is up to 4,000 characters. A map with other keys, or a list, is `data`: it comes back to the caller and is never sent.
+At most 5 files, sent as CSV (UTF-8 with a byte order mark; a text cell that could start a spreadsheet formula gets a leading `'`). The summary is up to 4,000 characters. A map with other keys, or a list, is `data`: it comes back to the caller, and only a webhook sends it. See [Deliveries](/reference/insights#deliveries).
 
 ## Limits
 
@@ -79,7 +79,7 @@ Every insight runs with the `QUERY` profile. A run stops with an error when it p
 | Script length | 64,000 characters |
 | Text | 65,536 characters |
 | Lists and maps | 20,000 items |
-| The whole result, files included | 8,000,000 characters as JSON, and 400,000 values. 20,000 rows fit with up to 18 columns. |
+| The whole result, files included | 8,000,000 characters as JSON, and 400,000 values. 20,000 rows fit with at most 18 columns, fewer when the values are long. |
 | Nesting | 32 levels |
 
 ## Example
