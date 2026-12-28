@@ -22,10 +22,10 @@ The run page reads like one check of an audit: the run's result on the left, the
 | --- | --- |
 | Title | The run's name today, also on results from before it was renamed, with its actions beside it as icons: **Notify me** (the bell; see [Run-completion alerts](/guides/run-completion-alerts)), **Cancel run** while it runs, **Open run**, **Download saved result**, **View previous runs** and **Run settings**. |
 | Facts | **Ran**: when the run ran. **Read**: the dates or files it read. Then how many records each system read. |
-| **open**, **acknowledged**, **closed**, **all** | Counts that filter the records; each record is in one of the first three, and **all** lists every one. **open** lists the records no one has acknowledged and no later run has closed. **acknowledged** lists those someone has acknowledged on this saved run, and **closed** those a later run no longer reports. The page opens on **open**. See [Records that stay open](#records-that-stay-open) and [Acknowledge a record](#acknowledge-a-record). |
+| **open**, **earlier**, **acknowledged**, **closed**, **all** | Counts that filter the records; each record is in one of the first four, and **all** lists every one. **open** lists the records this run counts. **earlier** shows only when the run lists records an earlier day already counted. **acknowledged** lists those someone has acknowledged on this saved run, and **closed** those a later run no longer reports. The page opens on **open**. See [Records that stay open](#records-that-stay-open) and [Acknowledge a record](#acknowledge-a-record). |
 | **Order or record id** | Searches the records. |
 | **Result** | **Run health** first. Then the run's conclusions when its scope has conclusion rules (see [Conclusions](#conclusions)), else its difference groups: **Missing from** *system* for each side, **Rule differences** when any rule failed, and **Duplicated** when a key repeats. A run that checks one system shows a single **Findings** group. **Rule differences** counts only matched pairs that failed a rule; records under a repeated key count under **Duplicated**. The counts are the ones the run stored, so they match run history and the run's notification. |
-| **Rule** | At the head of **Result**, when the run has rules. It lists the run by its rules instead: **All**, then each rule by its name with its count. Pick a rule to list only the pairs that failed it. |
+| **Rule** | At the head of **Result**, when the run has rules. It lists the run by its rules instead: **All**, then each rule by its name with its count. Pick a rule to list only the pairs that failed it. A rule's count covers every pair the run lists for it, the **earlier** ones too. |
 | **Records** | The records of the group you picked. The list loads more as you scroll; it has no pages. The oldest record comes first, by its order or return date, and the causes are in the same order. Records with no date come last. An acknowledged record shows who acknowledged it, the day, and the first line of the note. |
 | Record | The record you opened, drawn as an audit draws a finding: its state, what it is and its headline, each system's status, its details, **Evidence** (the tests its conclusion ran on it, passed out of total, open when one failed) and the **Raw record**. Its card adds context: how much was paid on a part-paid order, the **GE Order ID** of a Global-E order, the HotWax facility, and NetSuite's word for each line by SKU (**Shipped**, **Shipped n of m**, **On backorder** or **Not shipped**), with a kit's parts under the kit's line. Each id names the system whose read holds it, so a Shopify refund or return reads as **Refund** or **Return**. |
 
@@ -40,8 +40,10 @@ A cause can explain a record as normal. Such a record is **Expected**: it is not
 A record can stay wrong for days. Each run of a routine reads again, by key, the records its earlier runs left open, for as long as results are kept (15 days), and says what became of each:
 
 - **It is no longer reported, or it is now expected.** The record closes on the result that first listed it. Open it there to see which run closed it, with a link to that run.
-- **It is still wrong.** It stays open.
+- **It is still wrong.** The later run lists it under **earlier** and leaves it out of its own numbers. A record counts once, on the day it was first found, in the time zone of the routine. When something else is wrong with the same record later, that is new, and it counts on that day.
 - **It could not be read.** Nothing closes. The next run asks for it again.
+
+So the number of a day is what was found on that day. The run's message says how many are still open besides, such as "5 from earlier days are still open."
 
 Some results are not followed this way, and their records stay open on them:
 

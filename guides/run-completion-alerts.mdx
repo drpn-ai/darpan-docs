@@ -71,6 +71,8 @@ These lines count only the rows the run reports: rows a conclusion hides or show
 
 Mismatch lines appear only when there are mismatches. No alert prints a rule's formula.
 
+A record that an earlier day already counted is in none of these numbers. When some are still open, the message says so on a line of its own, such as **5 from earlier days are still open.** A run that found nothing new, with older records still open, says **found nothing new** and that line. It does not count as a clean day for a streak. See [Records that stay open](/guides/review-results#records-that-stay-open).
+
 ### Choose what a run's message says
 
 Each saved run has its own message. Open the run's settings from the gear on its page, find **Message**, and choose the pencil. It takes someone who can edit the tenant.
@@ -87,7 +89,7 @@ Each saved run has its own message. Open the run's settings from the gear on its
 | **Remark** | Darpan's comment under the headline. |
 | **Streaks and badges** | Clean streaks and badges, when there are any. |
 
-- **Sends** is after every run, only with differences, or only when something did not sync. A run that failed or finished with warnings always sends, in Darpan's own words.
+- **Sends** is after every run, only with differences, or only when something did not sync. A record still open from an earlier day makes a run send as it did on the day it was found. A run that failed or finished with warnings always sends, in Darpan's own words.
 
 A run nobody has changed shows **Differences**, **Remark** and **Streaks and badges**, after every run.
 

@@ -10,7 +10,7 @@ Running Darpan yourself? Migrations, component versions and upgrade steps for ea
 
 <Update label="v3.21.0" description="December 29, 2026" tags={["Audits", "Runs", "Alerts", "CLI"]}>
 
-- A record that a run left open now closes by itself when a later run no longer reports it.
+- A record that stays open now counts once, on the day it was first found. It closes by itself when a later run no longer reports it.
 - An audit's daily checks read what is new or changed, then read every open finding again. They no longer read the whole month.
 - **Re-check all findings** says how many findings it could not read again, so you know which ones are unchanged only for that reason.
 
@@ -18,7 +18,8 @@ Covers 3.21.0, up from 3.20.2. With app 4.16.0.
 
 ### Runs
 
-- A run's page has a new list, **Closed**: the records a later run no longer reports, or expects, with a link to that run. **All** shows every one. See [Review results](/guides/review-results).
+- A run's page has two new lists. **Closed** holds the records a later run no longer reports, or expects, with a link to that run. **Earlier** holds the records an earlier day already counted. **All** shows every one. See [Review results](/guides/review-results).
+- The number in a run's message is what was found that day. When older records are still open, the message says how many, for example "5 from earlier days are still open."
 - Causes and records are listed oldest first.
 - Pages, filters and search on a large result no longer read the whole result again.
 - When you rename a run, its earlier results show the new name, and a search finds them by it.
