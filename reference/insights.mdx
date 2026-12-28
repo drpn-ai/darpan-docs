@@ -1,16 +1,16 @@
 ---
 title: "Insights"
-description: "What an insight may read, the read format, what a script returns, schedules and deliveries, run statuses, and the limits on every run."
+description: "What an insight may read, the read format, runs with and without a script, the insight log, schedules and deliveries, run statuses, and the limits on every run."
 ---
 
-An insight is a read over what a tenant's audits keep, plus a JEXL script that turns the rows into a summary and CSV files. For the workflow, see [Insights](/guides/insights).
+An insight is a read over what a tenant's audits keep. It can have a JEXL script that turns the rows into a summary and CSV files; without one it gives the rows themselves. A one-off is an insight that is run and not saved: it reads the same data with the same limits and access, and cannot be scheduled. For the workflow, see [Insights](/guides/insights).
 
 ## What an insight may read
 
 | Source | Names | Rows |
 | --- | --- | --- |
-| `dataset` | `datasetId` | A tenant's kept copy of a source read, from its current version. Only the fields audits keep; a dataset that keeps whole records allows any field. |
-| `runResult` | `savedRunId` | The differences of a saved run's newest finished result. Each row is the difference's own values (`bucket`, `key`, ...) and its record's data fields, flat. |
+| `dataset` | `datasetId` | A tenant's kept copy of a source read, from its current version. Only the fields audits keep; a dataset that keeps whole records allows any field, and the run says when no record has it. |
+| `runResult` | `savedRunId` | The differences of a saved run's newest finished result. Each row is the difference's own values (`bucket`, `key`, ...) and its record's data fields, flat. Any field may be named, and the run says when no record has it. |
 | `auditReport` | `auditId`, `part` | An audit's latest morning, one `part` per input: `run` (one row: audit, period, date, time zone, window with `windowThruDate` exclusive), `statements` (one row per statement the report shows: text, category, priority, status, fix, and `checks`, each with `savedRunId`, status, compared counts, window and `settledThru`), or `findings` (its open findings of any period and those fixed that morning, with `records`, `history`, cause, priority and `fixAction` filled in for the record). `allowanceDays` (`{checkId: days}`, 0 to 31) moves a check's `settledThru` back from its window's end. No `window`. |
 | `auditFindings` | `auditId` | One row per finding of an audit, open ones unless the input sets `includeClosed`. Fields: `statement`, `check`, `recordKey`, `period`, `state`, `headline`, `firstFoundDate`, `lastSeenDate`, `timesSeen`, `expectedAmount`, `actualAmount`, `differenceAmount`, `currencyUomId`, `conclusion`, `closedStamp`, its codes `findingId`, `statementCode`, `checkCode`, `category`, `conclusionCode` and its `diagnosis`; from the finding's records (the first that has each, as the finding page shows them): `orderName`, `sku`, `location`, `locationName`, and `backorderedItems` (the NetSuite order's backordered lines, a list of `{sku, quantity}`); `records`, every record whole (a list of `{system, recordType, id, internalId, status, data}`, where `data` holds all of the record's stored fields, so a script reads any field the audit kept); and `finding`, the finding page's document (diagnosis, fix with owner, where and action, evidence, history). Filter on the finding's own fields first: only the rows a `where` keeps read their records or document. |
 
@@ -18,7 +18,7 @@ An insight never reads a system live, never widens what a dataset keeps, and nev
 
 ## The read
 
-The **Read** tab holds the read as JSON: up to 10 inputs, each `input.<name>` in the script.
+The code icon beside **Data** (**Read as JSON**) shows the read as JSON: up to 10 inputs, each `input.<name>` in the script. An input cannot be named `run`, because `input.run` holds the run's date.
 
 ```json
 { "inputs": [
@@ -32,9 +32,9 @@ The **Read** tab holds the read as JSON: up to 10 inputs, each `input.<name>` in
 | --- | --- |
 | `fields` | The fields each row carries. Read only the ones the script uses. |
 | `where` | `{field, op, value}`, joined with `{"and": [...]}` or `{"or": [...]}`, up to 8 levels. `op`: `equals`, `not-equals`, `less`, `greater`, `less-equals`, `greater-equals`, `in`, `not-in` (up to 1,000 values), `between`, `like`, `not-like`, `is-null`, `is-not-null`. |
-| `window` | The last N days (1 to 3,660), from the start of that day on the tenant's clock. A dataset uses its own window field and audit findings use `firstFoundDate`, whatever field the window names. A saved run's result has no window: it is always the newest result. |
+| `window` | The last N days (1 to 3,660), from the start of that day on the tenant's clock. A dataset counts them on its own window field and audit findings on `firstFoundDate`, so name that field: a run by hand is refused when the window names another one. A saved run's result and an audit's report have no window, because they are always the newest. |
 | `groupBy`, `measures` | Totals instead of rows. A measure is `{"fn": "count" \| "sum" \| "min" \| "max" \| "avg", "field": ..., "as": ...}`. |
-| `orderBy` | Field names; `-field` sorts descending. |
+| `orderBy` | Field names; `-field` sorts descending. Rows can be sorted by a field that `fields` leaves out. Totals can be sorted only by their `groupBy` fields and the names of their measures. |
 
 The read in words above the code (for example "Reads dataset 100200, last 30 days, status = BACKORDERED, 2 fields") comes from this JSON.
 
@@ -48,6 +48,51 @@ A script returns nothing (nothing is sent), or:
 
 A bare text or number is a summary. Files are sent as CSV. The script language and its `fn:` functions are on [Insight functions](/reference/insight-functions).
 
+## Without a script
+
+An insight with no script gives its data as it is. Each input becomes one CSV file named after it, such as `findings.csv`. The columns are the input's `fields` in order or, for totals, its `groupBy` fields and then its measures. Up to 5 inputs can run this way.
+
+- An input with no matching row still gives its file, with the columns and no rows. A schedule on such an insight sends every time.
+- An insight saved without a script stays without one. Change its fields and the next run has the new columns.
+- The limits are the same. When the answer is too large, keep fewer fields or narrow the data.
+
+## Runs an hour
+
+One person can make 60 runs an hour in a tenant. The app and the command line share that number. A self-hosted Darpan can [set another one](https://developers.drpn.ai/backend/tenant-queries#runs-by-hand).
+
+| Counts | Does not count |
+| --- | --- |
+| A one-off, or a saved insight run from its page | A run on a schedule, and **Send now** |
+| Each draft that **Ask** tries on your data | A run turned away because the hour is used up |
+| **Preview send** | A run turned away because the server was busy, unless its data had already been read |
+| A run that is refused, fails or runs out of time | |
+
+Past the limit, the message says in how many minutes you can run again.
+
+## Insight log
+
+The **Insight log** (`app.drpn.ai/insights/log`) lists every run a person made by hand in the tenant, newest first. Only a Tenant admin sees it. Choose a run to see its data and its script. The log keeps the first 2,000 characters of each, and never the answer.
+
+| Column | What it holds |
+| --- | --- |
+| Who and when | The person, and when the run started. |
+| Channel | **App** or **Command line**. |
+| What | The data the run read. |
+| Rows and time | How many rows the answer had, and how long the run took. |
+| Outcome | How it ended, as below. |
+
+| Outcome | Meaning |
+| --- | --- |
+| **Answered** | The run gave its answer, or found nothing. |
+| **Refused** | The data could not be used as asked, or the person has only view access. Nothing was read. |
+| **Over the hour's limit** | The person had used up the hour's runs. Nothing was read. |
+| **Server busy** | The server was busy, so the run did not start. |
+| **Failed** | The read or the script failed or passed a limit. |
+| **Timed out** | The script ran past its 10 seconds. |
+| **Not finished** | The run is still going, or the server stopped while it ran. |
+
+The log also lists the questions people asked NetSuite, HotWax and Shopify from the command line. Runs on a schedule are not in it: an insight's page shows its own under **Last run**.
+
 ## Schedules
 
 | Part | Behaviour |
@@ -59,7 +104,7 @@ A bare text or number is a summary. Files are sent as CSV. The script language a
 | One at a time | A tenant's insights run one after another. Insights wait while reconciliation runs are queued or at their cap, while the server is busy, and on an instance whose scheduled jobs are switched off. |
 | Recipients | Up to 50 email addresses (**Email to** and **Cc** together), each a real address. A chat space must be the tenant's and switched on. A webhook's destination must be active and its connection the tenant's and switched on. |
 | Restore and import | A config restore or import that creates or changes an insight switches its schedules off. |
-| **Preview send** | Runs the saved insight now, as you, and says what it would send and where: the summary, then each file's name, row count, header and first 5 rows. Nothing is sent or recorded. Any Tenant admin can preview. |
+| **Preview send** | Runs the saved insight now, as you, and says what it would send and where: the summary, then each file's name, row count, header and first 5 rows. Nothing is sent. The preview counts towards your runs an hour and is in the insight log, but never shows as the insight's last run. Any Tenant admin can preview. |
 
 ## Deliveries
 
@@ -94,12 +139,22 @@ Each delivery succeeds or fails on its own. Notifications lists an insight sched
 | `SCRIPT_MISSING` | Insight missing | The schedule's insight is gone. |
 | `NO_INPUT` | No input | The insight had no input to run on. |
 
+A **Preview send** can also answer with one of these. Nothing ran.
+
+| Status | In the app | Meaning |
+| --- | --- | --- |
+| `REFUSED` | Refused | The insight's data cannot be used as asked; the message says why. |
+| `THROTTLED` | Over the hour's limit | You have used up the hour's runs. |
+| `BUSY` | Server busy | The server was busy. Try again in a minute. |
+| `NOT_RECORDED` | Not recorded | Darpan could not record the run, so it did not run it. |
+
 ## Limits
 
-Every insight run has these limits. Passing one stops the run with the limit named.
+Every insight run has these limits, saved or not. Passing one stops the run with the limit named.
 
 | Limit | Value |
 | --- | --- |
+| Runs by hand | [60 an hour](#runs-an-hour) for each person in a tenant |
 | Rows per input (groups, for a grouped read) | 20,000 |
 | Time to read | 60 seconds |
 | Time to run the script | 10 seconds |
@@ -108,7 +163,7 @@ Every insight run has these limits. Passing one stops the run with the limit nam
 | Script length | 64,000 characters. Every save that changes the script is kept as a version. |
 | Text | 65,536 characters |
 | Lists and maps | 20,000 items |
-| The whole result, files included | 8,000,000 characters as JSON, and 400,000 values (about 20,000 rows of 20 columns) |
+| The whole result, files included | 8,000,000 characters as JSON, and 400,000 values. 20,000 rows fit with up to 18 columns; for more, keep fewer fields or narrow the data. |
 | Summary | 4,000 characters |
 | Files | 5 per result |
 | Email attachments | 20 MB in all |
@@ -119,8 +174,9 @@ Every insight run has these limits. Passing one stops the run with the limit nam
 | --- | --- |
 | See insights and schedules | Anyone with access to the tenant. |
 | Pin an insight on the **Insights** page | Anyone with access to the tenant. Pins are your own and kept per tenant. |
-| Write, run, ask, save, delete an insight | Tenant admin, Company editor. An insight with a schedule: Tenant admin. **Ask** also needs AI access. |
+| Run a one-off; write, run, ask, save, delete an insight | Tenant admin, Company editor. An insight with a schedule: Tenant admin. **Ask** also needs AI access. |
 | Save, switch on, preview or delete a schedule | Tenant admin. |
 | **Send now** | The schedule's owner. |
+| See the insight log | Tenant admin. |
 
-The Darpan CLI may call the insight and schedule methods with the same rules. See [Auth and access](/reference/auth-and-access).
+The Darpan CLI runs one-offs with [`darpan data query`](/getting-started/set-up-darpan-cli#ask-your-own-data) and may call the insight and schedule methods, all with the same rules. See [Auth and access](/reference/auth-and-access).

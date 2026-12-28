@@ -1,34 +1,55 @@
 ---
 title: "Insights"
-description: "Fix an insight that is refused, fails to read, passes a limit, or a schedule that stops or does not send."
+description: "Fix an insight or a one-off that is refused, fails to read or passes a limit, or a schedule that stops or does not send."
 ---
 
-Most insight failures say exactly what went wrong: the run's cell names the field, the limit or the line, and a scheduled run's message sits on the **Last run** fact and in the **Scheduled run** cell. Find the message below, then the fix.
+Most insight failures say exactly what went wrong: a message above the results says why a run did not start, the run's cell names the field, the limit or the line, and a scheduled run's message sits on the **Last run** fact and in the **Scheduled run** cell. Find the message below, then the fix.
+
+## Runs that did not start
+
+Darpan checks a run by hand before it reads anything. When one of these messages shows above the results, the run did not happen and nothing was changed. A one-off, a saved insight and the command line give the same messages.
+
+| Message | Cause | Fix |
+| --- | --- | --- |
+| `Darpan is busy with other scripts right now, so this did not run. Try again in a moment.`, `Scripts are busy right now; try again in a moment.` or `The server is busy (`*reason*`), and scripts run last. Try again in a minute.` | Runs that compare your systems go first, and only a few insights can run at once. | Wait a minute and run it again. A run turned away before it read your data does not count towards your runs an hour. |
+| `That is 60 runs in the last hour, the most one person can make here. Try again in` *N* `minutes.` | You have used up the hour's runs in this tenant. One-offs, saved insights, **Preview send** and each draft that **Ask** tries all count, in the app and on the command line. | Wait the minutes it names. Trying sooner does no harm. Insights on a schedule still run. See [Runs an hour](/reference/insights#runs-an-hour). |
+| `Darpan could not record this run, so it did not run. Try again.` | Darpan writes each run to the insight log before it starts, and could not. | Run it again. If the message comes back, tell a Darpan admin. |
+| *field* `is not kept by any audit for dataset` *id*`, so an insight cannot read it.` | Darpan keeps only the fields your audits need. No audit needs this one, or the audit that did has changed. | Pick a field the **Data** popup offers, or add the field to an audit's check. |
+| *field* `is not a finding field.` | The data is audit findings, and a finding has no such field. | Use a field listed under [What an insight may read](/reference/insights#what-an-insight-may-read). |
+| `Dataset` *id* `is not one of this tenant's kept datasets.`, `Saved run` *id* `is not one of this tenant's.` or `Audit` *id* `is not one of this tenant's.` | It was deleted, or the id belongs to another tenant or was copied from another instance. | Pick it by name in the **Data** popup. |
+| `A run's result has no date for "last N days": filter on one of its date fields instead.` or `Dataset` *id* `has no date for "last N days": filter on one of its fields instead.` | The data has no date of its own to count the days on. | Clear **last days**, and add a condition on a date field under **Only**. |
+| `Findings count "last N days" on firstFoundDate, not` *field*`: name firstFoundDate, or filter on` *field* `instead.` or `Dataset` *id* `counts "last N days" on` *date*`, not` *field*`: name` *date*`, or filter on` *field* `instead.` | The read's `window` names a field other than the one the data counts on. | Name the date the message gives, or add a condition on your field instead. |
+| `An input cannot be named 'run'; Darpan uses that name for the run's date. Name it something else.` | An input under **Data** is called `run`. | Change **The script calls it** to another name. |
+| `Without a script a run answers at most 5 inputs; this one has` *N*`. Remove some, or add a script.` | With no script each input becomes a file, and a result has at most 5 files. | Remove inputs, or write a script that puts them together. |
+| `Your active tenant only has view access, so it cannot change or run insights.` | Your role in this tenant is view only. | Ask a Tenant admin to make you a Company editor. |
+
+A schedule checks the ids and fields as it reads. There, the message starts with **Read failed** or **Read not allowed**.
 
 ## Writing and running
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | The **Ask** box answers that the data is not kept by any audit, and proposes nothing | An insight reads only what audits keep, and no audit keeps that field or record kind. | Add the field to an audit's check, or ask about a field that is kept. Insights never widen what a dataset keeps. |
-| There is no **Ask** box | The agent is off for the tenant, or you have no live AI access there. | Ask a Darpan admin for AI access. You can still write the read and the script by hand. |
-| **Ask** refuses | You passed the hourly message limit or the tenant's daily budget. | Wait, or write the insight by hand. |
+| There is no **Ask** box | The agent is off for the tenant, or you have no live AI access there. | Ask a Darpan admin for AI access. You can still choose the data and write a script by hand. |
+| **Ask** refuses | You passed the hourly message limit or the tenant's daily budget, or used up your runs for the hour. | Wait. If you still have runs left, write the insight by hand. |
+| A line above the table says ``No record has `shipDate`.`` or another field | The data was read, but none of its records has that field. Its column is empty, and a condition on it keeps nothing. Often the name is spelled another way, or with other capital letters. | Check the field's name. On the command line, [`darpan data`](/getting-started/set-up-darpan-cli#ask-your-own-data) lists the fields a source has. |
 | An answer from **Ask** replaced your edits | A proposal fills the read and the script. | Choose **Put back my version**. |
 | An input under **Data** says **Change it in the JSON: it has** ... | The input uses something the **Data** popup does not edit: or-conditions, groups, measures or an order. | Choose the code icon (**Read as JSON**) beside **Data** and change the read there. |
 | **Data** shows the read as JSON with an error instead of sentences | The read JSON does not parse, or has no `inputs` list. | Fix the JSON shown; the sentences come back when it parses. |
 | An insight dragged to **Pinned Insights** springs back | The pin did not save, usually because no tenant is active. | Check the active tenant, reload the page and pin it again. |
-| **Read failed**: *field* `is no longer kept for dataset` *id*`: no audit reads it now.` | The audit that kept the field changed its source, so the dataset stopped keeping it. | Remove the field from the read, or add it back to an audit. |
+| On a schedule, **Read failed**: *field* `is no longer kept for dataset` *id*`: no audit reads it now.` | The audit that kept the field changed its source, so the dataset stopped keeping it. | Remove the field from the read, or add it back to an audit. |
 | **Read failed**: `Dataset` *id* `has no kept copy yet.` | The dataset has not read its source yet. | Wait for its first read, then run again. |
 | **Read failed**: `Saved run` *id* `has no finished result yet.` | The saved run has never finished. | Run it once, then run the insight. |
-| **Read failed**: *field* `is not a finding field` | An audit findings read names a field a finding does not have. | Use one of the fields the message lists. See [What an insight may read](/reference/insights#what-an-insight-may-read). |
-| A run or a proposal says the read's `window needs a field.` | The read's `window` has no `field`. | Add one, for example `"window": {"field": "firstFoundDate", "lastDays": 30}`. A dataset windows on its own window field whichever you name. |
-| **Read not allowed**: `Dataset` (or `Audit`) *id* `is not one of this tenant's.` | The id belongs to another tenant, or was copied from another instance. | Use an id from this tenant. |
+| A run or a proposal says the read's `window needs a field.` | The read's `window` has no `field`. | Add the date the data counts on, for example `"window": {"field": "firstFoundDate", "lastDays": 30}` for audit findings. |
 | **Read too large**: `Input '`*name*`' has more than 20000 rows` | The input passed the row limit. Darpan never cuts a read silently. | Narrow it with `where` or `window`, or group it with `groupBy` and `measures`. |
 | **Script error** with a line number | The script failed on that line. | Fix that line. Map keys need quotes (`{'summary': ...}`), a list you add to starts as `[...]` and grows with `fn:push`, and methods on values (`x.size()`) are refused: use `size(x)` and the `fn:` functions. |
-| **Script error**: `The result is more than 8000000 characters of JSON.` or `The result holds more than 400000 values.` | The whole result, files included, passed its size limit. | Return fewer rows or columns, group the read, or split it into a smaller question. |
+| **Script error**: `The result is more than 8000000 characters of JSON.` or `The result holds more than 400000 values.` | The whole result, files included, passed its size limit. 20,000 rows fit with up to 18 columns. | Keep fewer fields, narrow the data, group the read, or split it into a smaller question. |
+| `The input holds more than 2000000 values.` | The data handed to the script is too large in all. | Keep fewer fields, or narrow the data. |
 | **Script error** naming units or time | The script did too much work or ran past 10 seconds. | Read fewer rows, or let the read group them instead of the script. |
 | **Result not usable** | The script returned something other than a summary, files and data. | Return `{'summary': ..., 'files': [...]}`, a text, or nothing. |
-| `Scripts are busy right now; try again in a moment.` | Every insight slot on the server is taken. | Run it again in a moment. |
-| Saving answers `An insight named '`*name*`' already exists.` | Names are unique in a tenant. | Rename it. |
+| **Result not usable**: *file*`: row` *N* `has a value longer than 32767 characters.` | One value is too long for a cell of the file. Without a script the message adds `Leave that field out.` | Leave that field out, or shorten it in a script. |
+| Saving answers `An insight named '`*name*`' already exists.` | Names are unique in a tenant. | Give it another name. |
+| There is no **Insight log** tile on the **Insights** page | Only a Tenant admin sees the log. | Ask a Tenant admin. |
 
 ## Schedules
 
@@ -46,6 +67,7 @@ Most insight failures say exactly what went wrong: the run's cell names the fiel
 | Saving answers `Routine '`*id*`' was not found.` or `Audit '`*id*`' was not found.` | It is not one of the tenant's, or it was deleted. | Pick another. |
 | A schedule after a routine did not run | The routine's run failed or was cancelled. Only a run that ends complete starts it, one that found no data included. | Fix the routine's run. The next complete run starts the schedule. |
 | An after-audit schedule lost its audit when its email or chat space was changed | Fixed in 3.6.5: a save that leaves when it runs unchanged keeps its audit or routine. | Set **When** again once, and save. |
+| The email comes every time, with a file that has columns and no rows | The insight has no script, so it sends its data even when no row matches. | Add a script that returns nothing when there are no rows. |
 | **Send now** is missing from **Preview send** | Only the schedule's owner sends by hand. The popup says who. | Ask the owner, or save the schedule yourself to become its owner. |
 | The **On schedule** switch beside the title cannot be turned on | The insight has no schedule yet, or you are not a Tenant admin. A screen reader names which. | Choose **Schedule** on the fact strip, or ask a Tenant admin. |
 | **Last run** reads **Owner can no longer send it**, and the schedule is off | At its run, the owner had left the tenant, was no longer a Tenant admin, or the account was gone or disabled. | A Tenant admin switches it back on and saves it, and so owns it. |

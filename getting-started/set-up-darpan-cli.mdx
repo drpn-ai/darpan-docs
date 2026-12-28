@@ -102,10 +102,11 @@ The choice is saved on this machine. To use a different tenant for one command, 
 | `darpan audits` and `darpan report` | Your tenant's audits, and one morning's audit report as the audit page shows it. With no `--audit`, `report` and the other audit commands use your tenant's only audit; with several, name one with `--audit <code>` from `darpan audits`. |
 | `darpan findings list` and `darpan findings show <id>` | Audit findings, filtered and paged; one finding in full. |
 | `darpan findings by-order` | Every open finding, past the report's 50: one row per order, with its lines folded in, and one per return or credit memo. Add `--state acknowledged` or `--state all` for the others. |
+| `darpan data` and `darpan data query` | What Darpan already holds, and one question asked of it. See [Ask your own data](#ask-your-own-data). |
 | `darpan guide` | The usual path, limits, and what each role can do. |
 | `darpan help` | Every command. `darpan <command> --help` or `darpan help <command>` shows that command's flags. |
 
-Commands print JSON. The CLI can do anything your role lets you do in the app, and the server checks your role on every call. It reads data, starts and cancels runs, plays audits and re-checks findings, asks a connected system a fresh read-only question, and makes the changes your role allows. What stays in the app: [CLI access](/reference/auth-and-access#cli-access). A secret given to an AI assistant is kept in its transcript.
+Commands print JSON. The CLI can do anything your role lets you do in the app, and the server checks your role on every call. It reads data, starts and cancels runs, plays audits and re-checks findings, asks one-off questions of the data Darpan holds, asks a connected system a fresh read-only question, and makes the changes your role allows. What stays in the app: [CLI access](/reference/auth-and-access#cli-access). A secret given to an AI assistant is kept in its transcript.
 
 ### Change a run's conclusions and sync a routine
 
@@ -119,6 +120,67 @@ A Tenant admin or Company editor can also change a run's conclusions and keep a 
 | `darpan automation sync <automationId>` | Copies the run's source setup and filters onto its routine. It shows whether the routine is in sync, which parts would change, and both sides' filters, and writes only with `--yes`. |
 
 Start a save from `conclusions show`, edit the file, then save it: a save replaces every conclusion, so a partial list would drop the rest. `conclusions save` refuses an empty or malformed list. Each change is credited to you in **Config history**, as an edit in the app would be.
+
+### Ask your own data
+
+`darpan data query` asks one question of the data Darpan already holds, such as the findings of an audit or the newest result of a saved run. It never asks NetSuite, HotWax or Shopify, and it saves nothing. It is the command line's [one-off](/guides/insights#ask-once), so you need to be a Tenant admin or Company editor.
+
+See what there is to read first:
+
+```bash
+darpan data
+darpan data run:100300
+```
+
+`darpan data` lists each source: the value to give `--from`, its name, and its fields. When a source shows `"fields": null`, give its value to `darpan data`, as in the second line, and Darpan reads the field names from its records.
+
+Then ask. Here is one example for each kind of source:
+
+```bash
+# Records an audit keeps, from the last 30 days
+darpan data query --from kept:100200 --fields orderName,status,total --last-days 30
+
+# The newest result of a saved run
+darpan data query --from run:100300 --fields key,bucket
+
+# The open findings of an audit
+darpan data query --from findings:100010 --fields recordKey,headline,firstFoundDate --last-days 7
+
+# The latest morning's report of an audit
+darpan data query --from report:100010/statements --fields text,status,priority
+```
+
+| Flag | What it does |
+| --- | --- |
+| `--from <source>` | What to read, as `darpan data` writes it. |
+| `--fields <a,b>` | The fields to show, with commas between them. |
+| `--where "<field> <operator> [value]"` | Only the rows that match. Put `;` between conditions; a row must meet them all. The operators are `equals`, `not-equals`, `less`, `greater`, `less-equals`, `greater-equals`, `in`, `not-in`, `between`, `like`, `not-like`, `is-null` and `is-not-null`. `in`, `not-in` and `between` take values with commas between them. `like` takes `%` for any text, and capital letters matter. Write values without quotes. |
+| `--last-days <N>` | Only the last N days. For `kept:` and `findings:` sources. |
+| `--group-by <a,b>` with `--measures <list>` | Totals in place of `--fields`. A measure is `count`, or `sum:`, `min:`, `max:` or `avg:` with a field. Add `=name` to name it. |
+| `--order-by <a,-b>` | The order of the rows. A `-` in front puts the largest first. Totals can be sorted only by what they are grouped by and by their measures. |
+| `--limit <N>` | How many rows to show: 200 when you leave it out, 2,000 at most. It shortens the answer, not the run, so it does not help a run that is too large. |
+| `--script <text>` or `--script-file <path>` | A script that makes the answer. The rows are in `input.rows`. See [Insight functions](/reference/insight-functions). |
+| `--read <json>` | The whole read as JSON, in place of the flags above `--limit`. It can do more: several inputs, "or" conditions, closed findings. See [The read](/reference/insights#the-read). |
+
+```bash
+# How many open findings each statement has, the most first
+darpan data query --from findings:100010 --group-by statement --measures count --order-by -count
+
+# Two conditions, both met
+darpan data query --from findings:100010 --fields recordKey,differenceAmount --where "differenceAmount greater 100; currencyUomId equals USD"
+
+# A script that answers in words
+darpan data query --from findings:100010 --fields recordKey --script "{ 'summary': size(input.rows) + ' open findings' }"
+
+# Closed findings too
+darpan data query --read '{"inputs":[{"name":"rows","source":"auditFindings","auditId":"100010","includeClosed":true,"fields":["recordKey","state"]}]}'
+```
+
+The answer has the rows under `files`, with `rowCount` for how many there were in all. Read its `notes` too. They say when rows were left out, when nothing came back, and when no record has a field you named. A read of 20,000 rows fits with up to 18 fields.
+
+Each run counts towards your [60 runs an hour](/reference/insights#runs-an-hour) and is in the tenant's [insight log](/reference/insights#insight-log). When the server is busy or the hour is used up, the command says how many seconds to wait. For the other messages, see [Runs that did not start](/troubleshooting/insights#runs-that-did-not-start).
+
+To keep a question, save it as an insight in the app. To ask NetSuite, HotWax or Shopify for something fresh, use `darpan query run`.
 
 ### Look up any order
 
@@ -165,7 +227,7 @@ Any other change goes through `darpan call`. `darpan api` lists every method, an
 | `darpan config restore <versionId>` | Shows what restoring an earlier version from **Config history** would change, and its plan hash. |
 | `darpan config restore <versionId> --yes --plan <hash>` | Restores exactly that plan. If the config changed since the preview, nothing is written; preview it again. |
 
-Read the current record first and check what will change before you pass `--yes`. Each change is credited to you in **Config history**, as an edit in the app would be. Use `darpan call` for insights and their schedules.
+Read the current record first and check what will change before you pass `--yes`. Each change is credited to you in **Config history**, as an edit in the app would be. Use `darpan call` to save insights and their schedules.
 
 ## Use it from Claude Code
 
@@ -176,6 +238,16 @@ claude mcp add darpan -- darpan mcp
 ```
 
 Claude Code then works with the same access you have: your tenants, your role, and the same list of allowed methods.
+
+Then ask in your own words. Claude finds the right source and fields and reads the answer back to you. For example:
+
+- "What data does Darpan already hold for this tenant?"
+- "How many open findings does each statement of our audit have?"
+- "Which findings are older than a week? Show the record and the headline."
+- "From the newest result of the orders run, list the orders that are missing in NetSuite."
+- "What did this morning's audit report say about each statement?"
+
+These read what Darpan already holds. If Claude is about to ask one of your systems instead, tell it to use the data Darpan holds. Its runs count towards your 60 an hour.
 
 ## How long a sign-in lasts
 
