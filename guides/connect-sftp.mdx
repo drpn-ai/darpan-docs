@@ -15,6 +15,7 @@ Confirm these values with the server owner:
 - Username
 - Password, private key, or both
 - The remote folders and file paths routines will read from
+- That the username may move and write files, not only read them. See [What the username must be allowed to do](#what-the-username-must-be-allowed-to-do).
 
 ## Create the connection
 
@@ -33,6 +34,17 @@ From **Ask Darpan**, open **Open SFTP Servers**, then choose **Create New Server
 Save the record. Darpan gives the server its ID; the ID cannot be edited.
 
 Passwords and keys are write-only. On edit, **Password (optional)** and **Private Key (optional)** can be left blank to keep the stored values, but only while the host and port stay the same. If you change either, enter the password or key again.
+
+## What the username must be allowed to do
+
+A read-only username is not enough, because a routine puts files away after it reads them:
+
+| Where | What the routine does | What the username needs |
+| --- | --- | --- |
+| Each folder it reads from | Reads the file at the remote path, or the newest file when the path is a folder. Once both files are there, it moves each one into a folder named `archive` beside it, so the next run does not read it again. | List and read files, create the `archive` folder, and move files into it. |
+| The first file's server | Writes the result file in a new folder under `/datamanager/reconciliation-runs/`. | Create folders and write files. |
+
+If a file cannot be moved, nothing is compared, and the routine fails with a message that names the file. If only the result file cannot be written, the run still completes, and its result is in Darpan.
 
 ## Edit an existing connection
 

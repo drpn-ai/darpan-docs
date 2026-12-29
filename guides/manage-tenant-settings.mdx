@@ -64,7 +64,7 @@ Choose **Notifications** in the header.
 The page is a grid. Each column is a chat space, with its chat product (Google Chat or Slack); each row is something that posts, and its dot marks the space it posts to. Choose **Add space** and answer one question per card. For **A Slack channel**, pick the channel. For **A Google Chat space**, paste its webhook URL and give it a name that is unique within the tenant. Darpan validates a webhook URL on save, and the last cards let you pick what posts to the new space and **Send test**.
 
 <Warning>
-Webhook URLs are stored in clear text and returned to members of the tenant who can read its chat spaces. Anyone holding the URL can post into the space. If one leaks, create a new webhook in the chat product and update the space.
+Webhook URLs are stored in clear text, and only people who can edit the tenant's chat spaces can see them. Anyone holding a URL can post into its space. If one leaks, create a new webhook in the chat product and update the space.
 </Warning>
 
 Routines link to a space, and individual users pick one of these spaces as their personal default. The same spaces receive an audit's update after each run, a scheduled insight's summary, and streaks.
