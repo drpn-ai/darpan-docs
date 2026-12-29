@@ -173,7 +173,7 @@ Your note joins the list, and the Darpan team gets it with the finding attached.
 
 A fix counts when a check sees it, not when someone says so. Each morning run reads what is new or changed in your systems, through the end of yesterday, and reads every open finding again by key, so a finding fixed in its own system closes on the next run. To close fixed findings before then, see [Re-check all findings](#re-check-all-findings). There is no control that marks a finding fixed by hand, and acknowledging one does not close it.
 
-A morning run reads only the period it reports, so the findings of a month that has ended stay open until something checks them. Pick that month in the period picker and choose **Re-check all findings** to close its fixed findings now. An audit can also do this every morning: switched on, each morning, after its own check, it re-checks by key every open finding of the months before, at most 100 orders a run, as far back as set. That is every month since the audit's first findings, or only the most recent 1 to 120. These re-checks do not count as check runs, and a re-check that fails never undoes the morning's own report. It is off until switched on, from the CLI for now:
+A morning run reports one month, so the findings of a month that has ended stay open until something checks them. Pick that month in the period picker and choose **Re-check all findings** to close its fixed findings now. An audit can also do this every morning: switched on, each morning, after its own check, it re-checks by key every open finding of the months before, as far back as set. That is every month since the audit's first findings, or only the last 1 to 120. These re-checks do not count as check runs, and a re-check that fails never undoes the morning's own report. It is off until switched on, from the CLI for now:
 
 ```bash
 darpan call facade.AuditFacadeServices.save#AuditSettings --yes \
@@ -190,7 +190,9 @@ A check reads its whole period once, on its first run of that period. After that
 - The period's older records that changed since then, such as an order completed days after it was placed, or a sales order whose deposit or fulfillment changed.
 - By key, every open finding, every record a system says changed, and every record that only one system holds.
 
-A record placed before the period stays out. The checks of one morning that read the same thing share one read.
+An order is checked in the month it was completed, whenever it was placed. When HotWax completes or changes an order from an earlier month, that morning's checks read it from each system they compare. If the same statement already has an open finding on that order in another month, the finding stays there and is not listed twice.
+
+The checks of one morning that read the same thing share one read.
 
 A record the check did not look up neither opens nor closes a finding. When a system cannot be asked for a record by its key, the check says how many it could not look up and names up to five, for example "1 record could not be looked up by its key, so it was not judged".
 

@@ -8,6 +8,30 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
+<Update label="v3.22.0" description="December 29, 2026" tags={["Audits", "Runs", "Alerts"]}>
+
+- An order placed in one month and completed in the next is now checked in the month it was completed.
+- When you re-check several findings at once, every one of them is read.
+- On a phone, a finding's amounts stand under each other.
+
+Covers 3.22.0, up from 3.21.0. With app 4.17.0.
+
+### Audits
+
+- An audit follows an order across the month's end. If you shipped a December order in January and it never reached the other system, January's audit lists it. See [How findings close](/guides/audit-report#how-findings-close).
+- An order that is already an open finding in another month is not listed twice.
+- With the daily re-check of ended months switched on, all of a month's open findings are read again every morning.
+
+### Runs
+
+- Two runs that waited in the queue and start at the same moment now both run. Before, one of them could be lost.
+
+### Alerts
+
+- After you connect Slack again, Darpan says which workspace it is connected to. See [Slack](/guides/run-completion-alerts#slack).
+
+</Update>
+
 <Update label="v3.21.0" description="December 28, 2026" tags={["Audits", "Runs", "Alerts", "CLI"]}>
 
 - A record that stays open now counts once, on the day it was first found. It closes by itself when a later run no longer reports it.

@@ -48,6 +48,8 @@ When **Partial** names a check that could not look up records, for example "The 
 
 When **Partial** says "Records changed since the last read were not re-read:" and a reason, the check could not read the HotWax orders that changed since its last read. Orders completed after they were placed may not show as completed until a later run reads them.
 
+When **Partial** says "Records from before this period were not looked up:" and a reason, the check could not read the orders of an earlier month that changed since its last read. Nothing closes that morning; the next complete run reads them.
+
 When a check says "2 records could not be looked up by their keys, so they were not judged:" and names them, the other system does not take a key of that form. Those records neither open nor close a finding. Compare them by hand.
 
 ## A check stopped running after an import
@@ -94,6 +96,7 @@ From the CLI, `darpan findings recheck` re-checks one finding, or every open one
 - **It is listed under an earlier statement.** An order with findings under several statements counts once, under its earliest statement. Open that finding and look under **Also on this order**. The later statement's counts say how many sit **under an earlier step**.
 - **The board is filtered.** **open** lists only statements with open findings no one has acknowledged, **acknowledged** only those someone has, and **not checked** only statements whose checks did not run. Choose **all** to list every statement.
 - **Someone acknowledged it.** An acknowledged finding leaves **open** and is listed under **acknowledged**, with who acknowledged it and the note. Choose **Reopen** on its card to put it back. See [Acknowledge a finding](/guides/audit-report#acknowledge-a-finding).
+- **It is listed in another month.** An order is checked in the month it was completed, even when it was placed the month before. An order that already has an open finding of the same statement in another month stays there. Pick that month in the period picker.
 - **The statement is turned off.** A statement turned off in **Audit settings** is left out of runs, and a check no switched-on statement uses is paused. Its earlier findings stay on record.
 - **The check has not run for that day.** See [A check did not run](#a-check-did-not-run).
 
