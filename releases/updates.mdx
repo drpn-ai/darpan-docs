@@ -8,6 +8,31 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
+<Update label="v3.23.0" description="December 31, 2026" tags={["Runs", "Audits"]}>
+
+- When a restart cuts a run off, Darpan closes the run within minutes and sends the usual alert.
+- The agent's drafts are a plain list, one per cause. You decide each one on its own.
+- More scheduled work can run at the same moment.
+
+Covers 3.23.0, up from 3.22.0. With app 4.18.0.
+
+### Runs
+
+- A run that a restart cut off is marked as failed within minutes. Before, it could stay **Running** for two hours. It is not started again, so run it again yourself or wait for its next time.
+- Up to eight scheduled jobs run at once. Before, a third one could wait for its turn.
+
+### Audits
+
+- The daily re-check works for a check that reads one of its sides from a database. Before, it could fail and hold back the morning's email.
+
+### The agent
+
+- **Agent's reading** lists what the agent drafted by itself, one draft per cause. Each has its own **Approve**, **Reject** and **Undo**. See [Ask the agent](/guides/review-results#ask-the-agent).
+- An open draft shows its lines on a real record of the run.
+- A draft leaves out the lines a finding's page already shows, and says in plain words what a record shows.
+
+</Update>
+
 <Update label="v3.22.0" description="December 29, 2026" tags={["Audits", "Runs", "Alerts"]}>
 
 - An order placed in one month and completed in the next is now checked in the month it was completed.
