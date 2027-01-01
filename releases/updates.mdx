@@ -8,6 +8,32 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
+<Update label="v3.24.0" description="December 31, 2026" tags={["Audits", "Alerts", "Insights"]}>
+
+- The audit update in Slack says what broke, and links the list.
+- An insight's schedule can place its files in a NetSuite folder.
+- An order from last month that changes this month is checked again.
+
+Covers 3.24.0, up from 3.23.0. With app 4.19.0.
+
+### Alerts
+
+- After an audit run, the Slack message says in a sentence or two what is new, what is still open and the most common cause. **Open the list** takes you to the findings. Before, it was a count with no link.
+
+### Audits
+
+- When an order placed last month changes in Shopify this month, the audit checks it again. Before, a return that closed after the month ended could hide a wrong order. This covers one month back.
+
+### Insights
+
+- A schedule can place its files in a folder of your NetSuite File Cabinet, beside email, chat and webhook. Choose the NetSuite account and give the folder's internal ID. Every run adds files under new names, and nothing in the folder is replaced. The NetSuite role Darpan signs in with needs the permission **Documents and Files**, under **Lists**.
+
+### Slack
+
+- Darpan can read the Slack channels that a Darpan super admin picks on **Notifications**, one finished day at a time. Messages are never stored. Your Slack app must first allow it: `channels:history`, `groups:history` and `users:read`.
+
+</Update>
+
 <Update label="v3.23.0" description="December 31, 2026" tags={["Runs", "Audits"]}>
 
 - When a restart cuts a run off, Darpan closes the run within minutes and sends the usual alert.
