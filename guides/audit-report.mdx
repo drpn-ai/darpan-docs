@@ -159,6 +159,41 @@ When the reminder is on and the finding is still open after the reminder day, it
 
 The update after each run and the digest count acknowledged findings on their own line, not as open. The split shows on the latest morning's report; an earlier morning's report shows its findings without it.
 
+### Accept every finding with the same cause
+
+Sometimes the team agrees to leave a cause as it is. The setup is fixed for new orders, the amounts on the old ones are small, and nobody will correct them. Make the cause a **known issue** instead of acknowledging each finding.
+
+<Steps>
+<Step title="Choose All like it">
+
+Open one of the findings, choose **Acknowledge**, and choose **All like it**. The cause is named under it. You need to be an editor or a tenant admin.
+
+</Step>
+<Step title="Set how far it goes">
+
+**Dated up to** is the last day it covers, by the day of the return, the order or the document. It starts at today. Clear it to cover the cause for good. **Difference up to** is the largest difference it covers, over or under. Leave it empty to cover any.
+
+The line under them says how many findings that covers now and how many it leaves open.
+
+</Step>
+<Step title="Say why, and choose Acknowledge">
+
+The note is optional and shows on every finding it covers.
+
+</Step>
+</Steps>
+
+Every finding it covers reads **Acknowledged**, and its card starts with **Known issue**. That includes one Darpan finds later for an older order. A finding past the day or over the difference stays **Open**, and says **Outside the known issue**, so a new case is not missed. An order that also has another problem stays open too.
+
+There is no reminder on a known issue. The day is what ends it. Darpan still checks the records each morning, and a finding closes when they are fixed.
+
+| To | Do this |
+| --- | --- |
+| Change the day, the difference or the note | Choose the pencil (**Edit known issue**) on the card, or open it under **Known issues** in the audit's settings. |
+| Stop it | Choose **End**. Everything it covered and is still wrong is back on **open**. |
+
+A finding with no cause can only be acknowledged on its own. A known issue is not the **Known** priority: that priority says a finding is not urgent, and the finding stays open.
+
 If Darpan refuses an acknowledgement, see [An acknowledgement is refused](/troubleshooting/audits#an-acknowledgement-is-refused).
 
 ## Send Darpan feedback on a finding
