@@ -8,6 +8,19 @@ What changed for you in each Darpan release, newest first. Each release opens wi
 
 Running Darpan yourself? Migrations, component versions and upgrade steps for each release are in [Upgrade notes](https://developers.drpn.ai/self-host/upgrade-notes).
 
+<Update label="v3.24.1" description="January 2, 2027" tags={["Audits"]}>
+
+- An older order with a new exchange is no longer reported as missing.
+
+Covers 3.24.1, up from 3.24.0.
+
+### Audits
+
+- When an order from last month got an exchange this month, an audit could report the order as "not in HotWax", or leave it out of a check. It now looks up the order itself.
+- Findings opened by this mistake may stay open until they are checked again.
+
+</Update>
+
 <Update label="v3.24.0" description="December 31, 2026" tags={["Audits", "Alerts", "Insights"]}>
 
 - The audit update in Slack says what broke, and links the list.
